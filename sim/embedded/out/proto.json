@@ -1,0 +1,293 @@
+{
+  "ber": [
+    {
+      "ber": 1e-06,
+      "no_retry": {
+        "ok": 2999,
+        "crc_err": 1,
+        "undetected": 0,
+        "lost": 1,
+        "success_pct": 99.97,
+        "avg_latency_ms": 0.52
+      },
+      "retry3": {
+        "ok": 3000,
+        "crc_err": 1,
+        "undetected": 0,
+        "lost": 0,
+        "success_pct": 100.0,
+        "avg_latency_ms": 0.52
+      }
+    },
+    {
+      "ber": 1e-05,
+      "no_retry": {
+        "ok": 2999,
+        "crc_err": 1,
+        "undetected": 0,
+        "lost": 1,
+        "success_pct": 99.97,
+        "avg_latency_ms": 0.52
+      },
+      "retry3": {
+        "ok": 3000,
+        "crc_err": 0,
+        "undetected": 0,
+        "lost": 0,
+        "success_pct": 100.0,
+        "avg_latency_ms": 0.52
+      }
+    },
+    {
+      "ber": 0.0001,
+      "no_retry": {
+        "ok": 2986,
+        "crc_err": 14,
+        "undetected": 0,
+        "lost": 14,
+        "success_pct": 99.53,
+        "avg_latency_ms": 0.52
+      },
+      "retry3": {
+        "ok": 3000,
+        "crc_err": 16,
+        "undetected": 0,
+        "lost": 0,
+        "success_pct": 100.0,
+        "avg_latency_ms": 0.52
+      }
+    },
+    {
+      "ber": 0.001,
+      "no_retry": {
+        "ok": 2850,
+        "crc_err": 150,
+        "undetected": 0,
+        "lost": 150,
+        "success_pct": 95.0,
+        "avg_latency_ms": 0.52
+      },
+      "retry3": {
+        "ok": 3000,
+        "crc_err": 161,
+        "undetected": 0,
+        "lost": 0,
+        "success_pct": 100.0,
+        "avg_latency_ms": 0.55
+      }
+    },
+    {
+      "ber": 0.003,
+      "no_retry": {
+        "ok": 2601,
+        "crc_err": 399,
+        "undetected": 0,
+        "lost": 399,
+        "success_pct": 86.7,
+        "avg_latency_ms": 0.52
+      },
+      "retry3": {
+        "ok": 2999,
+        "crc_err": 492,
+        "undetected": 0,
+        "lost": 1,
+        "success_pct": 99.97,
+        "avg_latency_ms": 0.61
+      }
+    },
+    {
+      "ber": 0.01,
+      "no_retry": {
+        "ok": 1853,
+        "crc_err": 1147,
+        "undetected": 0,
+        "lost": 1147,
+        "success_pct": 61.77,
+        "avg_latency_ms": 0.52
+      },
+      "retry3": {
+        "ok": 2933,
+        "crc_err": 1865,
+        "undetected": 0,
+        "lost": 67,
+        "success_pct": 97.77,
+        "avg_latency_ms": 0.8
+      }
+    }
+  ],
+  "loss": [
+    {
+      "loss": 0.0,
+      "retry0": {
+        "ok": 3000,
+        "crc_err": 0,
+        "undetected": 0,
+        "lost": 0,
+        "success_pct": 100.0,
+        "avg_latency_ms": 0.52
+      },
+      "retry2": {
+        "ok": 3000,
+        "crc_err": 0,
+        "undetected": 0,
+        "lost": 0,
+        "success_pct": 100.0,
+        "avg_latency_ms": 0.52
+      },
+      "retry4": {
+        "ok": 3000,
+        "crc_err": 0,
+        "undetected": 0,
+        "lost": 0,
+        "success_pct": 100.0,
+        "avg_latency_ms": 0.52
+      }
+    },
+    {
+      "loss": 0.01,
+      "retry0": {
+        "ok": 2965,
+        "crc_err": 0,
+        "undetected": 0,
+        "lost": 35,
+        "success_pct": 98.83,
+        "avg_latency_ms": 0.52
+      },
+      "retry2": {
+        "ok": 3000,
+        "crc_err": 0,
+        "undetected": 0,
+        "lost": 0,
+        "success_pct": 100.0,
+        "avg_latency_ms": 0.53
+      },
+      "retry4": {
+        "ok": 3000,
+        "crc_err": 0,
+        "undetected": 0,
+        "lost": 0,
+        "success_pct": 100.0,
+        "avg_latency_ms": 0.53
+      }
+    },
+    {
+      "loss": 0.05,
+      "retry0": {
+        "ok": 2851,
+        "crc_err": 0,
+        "undetected": 0,
+        "lost": 149,
+        "success_pct": 95.03,
+        "avg_latency_ms": 0.52
+      },
+      "retry2": {
+        "ok": 3000,
+        "crc_err": 0,
+        "undetected": 0,
+        "lost": 0,
+        "success_pct": 100.0,
+        "avg_latency_ms": 0.55
+      },
+      "retry4": {
+        "ok": 3000,
+        "crc_err": 0,
+        "undetected": 0,
+        "lost": 0,
+        "success_pct": 100.0,
+        "avg_latency_ms": 0.55
+      }
+    },
+    {
+      "loss": 0.1,
+      "retry0": {
+        "ok": 2705,
+        "crc_err": 0,
+        "undetected": 0,
+        "lost": 295,
+        "success_pct": 90.17,
+        "avg_latency_ms": 0.52
+      },
+      "retry2": {
+        "ok": 2996,
+        "crc_err": 0,
+        "undetected": 0,
+        "lost": 4,
+        "success_pct": 99.87,
+        "avg_latency_ms": 0.58
+      },
+      "retry4": {
+        "ok": 3000,
+        "crc_err": 0,
+        "undetected": 0,
+        "lost": 0,
+        "success_pct": 100.0,
+        "avg_latency_ms": 0.58
+      }
+    },
+    {
+      "loss": 0.2,
+      "retry0": {
+        "ok": 2403,
+        "crc_err": 0,
+        "undetected": 0,
+        "lost": 597,
+        "success_pct": 80.1,
+        "avg_latency_ms": 0.52
+      },
+      "retry2": {
+        "ok": 2965,
+        "crc_err": 0,
+        "undetected": 0,
+        "lost": 35,
+        "success_pct": 98.83,
+        "avg_latency_ms": 0.64
+      },
+      "retry4": {
+        "ok": 2998,
+        "crc_err": 0,
+        "undetected": 0,
+        "lost": 2,
+        "success_pct": 99.93,
+        "avg_latency_ms": 0.65
+      }
+    },
+    {
+      "loss": 0.3,
+      "retry0": {
+        "ok": 2115,
+        "crc_err": 0,
+        "undetected": 0,
+        "lost": 885,
+        "success_pct": 70.5,
+        "avg_latency_ms": 0.52
+      },
+      "retry2": {
+        "ok": 2926,
+        "crc_err": 0,
+        "undetected": 0,
+        "lost": 74,
+        "success_pct": 97.53,
+        "avg_latency_ms": 0.7
+      },
+      "retry4": {
+        "ok": 2988,
+        "crc_err": 0,
+        "undetected": 0,
+        "lost": 12,
+        "success_pct": 99.6,
+        "avg_latency_ms": 0.74
+      }
+    }
+  ],
+  "nack": {
+    "p_per_tx": 0.01,
+    "tx_per_cycle": 13,
+    "cycle_loss_no_retry_pct": 12.248,
+    "cycle_loss_retry3_pct": 1.3e-05
+  },
+  "watchdog": {
+    "timeout_ms": 100.0,
+    "max_loop_ms": 37.16,
+    "margin_ms": 62.84
+  }
+}

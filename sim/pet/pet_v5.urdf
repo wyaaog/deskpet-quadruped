@@ -1,0 +1,141 @@
+<?xml version="1.0"?>
+<robot name="pet_v5">
+  <link name="base_link">
+    <inertial><origin xyz="-0.0018 0 0.0271"/><mass value="0.4555"/>
+      <inertia ixx="7.364e-04"
+               iyy="8.389e-04"
+               izz="1.385e-03"
+               ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><origin xyz="0 0 0.0364"/><geometry><box size="0.1400 0.1300 0.0500"/></geometry></visual>
+    <collision><origin xyz="0 0 0.0364"/><geometry><box size="0.1400 0.1300 0.0500"/></geometry></collision>
+  </link>
+  <link name="abduct_FL">
+    <inertial><origin xyz="0.02550 0.01400 0.00000"/><mass value="0.01820"/><inertia ixx="1.341e-06" iyy="4.097e-06" izz="5.134e-06" ixy="0.000e+00" ixz="0.000e+00" iyz="0.000e+00"/></inertial>
+    <visual><origin xyz="0.0255 0.0140 0"/><geometry><capsule radius="0.006" length="0.0582"/></geometry></visual>
+  </link>
+  <link name="hip_FL">
+    <inertial><origin xyz="0.00000 0.00000 -0.00670"/><mass value="0.08360"/><inertia ixx="1.084e-05" iyy="1.920e-05" izz="1.393e-05" ixy="0.000e+00" ixz="0.000e+00" iyz="0.000e+00"/></inertial>
+    <visual><geometry><box size="0.040 0.020 0.034"/></geometry></visual>
+  </link>
+  <link name="thigh_FL">
+    <inertial><origin xyz="-0.01680 -0.00246 -0.02641"/><mass value="0.00850"/><inertia ixx="3.610e-06" iyy="5.161e-06" izz="1.601e-06" ixy="-3.040e-08" ixz="-2.147e-06" iyz="-4.779e-08"/></inertial>
+    <visual><geometry><mesh filename="../../硬件设计/v3/meshes/L/thigh_L.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+    <collision><geometry><cylinder radius="0.009" length="0.0640"/></geometry></collision>
+  </link>
+  <link name="shank_FL">
+    <inertial><origin xyz="0.00606 -0.01153 -0.01508"/><mass value="0.01970"/><inertia ixx="1.173e-05" iyy="1.953e-05" izz="8.082e-06" ixy="-5.403e-07" ixz="9.080e-06" iyz="6.148e-07"/></inertial>
+    <visual><origin xyz="0.03435 0 0.05400"/><geometry><mesh filename="../../硬件设计/v3/meshes/L/shank_L.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+    <collision><origin xyz="0.03435 0 0.05400"/><geometry><cylinder radius="0.008" length="0.0640"/></geometry></collision>
+  </link>
+  <link name="abduct_FR">
+    <inertial><origin xyz="0.02550 -0.01400 0.00000"/><mass value="0.01820"/><inertia ixx="1.341e-06" iyy="4.097e-06" izz="5.134e-06" ixy="-0.000e+00" ixz="0.000e+00" iyz="-0.000e+00"/></inertial>
+    <visual><origin xyz="0.0255 -0.0140 0"/><geometry><capsule radius="0.006" length="0.0582"/></geometry></visual>
+  </link>
+  <link name="hip_FR">
+    <inertial><origin xyz="0.00000 -0.00000 -0.00670"/><mass value="0.08360"/><inertia ixx="1.084e-05" iyy="1.920e-05" izz="1.393e-05" ixy="-0.000e+00" ixz="0.000e+00" iyz="-0.000e+00"/></inertial>
+    <visual><geometry><box size="0.040 0.020 0.034"/></geometry></visual>
+  </link>
+  <link name="thigh_FR">
+    <inertial><origin xyz="-0.01680 0.00246 -0.02641"/><mass value="0.00850"/><inertia ixx="3.610e-06" iyy="5.161e-06" izz="1.601e-06" ixy="3.040e-08" ixz="-2.147e-06" iyz="4.779e-08"/></inertial>
+    <visual><geometry><mesh filename="../../硬件设计/v3/meshes/R/thigh_R.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+    <collision><geometry><cylinder radius="0.009" length="0.0640"/></geometry></collision>
+  </link>
+  <link name="shank_FR">
+    <inertial><origin xyz="0.00606 0.01153 -0.01508"/><mass value="0.01970"/><inertia ixx="1.173e-05" iyy="1.953e-05" izz="8.082e-06" ixy="5.403e-07" ixz="9.080e-06" iyz="-6.148e-07"/></inertial>
+    <visual><origin xyz="0.03435 0 0.05400"/><geometry><mesh filename="../../硬件设计/v3/meshes/R/shank_R.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+    <collision><origin xyz="0.03435 0 0.05400"/><geometry><cylinder radius="0.008" length="0.0640"/></geometry></collision>
+  </link>
+  <link name="abduct_RL">
+    <inertial><origin xyz="0.02550 0.01400 0.00000"/><mass value="0.01820"/><inertia ixx="1.341e-06" iyy="4.097e-06" izz="5.134e-06" ixy="0.000e+00" ixz="0.000e+00" iyz="0.000e+00"/></inertial>
+    <visual><origin xyz="-0.0255 0.0140 0"/><geometry><capsule radius="0.006" length="0.0582"/></geometry></visual>
+  </link>
+  <link name="hip_RL">
+    <inertial><origin xyz="0.00000 0.00000 -0.00670"/><mass value="0.08360"/><inertia ixx="1.084e-05" iyy="1.920e-05" izz="1.393e-05" ixy="0.000e+00" ixz="0.000e+00" iyz="0.000e+00"/></inertial>
+    <visual><geometry><box size="0.040 0.020 0.034"/></geometry></visual>
+  </link>
+  <link name="thigh_RL">
+    <inertial><origin xyz="-0.01680 -0.00246 -0.02641"/><mass value="0.00850"/><inertia ixx="3.610e-06" iyy="5.161e-06" izz="1.601e-06" ixy="-3.040e-08" ixz="-2.147e-06" iyz="-4.779e-08"/></inertial>
+    <visual><geometry><mesh filename="../../硬件设计/v3/meshes/L/thigh_L.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+    <collision><geometry><cylinder radius="0.009" length="0.0640"/></geometry></collision>
+  </link>
+  <link name="shank_RL">
+    <inertial><origin xyz="0.00606 -0.01153 -0.01508"/><mass value="0.01970"/><inertia ixx="1.173e-05" iyy="1.953e-05" izz="8.082e-06" ixy="-5.403e-07" ixz="9.080e-06" iyz="6.148e-07"/></inertial>
+    <visual><origin xyz="0.03435 0 0.05400"/><geometry><mesh filename="../../硬件设计/v3/meshes/L/shank_L.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+    <collision><origin xyz="0.03435 0 0.05400"/><geometry><cylinder radius="0.008" length="0.0640"/></geometry></collision>
+  </link>
+  <link name="abduct_RR">
+    <inertial><origin xyz="0.02550 -0.01400 0.00000"/><mass value="0.01820"/><inertia ixx="1.341e-06" iyy="4.097e-06" izz="5.134e-06" ixy="-0.000e+00" ixz="0.000e+00" iyz="-0.000e+00"/></inertial>
+    <visual><origin xyz="-0.0255 -0.0140 0"/><geometry><capsule radius="0.006" length="0.0582"/></geometry></visual>
+  </link>
+  <link name="hip_RR">
+    <inertial><origin xyz="0.00000 -0.00000 -0.00670"/><mass value="0.08360"/><inertia ixx="1.084e-05" iyy="1.920e-05" izz="1.393e-05" ixy="-0.000e+00" ixz="0.000e+00" iyz="-0.000e+00"/></inertial>
+    <visual><geometry><box size="0.040 0.020 0.034"/></geometry></visual>
+  </link>
+  <link name="thigh_RR">
+    <inertial><origin xyz="-0.01680 0.00246 -0.02641"/><mass value="0.00850"/><inertia ixx="3.610e-06" iyy="5.161e-06" izz="1.601e-06" ixy="3.040e-08" ixz="-2.147e-06" iyz="4.779e-08"/></inertial>
+    <visual><geometry><mesh filename="../../硬件设计/v3/meshes/R/thigh_R.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+    <collision><geometry><cylinder radius="0.009" length="0.0640"/></geometry></collision>
+  </link>
+  <link name="shank_RR">
+    <inertial><origin xyz="0.00606 0.01153 -0.01508"/><mass value="0.01970"/><inertia ixx="1.173e-05" iyy="1.953e-05" izz="8.082e-06" ixy="5.403e-07" ixz="9.080e-06" iyz="-6.148e-07"/></inertial>
+    <visual><origin xyz="0.03435 0 0.05400"/><geometry><mesh filename="../../硬件设计/v3/meshes/R/shank_R.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+    <collision><origin xyz="0.03435 0 0.05400"/><geometry><cylinder radius="0.008" length="0.0640"/></geometry></collision>
+  </link>
+  <link name="tail">
+    <inertial><origin xyz="-0.0350 0 0"/><mass value="0.0074"/>
+      <inertia ixx="6.0e-7" iyy="4.9e-6" izz="4.9e-6" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><capsule radius="0.006" length="0.0700"/></geometry></visual>
+  </link>
+  <joint name="roll_FL" type="revolute">
+    <parent link="base_link"/><child link="abduct_FL"/><origin xyz="0.0420 0.0420 0"/><axis xyz="1 0 0"/>
+    <limit lower="-0.4363" upper="0.4363" effort="0.2157" velocity="6"/>
+  </joint>
+  <joint name="pitch_FL" type="revolute">
+    <parent link="abduct_FL"/><child link="hip_FL"/><origin xyz="0.0510 0.0280 0"/><axis xyz="0 1 0"/>
+    <limit lower="-0.6538" upper="0.5679" effort="0.9218" velocity="8"/>
+  </joint>
+  <joint name="knee_FL" type="revolute">
+    <parent link="thigh_FL"/><child link="shank_FL"/><origin xyz="-0.03435 0 -0.05400"/><axis xyz="0 1 0"/>
+    <limit lower="-0.8740" upper="0.3477" effort="0.2157" velocity="8"/>
+  </joint>
+  <joint name="roll_FR" type="revolute">
+    <parent link="base_link"/><child link="abduct_FR"/><origin xyz="0.0420 -0.0420 0"/><axis xyz="1 0 0"/>
+    <limit lower="-0.4363" upper="0.4363" effort="0.2157" velocity="6"/>
+  </joint>
+  <joint name="pitch_FR" type="revolute">
+    <parent link="abduct_FR"/><child link="hip_FR"/><origin xyz="0.0510 -0.0280 0"/><axis xyz="0 1 0"/>
+    <limit lower="-0.6538" upper="0.5679" effort="0.9218" velocity="8"/>
+  </joint>
+  <joint name="knee_FR" type="revolute">
+    <parent link="thigh_FR"/><child link="shank_FR"/><origin xyz="-0.03435 0 -0.05400"/><axis xyz="0 1 0"/>
+    <limit lower="-0.8740" upper="0.3477" effort="0.2157" velocity="8"/>
+  </joint>
+  <joint name="roll_RL" type="revolute">
+    <parent link="base_link"/><child link="abduct_RL"/><origin xyz="-0.0420 0.0420 0"/><axis xyz="1 0 0"/>
+    <limit lower="-0.4363" upper="0.4363" effort="0.2157" velocity="6"/>
+  </joint>
+  <joint name="pitch_RL" type="revolute">
+    <parent link="abduct_RL"/><child link="hip_RL"/><origin xyz="-0.0510 0.0280 0"/><axis xyz="0 1 0"/>
+    <limit lower="-0.6538" upper="0.5679" effort="0.9218" velocity="8"/>
+  </joint>
+  <joint name="knee_RL" type="revolute">
+    <parent link="thigh_RL"/><child link="shank_RL"/><origin xyz="-0.03435 0 -0.05400"/><axis xyz="0 1 0"/>
+    <limit lower="-0.8740" upper="0.3477" effort="0.2157" velocity="8"/>
+  </joint>
+  <joint name="roll_RR" type="revolute">
+    <parent link="base_link"/><child link="abduct_RR"/><origin xyz="-0.0420 -0.0420 0"/><axis xyz="1 0 0"/>
+    <limit lower="-0.4363" upper="0.4363" effort="0.2157" velocity="6"/>
+  </joint>
+  <joint name="pitch_RR" type="revolute">
+    <parent link="abduct_RR"/><child link="hip_RR"/><origin xyz="-0.0510 -0.0280 0"/><axis xyz="0 1 0"/>
+    <limit lower="-0.6538" upper="0.5679" effort="0.9218" velocity="8"/>
+  </joint>
+  <joint name="knee_RR" type="revolute">
+    <parent link="thigh_RR"/><child link="shank_RR"/><origin xyz="-0.03435 0 -0.05400"/><axis xyz="0 1 0"/>
+    <limit lower="-0.8740" upper="0.3477" effort="0.2157" velocity="8"/>
+  </joint>
+  <joint name="tail_yaw" type="revolute">
+    <parent link="base_link"/><child link="tail"/><origin xyz="-0.0840 0 0.011"/><axis xyz="0 0 1"/>
+    <limit lower="-0.6109" upper="0.6109" effort="0.2157" velocity="6"/>
+  </joint>
+</robot>

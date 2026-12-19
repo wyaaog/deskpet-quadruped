@@ -1,0 +1,27 @@
+{
+  "verify": {
+    "foot_err_mm": 2.7755575615628914e-14,
+    "loop_err_mm": 0.0030202280444307254,
+    "knee_deg": -33.4676242629302,
+    "knee_analytic": -33.4676242629302
+  },
+  "stand_height_mm": 122.79521110248018,
+  "gait": {
+    "freq_hz": 1.4,
+    "amp_deg": 29.0,
+    "duration_s": 6.0
+  },
+  "height_mean_mm": 119.70213699808485,
+  "height_std_mm": 0.619466450414451,
+  "roll_rms_deg": 2.1511698382633075,
+  "pitch_rms_deg": 0.6298915249922982,
+  "roll_max_deg": 3.293907939632374,
+  "pitch_max_deg": 0.8937741797595615,
+  "travel_mm": 278.3541439470965,
+  "travel_total_mm": 427.7008317035189,
+  "lateral_mm": 4.029304638478196,
+  "speed_mm_s": 77.75255417516661,
+  "knee_min_deg": -34.68814502900603,
+  "knee_max_deg": -13.610855864013951,
+  "fell": false
+}

@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "version": "0.3",
+    "unit": "mm",
+    "note": "机械原理与嵌入式共用单一数据源，两份报告的所有杆长、限位、offset、髋座尺寸均引用本文件"
+  },
+  "leg": {
+    "L1_thigh": 64.0,
+    "L2_shank": 64.0,
+    "rC": 20.0,
+    "betaC_deg": -45.0,
+    "L3_coupler": 52.0,
+    "Dx": -20.0,
+    "Dy": -16.0
+  },
+  "joint": {
+    "hip_pitch_min_deg": -30.0,
+    "hip_pitch_max_deg": 30.0,
+    "hip_abduct_limit_deg": 18.0,
+    "knee_min_deg": -120.0,
+    "knee_max_deg": -10.0
+  },
+  "synthesis": {
+    "mu_min_deg": 40.0,
+    "deadpoint_mu_deg": 10.0,
+    "lift_min_mm": 10.0
+  },
+  "servo": {
+    "hip_pitch_offset_deg": 0.0,
+    "hip_abduct_offset_deg": 0.0,
+    "pwm_min_us": 500,
+    "pwm_max_us": 2500,
+    "angle_per_us": 0.09
+  },
+  "abduct_transmission": {
+    "type": "sector_gear",
+    "ratio": 2.0,
+    "module_mm": 0.5,
+    "z_pinion": 20,
+    "z_sector": 40,
+    "pressure_angle_deg": 20.0,
+    "sector_teeth_used": 6,
+    "sector_span_deg": 54.0,
+    "gear_thickness_mm": 4.0,
+    "pinion_thickness_mm": 4.0
+  },
+  "hip_bracket": {
+    "note": "髋座局部坐标：x 向前、y 向上、z 向外侧；外展轴 Q 在 (y,z)=(0,0)，俯仰轴 O2 在 z=22",
+    "abduct_axis_yz": [0.0, 0.0],
+    "pitch_axis_z": 22.0,
+    "O2_in_bracket_xy": [20.0, 0.0],
+    "pinion_center_yz": [0.0, -15.0],
+    "gear_station_x": [-10.0, -6.0],
+    "bearing_station_x": [-4.0, 2.0],
+    "bearing_688": {"d": 8.0, "D": 16.0, "B": 5.0},
+    "thigh_z": [26.0, 32.0],
+    "coupler_z": [39.2, 43.2],
+    "horn_z": [22.0, 26.0],
+    "wall_mm": 3.0,
+    "print_clearance_mm": 0.3
+  },
+  "servo_body": {
+    "MG996R": {
+      "size": [40.7, 19.7, 42.9],
+      "shaft_from_end_x": 10.0,
+      "mount_hole_dx": 16.0,
+      "mount_hole_dy": 8.5,
+      "mass_g": 55.0,
+      "torque_kgcm": 9.4
+    },
+    "MG90S": {
+      "size": [22.8, 12.2, 28.5],
+      "tab_span_mm": 32.5,
+      "tab_hole_span_mm": 27.5,
+      "mass_g": 13.4,
+      "torque_kgcm": 2.2
+    }
+  },
+  "print": {
+    "thigh_width": 16.0,
+    "thigh_thickness": 6.0,
+    "shank_width": 14.0,
+    "shank_thickness": 6.0,
+    "coupler_width": 9.0,
+    "coupler_thickness": 4.0,
+    "hole_d": {
+      "O2": 3.2,
+      "A": 7.0,
+      "C": 3.2,
+      "D": 3.2,
+      "F": 3.2
+    },
+    "bearing": "683ZZ",
+    "material": "PLA",
+    "density_g_cm3": 1.24,
+    "layer_mm": 0.2,
+    "nozzle_mm": 0.4
+  },
+  "sim": {
+    "body": {"length": 150.0, "width": 88.0, "height": 34.0, "mass_kg": 0.22},
+    "hip_offset_x": 52.0,
+    "hip_half_width": 46.0,
+    "gait": {
+      "freq_hz": 1.4,
+      "pitch_front_deg": 3.0,
+      "pitch_back_deg": -26.0,
+      "duty": 0.6,
+      "lift_deg": 10.0,
+      "duration_s": 6.0,
+      "trot_phase_deg": [0.0, 180.0, 180.0, 0.0],
+      "note": "单腿只有 1 个俯仰自由度，足端轨迹是弧线而非闭环；摆动相用外展关节抬腿（腿面外移 22mm，外展 10° 约抬 8mm）"
+    },
+    "ground_friction": [0.9, 0.02, 0.001],
+    "timestep": 0.002,
+    "solver_iterations": 60
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "author": "DeskPet V5",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-stm32-bluepill", "id": "stm32", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -230,
+      "left": 250,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu1",
+      "top": -20,
+      "left": 320,
+      "attrs": { "accelX": "0", "accelY": "0", "accelZ": "1" }
+    },
+    { "type": "wokwi-servo", "id": "servoFL", "top": 360, "left": 90, "attrs": { "horn": "single", "hornColor": "#1f4e79" } },
+    { "type": "wokwi-servo", "id": "servoFR", "top": 360, "left": 230, "attrs": { "horn": "single", "hornColor": "#1f4e79" } },
+    { "type": "wokwi-servo", "id": "servoRL", "top": 360, "left": 370, "attrs": { "horn": "single", "hornColor": "#2e7d32" } },
+    { "type": "wokwi-servo", "id": "servoRR", "top": 360, "left": 510, "attrs": { "horn": "single", "hornColor": "#2e7d32" } },
+    { "type": "wokwi-servo", "id": "servoTAIL", "top": 360, "left": 650, "attrs": { "horn": "double", "hornColor": "#c0392b" } },
+    {
+      "type": "wokwi-text",
+      "id": "note1",
+      "top": 470,
+      "left": 90,
+      "attrs": { "text": "Wokwi 演示：STM32F103 替代 F411；4 舵机 = 四拍爬行俯仰关节，1 舵机 = 尾" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "note2",
+      "top": 510,
+      "left": 90,
+      "attrs": { "text": "串口 115200：help / walk / stand / expr 1 / hex AA 03 02 01 2D" }
+    }
+  ],
+  "connections": [
+    [ "stm32:B6", "oled1:SCL", "blue", [] ],
+    [ "stm32:B7", "oled1:SDA", "blue", [] ],
+    [ "stm32:B6", "imu1:SCL", "blue", [] ],
+    [ "stm32:B7", "imu1:SDA", "blue", [] ],
+    [ "stm32:3V3.1", "oled1:VCC", "red", [] ],
+    [ "stm32:3V3.2", "imu1:VCC", "red", [] ],
+    [ "stm32:GND.1", "oled1:GND", "black", [] ],
+    [ "stm32:GND.2", "imu1:GND", "black", [] ],
+    [ "stm32:A9", "$serialMonitor:RX", "green", [] ],
+    [ "stm32:A10", "$serialMonitor:TX", "green", [] ],
+    [ "stm32:A8", "servoFL:PWM", "orange", [] ],
+    [ "stm32:B0", "servoFR:PWM", "orange", [] ],
+    [ "stm32:A1", "servoRL:PWM", "orange", [] ],
+    [ "stm32:A0", "servoRR:PWM", "orange", [] ],
+    [ "stm32:A2", "servoTAIL:PWM", "orange", [] ],
+    [ "stm32:5V.1", "servoFL:V+", "red", [] ],
+    [ "stm32:5V.1", "servoFR:V+", "red", [] ],
+    [ "stm32:5V.1", "servoRL:V+", "red", [] ],
+    [ "stm32:5V.1", "servoRR:V+", "red", [] ],
+    [ "stm32:5V.1", "servoTAIL:V+", "red", [] ],
+    [ "stm32:GND.1", "servoFL:GND", "black", [] ],
+    [ "stm32:GND.1", "servoFR:GND", "black", [] ],
+    [ "stm32:GND.1", "servoRL:GND", "black", [] ],
+    [ "stm32:GND.1", "servoRR:GND", "black", [] ],
+    [ "stm32:GND.1", "servoTAIL:GND", "black", [] ]
+  ],
+  "serialMonitor": { "display": "always", "newline": "lf" }
+}

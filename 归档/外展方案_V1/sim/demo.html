@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四足桌宠 · 单腿机构与整机步态</title>
+<style>
+  :root{
+    --ink:#152232; --sub:#5c6b7a; --line:#dbe3ec;
+    --blue:#1f4e79; --green:#2e7d32; --red:#c0392b;
+    --card:#ffffff; --bg0:#f4f7fb; --bg1:#e9eff7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+    color:var(--ink);
+    background:radial-gradient(1200px 600px at 20% 0%,#ffffff 0%,var(--bg0) 45%,var(--bg1) 100%);
+    min-height:100vh;
+  }
+  header{padding:26px 34px 10px}
+  h1{margin:0;font-size:23px;letter-spacing:.5px}
+  h1 span{color:var(--blue)}
+  .sub{margin-top:6px;color:var(--sub);font-size:13px;line-height:1.7}
+  .badges{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+  .badge{
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:5px 12px;font-size:12px;color:#33475b;
+    box-shadow:0 1px 2px rgba(20,40,70,.05)
+  }
+  .badge b{color:var(--blue)}
+  main{
+    display:grid;grid-template-columns:minmax(420px,1fr) minmax(420px,1fr);
+    gap:20px;padding:14px 34px 26px;align-items:start;
+  }
+  @media (max-width:1000px){ main{grid-template-columns:1fr} }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 10px 26px rgba(30,55,90,.07);padding:16px 16px 12px;
+  }
+  .card h2{margin:2px 0 10px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .card h2 i{width:8px;height:8px;border-radius:50%;background:var(--blue);display:inline-block}
+  canvas{width:100%;display:block;border-radius:10px;background:#fbfcfe;border:1px solid #eef2f7;touch-action:none}
+  #cv2d{height:480px}
+  #cv3d{height:480px;cursor:grab}
+  #cv3d:active{cursor:grabbing}
+  .ctrl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px;font-size:12.5px;color:#3c4d60}
+  .ctrl label{display:flex;align-items:center;gap:8px}
+  input[type=range]{width:130px;accent-color:#1f4e79}
+  button{
+    border:1px solid #cfd9e5;background:#fff;border-radius:9px;padding:6px 13px;
+    font-size:12.5px;color:#25405c;cursor:pointer;transition:.15s
+  }
+  button:hover{background:#f2f6fb}
+  button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .readout{
+    margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));
+    gap:6px;font-size:12px;color:#40536a
+  }
+  .readout div{background:#f6f9fc;border:1px solid #e9eff6;border-radius:8px;padding:6px 8px}
+  .readout b{display:block;font-size:14px;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
+  footer{padding:0 34px 30px;color:var(--sub);font-size:12px;line-height:1.9}
+  footer code{background:#eef3f9;padding:1px 5px;border-radius:4px;color:#2b4a6b}
+  .hint{color:#7b8b9c;font-size:11.5px;margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>四足桌宠 · <span>单腿四连杆</span> 与 <span>整机小跑</span> 交互演示</h1>
+  <div class="sub">
+    髋俯仰由 MG996R 直接驱动大腿；小腿经连杆 D–C 与机架构成闭链，膝角被动联动。
+    外展由 MG90S 经 m=0.5、z20/z40 扇形齿轮 2:1 减速。<br>
+    左图可直接拖动足端（沿 1 自由度轨迹滑动），右图拖动旋转、滚轮缩放。
+  </div>
+  <div class="badges">
+    <span class="badge">膝角 <b>10.4° ~ 70.6°</b></span>
+    <span class="badge">最小传动角 <b>47.5°</b></span>
+    <span class="badge">支撑相直线度 <b>0.63 mm</b></span>
+    <span class="badge">步长 <b>36.8 mm</b></span>
+    <span class="badge">仿真速度 <b>78 mm/s</b></span>
+    <span class="badge">零依赖 · 断网可用</span>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2><i></i>单腿四连杆（俯仰 0° 时膝角 33.5°）</h2>
+    <canvas id="cv2d"></canvas>
+    <div class="ctrl">
+      <label>髋俯仰 <input id="sPitch" type="range" min="-30" max="30" step="0.5" value="0">
+        <span id="vPitch">0.0°</span></label>
+      <label>外展 <input id="sAbd" type="range" min="-18" max="18" step="1" value="0">
+        <span id="vAbd">0°</span></label>
+      <button id="bPlay2">播放行程</button>
+    </div>
+    <div class="readout">
+      <div>膝角 δ<b id="rKnee">33.5°</b></div>
+      <div>传动角 μ<b id="rMu">—</b></div>
+      <div>足端 x<b id="rFx">—</b></div>
+      <div>足端 y<b id="rFy">—</b></div>
+    </div>
+    <div class="hint">拖动足端 → 沿足端轨迹取最近点反解俯仰角；灰色轨迹为全行程，红色段为支撑相。</div>
+  </section>
+
+  <section class="card">
+    <h2><i></i>整机小跑（俯仰推进 + 摆动相外展让腿）</h2>
+    <canvas id="cv3d"></canvas>
+    <div class="ctrl">
+      <button id="bPlay3" class="on">暂停</button>
+      <button id="bStand">站立</button>
+      <label>速度 <input id="sSpeed" type="range" min="0.2" max="2" step="0.1" value="1">
+        <span id="vSpeed">1.0×</span></label>
+      <label>视角 <input id="sYaw" type="range" min="-180" max="180" step="1" value="-38">
+        <span id="vYaw">-38°</span></label>
+    </div>
+    <div class="readout">
+      <div>步态频率<b id="rFreq">1.4 Hz</b></div>
+      <div>占空比<b id="rDuty">0.60</b></div>
+      <div>抬腿<b id="rLift">10°</b></div>
+      <div>行程<b>29°</b></div>
+    </div>
+    <div class="hint">前腿整体绕竖直轴翻转 180° 安装，使前后足端对称跨在质心两侧。</div>
+  </section>
+</main>
+
+<footer>
+  机构参数：L1=L2=64、L3=52、rC=20、βC=−45°、D=(−20,−16)；髋俯仰 ±30°，外展 ±18°；
+  齿轮 m=0.5、α=20°、z1/z2=20/40、中心距 15 mm、εα=1.64。<br>
+  数据来源：<code>机原/params.json</code> · 打印件 <code>机原/stl/*.stl</code> ·
+  MuJoCo <code>sim/quadruped.xml</code>。所有曲线与演示共用同一套杆长。
+</footer>
+
+<script>
+/* ================= 参数（与 params.json 同源） ================= */
+const LEG = {L1:64, L2:64, rC:20, betaC:-45, L3:52, Dx:-20, Dy:-16};
+const LIM = {pMin:-30, pMax:30, aMax:18};
+const SIM = {freq:1.4, pFront:3, pBack:-26, duty:0.6, lift:10};
+const BODY = {L:150, W:88, H:34, hipX:52, hipZ:46, off:22, O2x:20, thighZ:29.5};
+
+/* ================= 四连杆求解 ================= */
+const d2r = Math.PI/180, r2d = 180/Math.PI;
+function vec(d){ return [Math.cos(d*d2r), Math.sin(d*d2r)]; }
+function circInt(A,rA,B,rB,br){
+  const dx=B[0]-A[0], dy=B[1]-A[1], d=Math.hypot(dx,dy);
+  if(d<1e-9 || d>rA+rB-1e-9 || d<Math.abs(rA-rB)+1e-9) return null;
+  const a=(rA*rA-rB*rB+d*d)/(2*d), h2=rA*rA-a*a;
+  if(h2<0) return null;
+  const ex=[dx/d,dy/d], pe=[-ex[1],ex[0]];
+  return [A[0]+a*ex[0]+br*Math.sqrt(h2)*pe[0], A[1]+a*ex[1]+br*Math.sqrt(h2)*pe[1]];
+}
+function effMu(a){ a=((a%360)+360)%360; if(a>180) a=360-a; return Math.min(a,180-a); }
+function solveAt(pitch, branch){
+  const th=-90+pitch, A=[LEG.L1*vec(th)[0], LEG.L1*vec(th)[1]];
+  const Dp=[LEG.Dx,LEG.Dy];
+  const C=circInt(A,LEG.rC,Dp,LEG.L3,branch);
+  if(!C) return null;
+  const sh=Math.atan2(C[1]-A[1],C[0]-A[0])*r2d-LEG.betaC;
+  const shn=((sh+180)%360+360)%360-180;
+  const v1=[A[0]-C[0],A[1]-C[1]], v2=[Dp[0]-C[0],Dp[1]-C[1]];
+  const ang=Math.acos(Math.max(-1,Math.min(1,(v1[0]*v2[0]+v1[1]*v2[1])/
+    (Math.hypot(...v1)*Math.hypot(...v2)))))*r2d;
+  const f=[A[0]+LEG.L2*vec(shn)[0], A[1]+LEG.L2*vec(shn)[1]];
+  return {A, C, F:f, shank:shn, knee:shn-th, mu:effMu(ang)};
+}
+/* 预计算全行程（固定分支，保证连续；分支按 |shank+90| 最小选取） */
+const TRAJ=[];
+(function(){
+  const br=branchAt0();
+  for(let p=LIM.pMin;p<=LIM.pMax+1e-9;p+=0.25){
+    const s=solveAt(p, br);
+    if(s) TRAJ.push(Object.assign({pitch:p}, s));
+  }
+  function branchAt0(){
+    const A=[0,-LEG.L1], Dp=[LEG.Dx,LEG.Dy];
+    let bestBr=1, best=1e9;
+    for(const br of [1,-1]){
+      const C=circInt(A,LEG.rC,Dp,LEG.L3,br); if(!C) continue;
+      const sh=Math.atan2(C[1]-A[1],C[0]-A[0])*r2d-LEG.betaC;
+      const shn=((sh+180)%360+360)%360-180;
+      if(Math.abs(shn+90)<best){ best=Math.abs(shn+90); bestBr=br; }
+    }
+    return bestBr;
+  }
+})();
+function sampleAt(pitch){
+  let lo=0, hi=TRAJ.length-1;
+  if(pitch<=TRAJ[0].pitch) return TRAJ[0];
+  if(pitch>=TRAJ[hi].pitch) return TRAJ[hi];
+  while(hi-lo>1){ const m=(lo+hi)>>1; (TRAJ[m].pitch<pitch?lo=m:hi=m); }
+  const a=TRAJ[lo], b=TRAJ[hi], t=(pitch-a.pitch)/(b.pitch-a.pitch);
+  const lerp=(p,q)=>[p[0]+(q[0]-p[0])*t, p[1]+(q[1]-p[1])*t];
+  return {A:lerp(a.A,b.A), C:lerp(a.C,b.C), F:lerp(a.F,b.F),
+          knee:a.knee+(b.knee-a.knee)*t, shank:a.shank+(b.shank-a.shank)*t,
+          mu:a.mu+(b.mu-a.mu)*t, pitch:pitch};
+}
+
+/* ================= 2D 面板 ================= */
+const cv2=document.getElementById('cv2d'), c2=cv2.getContext('2d');
+let pitchCur=0, abdCur=0, play2=false, play2t=0;
+const W2={x0:-92,x1:26,y0:-140,y1:22};
+let ASPECT={s:1,ox:0,oy:0};
+function fit2(){
+  const r=cv2.getBoundingClientRect(), dpr=Math.min(2,devicePixelRatio||1);
+  cv2.width=r.width*dpr; cv2.height=r.height*dpr; c2.setTransform(dpr,0,0,dpr,0,0);
+  const w=r.width,h=r.height;
+  const s=Math.min(w/(W2.x1-W2.x0), h/(W2.y1-W2.y0));
+  ASPECT={s, ox:(w-(W2.x1-W2.x0)*s)/2, oy:(h-(W2.y1-W2.y0)*s)/2};
+  return {w,h};
+}
+let S2=fit2();
+addEventListener('resize',()=>{S2=fit2(); draw2(); S3=fit3();});
+function map2(x,y){
+  const {s,ox,oy}=ASPECT;
+  return [ox+(x-W2.x0)*s, S2.h-oy-(y-W2.y0)*s];
+}
+function arc2(ctx,cx,cy,r,a0,a1,color){
+  ctx.beginPath(); ctx.arc(cx,cy,r,-a1*d2r,-a0*d2r); ctx.strokeStyle=color; ctx.lineWidth=1.6; ctx.stroke();
+}
+function minorArc(a,b){ let d=((b-a+180)%360+360)%360-180; return d>=0?[a,a+d]:[a+d,a]; }
+function draw2(){
+  const {w,h}=S2; c2.clearRect(0,0,w,h);
+  // 地面
+  const gy=map2(0,-117.5)[1];
+  c2.strokeStyle='#cfd8e3'; c2.lineWidth=1; c2.beginPath();
+  c2.moveTo(0,gy); c2.lineTo(w,gy); c2.stroke();
+  c2.save(); c2.strokeStyle='#e2e8f0'; c2.lineWidth=1;
+  for(let x=0;x<w;x+=14){ c2.beginPath(); c2.moveTo(x,gy); c2.lineTo(x-7,gy+7); c2.stroke(); }
+  c2.restore();
+
+  const s=sampleAt(pitchCur);
+  // 轨迹
+  c2.beginPath();
+  TRAJ.forEach((t,i)=>{ const q=map2(t.F[0],t.F[1]); i?c2.lineTo(...q):c2.moveTo(...q); });
+  c2.strokeStyle='#c9d3de'; c2.lineWidth=1.6; c2.stroke();
+  // 支撑相（足端最低的 60%）
+  const sorted=[...TRAJ].sort((a,b)=>a.F[1]-b.F[1]);
+  const yth=sorted[Math.floor(sorted.length*0.62)].F[1];
+  c2.beginPath(); let started=false;
+  TRAJ.forEach(t=>{ if(t.F[1]<=yth){ const q=map2(t.F[0],t.F[1]);
+    started?c2.lineTo(...q):(c2.moveTo(...q),started=true);} else started=false; });
+  c2.strokeStyle='rgba(192,57,43,.75)'; c2.lineWidth=4; c2.stroke();
+
+  // 机架 O2-D
+  const O2=map2(0,0), Dp=map2(LEG.Dx,LEG.Dy);
+  c2.save(); c2.strokeStyle='#9aa7b5'; c2.setLineDash([5,4]); c2.lineWidth=1.4;
+  c2.beginPath(); c2.moveTo(...O2); c2.lineTo(...Dp); c2.stroke(); c2.restore();
+  [O2,Dp].forEach(p=>{
+    c2.strokeStyle='#33475b'; c2.lineWidth=2; c2.beginPath();
+    c2.moveTo(p[0]-11,p[1]); c2.lineTo(p[0]+11,p[1]); c2.stroke();
+    for(let k=-11;k<=11;k+=5){ c2.beginPath(); c2.moveTo(p[0]+k,p[1]); c2.lineTo(p[0]+k-4,p[1]+5); c2.stroke(); }
+  });
+
+  // 杆件
+  const A=map2(...s.A), C=map2(...s.C), F=map2(...s.F);
+  const link=(p,q,col,wdt)=>{ c2.strokeStyle=col; c2.lineWidth=wdt; c2.lineCap='round';
+    c2.beginPath(); c2.moveTo(...p); c2.lineTo(...q); c2.stroke(); };
+  link(O2,A,'#1f4e79',9); link(A,F,'#2e7d32',9); link(Dp,C,'#c0392b',5);
+  c2.save(); c2.setLineDash([4,4]); c2.strokeStyle='rgba(192,57,43,.5)'; c2.lineWidth=1;
+  c2.beginPath(); c2.moveTo(...A); c2.lineTo(...C); c2.stroke(); c2.restore();
+
+  // 角度弧
+  const aA=Math.atan2(A[1]-O2[1],A[0]-O2[0])*r2d, aF=Math.atan2(F[1]-A[1],F[0]-A[0])*r2d;
+  const [k0,k1]=minorArc(aA,aF);
+  arc2(c2,A[0],A[1],24,k0,k1,'#2e7d32');
+  const km=(k0+k1)/2*d2r;
+  c2.fillStyle='#2e7d32'; c2.font='11px "Microsoft YaHei"';
+  c2.fillText('膝 '+Math.abs(s.knee).toFixed(1)+'°', A[0]+32*Math.cos(km)-4, A[1]-32*Math.sin(km)+4);
+
+  const ac1=Math.atan2(A[1]-C[1],A[0]-C[0])*r2d, ac2=Math.atan2(Dp[1]-C[1],Dp[0]-C[0])*r2d;
+  const [m0,m1]=minorArc(ac1,ac2);
+  arc2(c2,C[0],C[1],17,m0,m1,'#c0392b');
+  const mm=(m0+m1)/2*d2r;
+  c2.fillStyle='#c0392b';
+  c2.fillText('μ '+s.mu.toFixed(0)+'°', C[0]+23*Math.cos(mm)-10, C[1]-23*Math.sin(mm)+4);
+
+  // 标注点
+  const pts=[[O2,'O2 (0, 0)'], [A,'A ('+s.A[0].toFixed(1)+', '+s.A[1].toFixed(1)+')'],
+             [C,'C ('+s.C[0].toFixed(1)+', '+s.C[1].toFixed(1)+')'],
+             [Dp,'D (−25, −20)'], [F,'F ('+s.F[0].toFixed(1)+', '+s.F[1].toFixed(1)+')']];
+  c2.font='11px "Microsoft YaHei"';
+  for(const [p,label] of pts){
+    c2.fillStyle='#fff'; c2.strokeStyle='#152232'; c2.lineWidth=1.4;
+    c2.beginPath(); c2.arc(p[0],p[1],4.2,0,6.283); c2.fill(); c2.stroke();
+    const right=p[0]>S2.w*0.7;
+    c2.fillStyle='#33475b'; c2.textAlign=right?'right':'left';
+    c2.fillText(label, p[0]+(right?-9:9), p[1]-8);
+  }
+  // 足端拖拽手柄
+  c2.strokeStyle='#152232'; c2.lineWidth=2;
+  c2.beginPath(); c2.arc(F[0],F[1],9,0,6.283); c2.stroke();
+  c2.fillStyle='#152232'; c2.beginPath(); c2.arc(F[0],F[1],4,0,6.283); c2.fill();
+
+  // 标题
+  c2.fillStyle='#7b8b9c'; c2.textAlign='left'; c2.font='11px "Microsoft YaHei"';
+  c2.fillText('L1='+LEG.L1+'  L2='+LEG.L2+'  L3='+LEG.L3+'  rC='+LEG.rC+'  βC='+LEG.betaC+'°', 10, 18);
+  c2.textAlign='left';
+
+  // 读数
+  document.getElementById('rKnee').textContent=Math.abs(s.knee).toFixed(1)+'°';
+  document.getElementById('rMu').textContent=s.mu.toFixed(1)+'°';
+  document.getElementById('rFx').textContent=s.F[0].toFixed(1)+' mm';
+  document.getElementById('rFy').textContent=s.F[1].toFixed(1)+' mm';
+  document.getElementById('vPitch').textContent=pitchCur.toFixed(1)+'°';
+  document.getElementById('vAbd').textContent=abdCur.toFixed(0)+'°';
+}
+
+/* 拖动足端 */
+let dragging=false;
+function pickPitch(ev){
+  const r=cv2.getBoundingClientRect();
+  const mx=(ev.clientX-r.left), my=(ev.clientY-r.top);
+  const {s,ox,oy}=ASPECT;
+  const wx=(mx-ox)/s+W2.x0, wy=((S2.h-oy-my)/s)+W2.y0;
+  let best=TRAJ[0], bd=1e9;
+  for(const t of TRAJ){ const d=(t.F[0]-wx)**2+(t.F[1]-wy)**2; if(d<bd){bd=d;best=t;} }
+  if(Math.sqrt(bd)*s<45){ pitchCur=best.pitch; document.getElementById('sPitch').value=pitchCur; draw2(); }
+}
+cv2.addEventListener('pointerdown',e=>{dragging=true; cv2.setPointerCapture(e.pointerId); pickPitch(e);});
+cv2.addEventListener('pointermove',e=>{ if(dragging) pickPitch(e); });
+cv2.addEventListener('pointerup',()=>dragging=false);
+cv2.addEventListener('pointercancel',()=>dragging=false);
+
+document.getElementById('sPitch').addEventListener('input',e=>{
+  pitchCur=parseFloat(e.target.value); draw2();});
+document.getElementById('sAbd').addEventListener('input',e=>{
+  abdCur=parseFloat(e.target.value); draw2(); draw3();});
+document.getElementById('bPlay2').addEventListener('click',e=>{
+  play2=!play2; e.target.classList.toggle('on',play2);
+  e.target.textContent=play2?'暂停行程':'播放行程';
+  if(play2){ play2t=performance.now(); requestAnimationFrame(loop2); }
+});
+function loop2(t){
+  if(!play2) return;
+  const dt=(t-play2t)/1000; play2t=t;
+  pitchCur+=dt*24; if(pitchCur>LIM.pMax) pitchCur=LIM.pMin+(pitchCur-LIM.pMax);
+  document.getElementById('sPitch').value=pitchCur.toFixed(1);
+  draw2(); requestAnimationFrame(loop2);
+}
+
+/* ================= 3D 面板 ================= */
+const cv3=document.getElementById('cv3d'), c3=cv3.getContext('2d');
+const LEGS=[
+  {id:'FL', x:1, z:1,  front:1, side:1,  ph:0},
+  {id:'FR', x:1, z:-1, front:1, side:-1, ph:0.5},
+  {id:'RL', x:-1,z:1,  front:0, side:1,  ph:0.5},
+  {id:'RR', x:-1,z:-1, front:0, side:-1, ph:0},
+];
+const cam={yaw:-38*d2r, pitch:16*d2r, dist:560, ty:96};
+let S3=fit3();
+function fit3(){
+  const r=cv3.getBoundingClientRect(), dpr=Math.min(2,devicePixelRatio||1);
+  cv3.width=r.width*dpr; cv3.height=r.height*dpr; c3.setTransform(dpr,0,0,dpr,0,0);
+  return {w:r.width,h:r.height};
+}
+function gait(leg,t){
+  let ph=(t*SIM.freq+leg.ph)%1;
+  const front=leg.front, pf=SIM.pFront, pb=SIM.pBack;
+  if(ph<SIM.duty){
+    const u=ph/SIM.duty;
+    return [ (front?pb+(pf-pb)*u : pf+(pb-pf)*u), 0 ];
+  }
+  const u=(ph-SIM.duty)/(1-SIM.duty);
+  const w=0.5-0.5*Math.cos(Math.PI*u);
+  let a=leg.side*SIM.lift*Math.sin(Math.PI*u);
+  if(front) a=-a;
+  return [ (front?pf+(pb-pf)*w : pb+(pf-pb)*w), a ];
+}
+function legPose(leg,pitch,abdLocal){
+  const s=sampleAt(pitch);
+  const zoff=leg.side*BODY.off*(leg.front?-1:1);
+  const yaw=leg.front?Math.PI:0;
+  const A=abdLocal*d2r;
+  const pts3=(q2)=>{
+    let x=BODY.O2x+q2[0], y=q2[1], z=zoff;
+    if(yaw){ x=-x; z=-z; }
+    const cy=Math.cos(A), sy=Math.sin(A);
+    const y2=y*cy-z*sy, z2=y*sy+z*cy;
+    return [ x, y2, z2 ];
+  };
+  const P=(q)=>{ const v=pts3(q); return [ v[0]+leg.x*BODY.hipX, v[1], v[2]+leg.z*BODY.hipZ ]; };
+  return {O2:P([0,0]), A:P(s.A), C:P(s.C), F:P(s.F), D:P([LEG.Dx,LEG.Dy]),
+          knee:s.knee, s};
+}
+function camera(){
+  const cp=Math.cos(cam.pitch), sp=Math.sin(cam.pitch);
+  const C=[Math.sin(cam.yaw)*cp*cam.dist, cam.ty+sp*cam.dist, Math.cos(cam.yaw)*cp*cam.dist];
+  const T=[0,cam.ty,0];
+  const f=norm([T[0]-C[0],T[1]-C[1],T[2]-C[2]]);
+  const r=norm(cross(f,[0,1,0]));
+  const u=cross(r,f);
+  return {C,f,r,u};
+}
+function norm(v){const n=Math.hypot(...v)||1;return [v[0]/n,v[1]/n,v[2]/n];}
+function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+let CAM=null;
+function proj(p){
+  const v=[p[0]-CAM.C[0],p[1]-CAM.C[1],p[2]-CAM.C[2]];
+  const zc=v[0]*CAM.f[0]+v[1]*CAM.f[1]+v[2]*CAM.f[2];
+  if(zc<20) return null;
+  const xc=v[0]*CAM.r[0]+v[1]*CAM.r[1]+v[2]*CAM.r[2];
+  const yc=v[0]*CAM.u[0]+v[1]*CAM.u[1]+v[2]*CAM.u[2];
+  const foc=S3.h*1.25;
+  return [S3.w/2+xc*foc/zc, S3.h/2-yc*foc/zc, zc];
+}
+let playing3=true, standMode=false, speed3=1, t3=0, lastT=0;
+function draw3(now){
+  const dt=lastT?Math.min(0.05,(now-lastT)/1000):0; lastT=now;
+  if(playing3 && !standMode) t3+=dt*speed3;
+  const {w,h}=S3; c3.clearRect(0,0,w,h);
+  CAM=camera();
+
+  // 地面网格
+  const grid=[];
+  for(let i=-4;i<=4;i++){
+    grid.push([[i*60,0,-240],[i*60,0,240]]);
+    grid.push([[-240,0,i*60],[240,0,i*60]]);
+  }
+  c3.strokeStyle='#e4eaf2'; c3.lineWidth=1;
+  for(const [a,b] of grid){ const p=proj(a), q=proj(b); if(!p||!q) continue;
+    c3.beginPath(); c3.moveTo(p[0],p[1]); c3.lineTo(q[0],q[1]); c3.stroke(); }
+
+  // 每条腿的位姿
+  const poses={};
+  let minFoot=1e9;
+  for(const leg of LEGS){
+    let p, aWorld;
+    if(standMode){ p=0; aWorld=leg.side*abdCur; }
+    else {
+      const ga=gait(leg,t3);
+      p=ga[0];
+      aWorld=leg.front? -ga[1] : ga[1];
+    }
+    const pose=legPose(leg,p,aWorld);
+    poses[leg.id]=pose;
+    minFoot=Math.min(minFoot,pose.F[1]);
+  }
+  const bodyY=-minFoot+0.5;
+
+  // 收集图元并按深度排序
+  const prims=[];
+  const addLine=(a,b,col,wdt,extra)=>{
+    const p=proj([a[0],a[1]+bodyY,a[2]]), q=proj([b[0],b[1]+bodyY,b[2]]);
+    if(!p||!q) return;
+    prims.push({z:(p[2]+q[2])/2, kind:'line', p, q, col, wdt, extra});
+  };
+  const addPoly=(pts3,col,stroke)=>{
+    const ps=pts3.map(q=>proj([q[0],q[1]+bodyY,q[2]]));
+    if(ps.some(p=>!p)) return;
+    prims.push({z:ps.reduce((s,p)=>s+p[2],0)/ps.length, kind:'poly', ps, col, stroke});
+  };
+  const addDot=(p3,col,r)=>{
+    const p=proj([p3[0],p3[1]+bodyY,p3[2]]); if(!p) return;
+    prims.push({z:p[2]-1, kind:'dot', p, col, r});
+  };
+
+  // 机身盒
+  const hx=BODY.L/2, hy=BODY.H/2, hz=BODY.W/2;
+  const box=[[-hx,-hy,-hz],[hx,-hy,-hz],[hx,hy,-hz],[-hx,hy,-hz],
+             [-hx,-hy,hz],[hx,-hy,hz],[hx,hy,hz],[-hx,hy,hz]];
+  const faces=[[0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[1,2,6,5],[0,3,7,4]];
+  for(const f of faces) addPoly(f.map(i=>box[i]), '#e6c579', '#c9a64f');
+
+  // 腿
+  for(const leg of LEGS){
+    const q=poses[leg.id], near=leg.z*Math.sin(cam.yaw+Math.PI/2)>0;
+    const cThigh=near?'#1f4e79':'#7fa6c9', cShank=near?'#2e7d32':'#86b98a';
+    addLine(q.O2,q.A,cThigh,5);
+    addLine(q.A,q.F,cShank,5);
+    addLine(q.D,q.C,'#c0392b',3.2);
+    addLine([leg.x*BODY.hipX,0,leg.z*BODY.hipZ],q.O2,'#9aa7b5',3.2);
+    addDot(q.O2,'#152232',3.2); addDot(q.A,'#152232',3.2); addDot(q.C,'#152232',2.4);
+    addDot(q.F,'#111',5);
+    // 足端影子
+    const sp=proj([q.F[0],0.2,q.F[2]]);
+    if(sp) prims.push({z:sp[2]+40, kind:'shadow', p:sp, r:7});
+  }
+
+  prims.sort((a,b)=>b.z-a.z);
+  for(const o of prims){
+    if(o.kind==='line'){
+      c3.strokeStyle=o.col; c3.lineWidth=o.wdt; c3.lineCap='round';
+      c3.beginPath(); c3.moveTo(o.p[0],o.p[1]); c3.lineTo(o.q[0],o.q[1]); c3.stroke();
+    } else if(o.kind==='poly'){
+      c3.beginPath(); o.ps.forEach((p,i)=>i?c3.lineTo(p[0],p[1]):c3.moveTo(p[0],p[1]));
+      c3.closePath();
+      c3.fillStyle=o.col; c3.globalAlpha=.95; c3.fill(); c3.globalAlpha=1;
+      c3.strokeStyle=o.stroke; c3.lineWidth=1.2; c3.stroke();
+    } else if(o.kind==='dot'){
+      c3.fillStyle=o.col; c3.beginPath(); c3.arc(o.p[0],o.p[1],o.r,0,6.283); c3.fill();
+    } else if(o.kind==='shadow'){
+      c3.fillStyle='rgba(20,30,45,.13)'; c3.beginPath();
+      c3.ellipse(o.p[0],o.p[1],o.r,o.r*0.45,0,0,6.283); c3.fill();
+    }
+  }
+
+  // 相机提示
+  c3.fillStyle='#8a99aa'; c3.font='11px "Microsoft YaHei"';
+  c3.fillText('拖动旋转 / 滚轮缩放', 12, h-12);
+}
+
+/* 3D 交互 */
+let lastX=0,lastY=0, threeDrag=false;
+cv3.addEventListener('pointerdown',e=>{threeDrag=true; lastX=e.clientX; lastY=e.clientY;
+  cv3.setPointerCapture(e.pointerId);});
+cv3.addEventListener('pointermove',e=>{
+  if(!threeDrag) return;
+  cam.yaw-=(e.clientX-lastX)*0.008; cam.pitch=Math.max(-0.1,Math.min(1.1,cam.pitch+(e.clientY-lastY)*0.006));
+  lastX=e.clientX; lastY=e.clientY;
+  const deg=((cam.yaw*r2d+540)%360)-180;
+  document.getElementById('sYaw').value=deg.toFixed(0);
+  document.getElementById('vYaw').textContent=deg.toFixed(0)+'°';
+});
+cv3.addEventListener('pointerup',()=>threeDrag=false);
+cv3.addEventListener('pointercancel',()=>threeDrag=false);
+cv3.addEventListener('wheel',e=>{e.preventDefault();
+  cam.dist=Math.max(260,Math.min(900,cam.dist+e.deltaY*0.5));},{passive:false});
+
+document.getElementById('sYaw').addEventListener('input',e=>{
+  cam.yaw=parseFloat(e.target.value)*d2r;
+  document.getElementById('vYaw').textContent=e.target.value+'°';});
+document.getElementById('bPlay3').addEventListener('click',e=>{
+  playing3=!playing3; e.target.classList.toggle('on',playing3);
+  e.target.textContent=playing3?'暂停':'播放';});
+document.getElementById('bStand').addEventListener('click',e=>{
+  standMode=!standMode; e.target.classList.toggle('on',standMode);
+  e.target.textContent=standMode?'恢复小跑':'站立';});
+document.getElementById('sSpeed').addEventListener('input',e=>{
+  speed3=parseFloat(e.target.value);
+  document.getElementById('vSpeed').textContent=speed3.toFixed(1)+'×';});
+
+/* 主循环 */
+function tick(now){ draw3(now); requestAnimationFrame(tick); }
+draw2();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

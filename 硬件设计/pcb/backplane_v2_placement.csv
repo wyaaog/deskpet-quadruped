@@ -1,0 +1,13 @@
+﻿ref,type,x_mm,y_mm,size_x,size_y,side
+Black Pill 53×21,module,6.5,29.5,53,21,bottom
+PCA9685 42×20,module,-21.0,-29.0,42,20,bottom
+HC-05 27×13,module,-33.5,25.5,27,13,bottom
+MPU6050 15×20,module,25.5,-28.0,15,20,bottom
+J1 OLED 1×4,connector,44.5,-4.0,1,4,edge
+J2 SU-03T 1×4,connector,44.5,8.0,1,4,edge
+J3 DFPlayer 1×5,connector,44.5,-22.0,1,5,edge
+J4 SWD 1×4,connector,-44.5,10.0,1,4,edge
+J5 电池 1×2,connector,-44.5,-6.0,1,2,edge
+J6 6V 降压入 1×2,connector,-44.5,-13.0,1,2,edge
+J7 PCA 1×6,connector,-30.0,-21.0,6,1,edge
+J8 6V 伺服出 1×2,connector,-6.0,-21.0,2,1,edge

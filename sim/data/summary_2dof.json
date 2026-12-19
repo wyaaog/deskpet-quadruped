@@ -1,0 +1,10 @@
+{
+  "height_mean_mm": 143.23590593189846,
+  "height_std_mm": 1.0876112138144496,
+  "roll_rms_deg": 1.7554467731049654,
+  "pitch_rms_deg": 2.948140964923227,
+  "speed_mm_s": 66.04926084000056,
+  "travel_total_mm": 352.1339595539892,
+  "lateral_mm": 6.682539055437148,
+  "fell": false
+}

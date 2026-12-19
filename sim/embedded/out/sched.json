@@ -1,0 +1,78 @@
+{
+  "superloop": {
+    "loops": 112,
+    "mean_period_ms": 17.81,
+    "median_period_ms": 12.9,
+    "p95_period_ms": 37.16,
+    "max_period_ms": 37.16,
+    "min_period_ms": 12.9,
+    "effective_gait_hz": 56.1,
+    "jitter_ms": 24.26,
+    "over_10ms_pct": 100.0,
+    "face_frame_ms": 24.26,
+    "servo_ms": 1.98
+  },
+  "paged": {
+    "work_ms": 5.93,
+    "period_ms": 10.0,
+    "effective_gait_hz": 100.0,
+    "face_frame_ms": 80.0,
+    "face_fps": 12.5,
+    "cpu_pct": 59.3,
+    "oled_bus_pct": 30.3,
+    "note": "1 页/10 ms；2 页/10 ms 可到 25 fps，但 CPU 约 89%、总线约 74%"
+  },
+  "rtos": {
+    "utilization_pct": 62.8,
+    "tasks": [
+      {
+        "name": "安全/看门狗",
+        "period_ms": 1.0,
+        "wcet_ms": 0.005,
+        "resp_avg_ms": 0.0,
+        "resp_max_ms": 0.0,
+        "deadline_misses": 0
+      },
+      {
+        "name": "步态 100Hz",
+        "period_ms": 10.0,
+        "wcet_ms": 0.04,
+        "resp_avg_ms": 0.04,
+        "resp_max_ms": 0.04,
+        "deadline_misses": 0
+      },
+      {
+        "name": "舵机 50Hz",
+        "period_ms": 20.0,
+        "wcet_ms": 1.755,
+        "resp_avg_ms": 1.87,
+        "resp_max_ms": 1.87,
+        "deadline_misses": 0
+      },
+      {
+        "name": "IMU 100Hz",
+        "period_ms": 10.0,
+        "wcet_ms": 0.34,
+        "resp_avg_ms": 1.3,
+        "resp_max_ms": 2.22,
+        "deadline_misses": 0
+      },
+      {
+        "name": "表情 20fps",
+        "period_ms": 50.0,
+        "wcet_ms": 24.0,
+        "resp_avg_ms": 28.15,
+        "resp_max_ms": 29.07,
+        "deadline_misses": 0
+      },
+      {
+        "name": "通信 20Hz",
+        "period_ms": 50.0,
+        "wcet_ms": 0.87,
+        "resp_avg_ms": 29.03,
+        "resp_max_ms": 29.94,
+        "deadline_misses": 0
+      }
+    ]
+  }
+}

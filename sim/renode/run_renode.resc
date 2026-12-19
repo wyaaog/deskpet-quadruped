@@ -1,0 +1,8 @@
+mach create "deskpet"
+machine LoadPlatformDescription @stm32f411.repl
+sysbus LoadELF @../../嵌入式/mdk/Objects/deskpet_renode.axf
+usart1 CreateFileBackend @out/uart.log
+logLevel 3
+start
+sleep 2
+quit

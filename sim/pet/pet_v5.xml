@@ -1,0 +1,164 @@
+<mujoco model="pet_v5">
+  <compiler angle="radian" autolimits="true" meshdir="../../硬件设计"/>
+  <option timestep="0.002" iterations="60" integrator="implicitfast" cone="elliptic" impratio="10"/>
+  <default>
+    <geom contype="0" conaffinity="0" condim="3" friction="0.9 0.02 0.001" rgba="0.6 0.6 0.6 1"/>
+    <joint damping="0.03" armature="0.001" frictionloss="0.01"/>
+  </default>
+  <asset><mesh name="thigh_L" file="v3/meshes/thigh_L.stl" scale="0.001 0.001 0.001"/><mesh name="thigh_R" file="v3/meshes/thigh_R.stl" scale="0.001 0.001 0.001"/><mesh name="shank_L" file="v3/meshes/shank_L.stl" scale="0.001 0.001 0.001"/><mesh name="shank_R" file="v3/meshes/shank_R.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+  <worldbody>
+    <geom name="floor" type="plane" size="3 3 0.05" contype="1" conaffinity="7" rgba="0.92 0.92 0.9 1"/>
+    <light pos="0 0 2" dir="0 0 -1"/>
+    <body name="torso" pos="0 0 0.1140">
+      <freejoint name="root"/>
+      <inertial pos="-0.0018 0 0.0271" mass="0.4555"
+                diaginertia="7.364e-04 8.389e-04 1.385e-03"/>
+      <geom name="torso_geom" type="box" size="0.0700 0.0650 0.0250"
+            pos="0 0 0.0364" mass="0" contype="2" conaffinity="1" rgba="0 0 0 0"/>
+      <geom name="torso_vis" type="box" size="0.0700 0.0650 0.0250"
+            pos="0 0 0.0364" mass="0" contype="0" conaffinity="0" rgba="0.85 0.75 0.35 1"/>
+      <geom name="screen" type="box" size="0.0025 0.0137 0.0137"
+            pos="0.0700 0 0.0380" mass="0"
+            contype="0" conaffinity="0" rgba="0.05 0.06 0.08 1"/>
+      <body name="abduct_FL" pos="0.0420 0.0420 0">
+        <joint name="roll_FL" type="hinge" axis="1 0 0" range="-0.4363 0.4363"/>
+        <inertial pos="0.025500 0.014000 0.000000" mass="0.018200" fullinertia="1.341e-06 4.097e-06 5.134e-06 0.000e+00 0.000e+00 0.000e+00"/>
+        <geom type="capsule" fromto="0 0 0 0.0510 0.0280 0" size="0.006"
+              mass="0" contype="0" conaffinity="0" rgba="0.55 0.65 0.78 1"/>
+        <body name="hip_FL" pos="0.0510 0.0280 0">
+          <joint name="pitch_FL" type="hinge" axis="0 1 0" range="-0.6538 0.5679"/>
+          <inertial pos="0.000000 0.000000 -0.006700" mass="0.083600" fullinertia="1.084e-05 1.920e-05 1.393e-05 0.000e+00 0.000e+00 0.000e+00"/>
+          <geom type="box" size="0.020 0.010 0.017" mass="0" contype="0" conaffinity="0"
+                rgba="0.62 0.72 0.85 1"/>
+          <body name="thigh_FL" pos="0 0 0">
+            <inertial pos="-0.016797 -0.002456 -0.026405" mass="0.008500" fullinertia="3.610e-06 5.161e-06 1.601e-06 -3.040e-08 -2.147e-06 -4.779e-08"/>
+            <geom type="mesh" mesh="thigh_L" mass="0" contype="0" conaffinity="0" rgba="0.12 0.30 0.47 1"/>
+            <geom type="capsule" fromto="0 0 0 -0.03435 0 -0.05400" size="0.009" mass="0"
+                  contype="4" conaffinity="5" rgba="0.12 0.30 0.47 0.25"/>
+            <body name="shank_FL" pos="-0.03435 0 -0.05400">
+              <inertial pos="0.006065 -0.011526 -0.015079" mass="0.019700" fullinertia="1.173e-05 1.953e-05 8.082e-06 -5.403e-07 9.080e-06 6.148e-07"/>
+              <joint name="knee_FL" type="hinge" axis="0 1 0" range="-0.8740 0.3477"/>
+              <geom type="mesh" mesh="shank_L" mass="0" contype="0" conaffinity="0"
+                    pos="0.03435 0 0.05400" rgba="0.18 0.49 0.20 1"/>
+              <geom type="capsule" fromto="0 0 0 0.03435 0 -0.05400" size="0.008" mass="0"
+                    contype="4" conaffinity="5" rgba="0.18 0.49 0.20 0.25"/>
+              <geom name="foot_FL" type="sphere" pos="0.03435 0 -0.05400" size="0.006" mass="0"
+                    contype="4" conaffinity="5" friction="0.9 0.02 0.001" rgba="0.1 0.1 0.1 1"/>
+              <site name="footsite_FL" pos="0.03435 0 -0.05400" size="0.002"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="abduct_FR" pos="0.0420 -0.0420 0">
+        <joint name="roll_FR" type="hinge" axis="1 0 0" range="-0.4363 0.4363"/>
+        <inertial pos="0.025500 -0.014000 0.000000" mass="0.018200" fullinertia="1.341e-06 4.097e-06 5.134e-06 -0.000e+00 0.000e+00 -0.000e+00"/>
+        <geom type="capsule" fromto="0 0 0 0.0510 -0.0280 0" size="0.006"
+              mass="0" contype="0" conaffinity="0" rgba="0.55 0.65 0.78 1"/>
+        <body name="hip_FR" pos="0.0510 -0.0280 0">
+          <joint name="pitch_FR" type="hinge" axis="0 1 0" range="-0.6538 0.5679"/>
+          <inertial pos="0.000000 -0.000000 -0.006700" mass="0.083600" fullinertia="1.084e-05 1.920e-05 1.393e-05 -0.000e+00 0.000e+00 -0.000e+00"/>
+          <geom type="box" size="0.020 0.010 0.017" mass="0" contype="0" conaffinity="0"
+                rgba="0.62 0.72 0.85 1"/>
+          <body name="thigh_FR" pos="0 0 0">
+            <inertial pos="-0.016797 0.002456 -0.026405" mass="0.008500" fullinertia="3.610e-06 5.161e-06 1.601e-06 3.040e-08 -2.147e-06 4.779e-08"/>
+            <geom type="mesh" mesh="thigh_R" mass="0" contype="0" conaffinity="0" rgba="0.12 0.30 0.47 1"/>
+            <geom type="capsule" fromto="0 0 0 -0.03435 0 -0.05400" size="0.009" mass="0"
+                  contype="4" conaffinity="5" rgba="0.12 0.30 0.47 0.25"/>
+            <body name="shank_FR" pos="-0.03435 0 -0.05400">
+              <inertial pos="0.006065 0.011526 -0.015079" mass="0.019700" fullinertia="1.173e-05 1.953e-05 8.082e-06 5.403e-07 9.080e-06 -6.148e-07"/>
+              <joint name="knee_FR" type="hinge" axis="0 1 0" range="-0.8740 0.3477"/>
+              <geom type="mesh" mesh="shank_R" mass="0" contype="0" conaffinity="0"
+                    pos="0.03435 0 0.05400" rgba="0.18 0.49 0.20 1"/>
+              <geom type="capsule" fromto="0 0 0 0.03435 0 -0.05400" size="0.008" mass="0"
+                    contype="4" conaffinity="5" rgba="0.18 0.49 0.20 0.25"/>
+              <geom name="foot_FR" type="sphere" pos="0.03435 0 -0.05400" size="0.006" mass="0"
+                    contype="4" conaffinity="5" friction="0.9 0.02 0.001" rgba="0.1 0.1 0.1 1"/>
+              <site name="footsite_FR" pos="0.03435 0 -0.05400" size="0.002"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="abduct_RL" pos="-0.0420 0.0420 0">
+        <joint name="roll_RL" type="hinge" axis="1 0 0" range="-0.4363 0.4363"/>
+        <inertial pos="0.025500 0.014000 0.000000" mass="0.018200" fullinertia="1.341e-06 4.097e-06 5.134e-06 0.000e+00 0.000e+00 0.000e+00"/>
+        <geom type="capsule" fromto="0 0 0 -0.0510 0.0280 0" size="0.006"
+              mass="0" contype="0" conaffinity="0" rgba="0.55 0.65 0.78 1"/>
+        <body name="hip_RL" pos="-0.0510 0.0280 0">
+          <joint name="pitch_RL" type="hinge" axis="0 1 0" range="-0.6538 0.5679"/>
+          <inertial pos="0.000000 0.000000 -0.006700" mass="0.083600" fullinertia="1.084e-05 1.920e-05 1.393e-05 0.000e+00 0.000e+00 0.000e+00"/>
+          <geom type="box" size="0.020 0.010 0.017" mass="0" contype="0" conaffinity="0"
+                rgba="0.62 0.72 0.85 1"/>
+          <body name="thigh_RL" pos="0 0 0">
+            <inertial pos="-0.016797 -0.002456 -0.026405" mass="0.008500" fullinertia="3.610e-06 5.161e-06 1.601e-06 -3.040e-08 -2.147e-06 -4.779e-08"/>
+            <geom type="mesh" mesh="thigh_L" mass="0" contype="0" conaffinity="0" rgba="0.12 0.30 0.47 1"/>
+            <geom type="capsule" fromto="0 0 0 -0.03435 0 -0.05400" size="0.009" mass="0"
+                  contype="4" conaffinity="5" rgba="0.12 0.30 0.47 0.25"/>
+            <body name="shank_RL" pos="-0.03435 0 -0.05400">
+              <inertial pos="0.006065 -0.011526 -0.015079" mass="0.019700" fullinertia="1.173e-05 1.953e-05 8.082e-06 -5.403e-07 9.080e-06 6.148e-07"/>
+              <joint name="knee_RL" type="hinge" axis="0 1 0" range="-0.8740 0.3477"/>
+              <geom type="mesh" mesh="shank_L" mass="0" contype="0" conaffinity="0"
+                    pos="0.03435 0 0.05400" rgba="0.18 0.49 0.20 1"/>
+              <geom type="capsule" fromto="0 0 0 0.03435 0 -0.05400" size="0.008" mass="0"
+                    contype="4" conaffinity="5" rgba="0.18 0.49 0.20 0.25"/>
+              <geom name="foot_RL" type="sphere" pos="0.03435 0 -0.05400" size="0.006" mass="0"
+                    contype="4" conaffinity="5" friction="0.9 0.02 0.001" rgba="0.1 0.1 0.1 1"/>
+              <site name="footsite_RL" pos="0.03435 0 -0.05400" size="0.002"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="abduct_RR" pos="-0.0420 -0.0420 0">
+        <joint name="roll_RR" type="hinge" axis="1 0 0" range="-0.4363 0.4363"/>
+        <inertial pos="0.025500 -0.014000 0.000000" mass="0.018200" fullinertia="1.341e-06 4.097e-06 5.134e-06 -0.000e+00 0.000e+00 -0.000e+00"/>
+        <geom type="capsule" fromto="0 0 0 -0.0510 -0.0280 0" size="0.006"
+              mass="0" contype="0" conaffinity="0" rgba="0.55 0.65 0.78 1"/>
+        <body name="hip_RR" pos="-0.0510 -0.0280 0">
+          <joint name="pitch_RR" type="hinge" axis="0 1 0" range="-0.6538 0.5679"/>
+          <inertial pos="0.000000 -0.000000 -0.006700" mass="0.083600" fullinertia="1.084e-05 1.920e-05 1.393e-05 -0.000e+00 0.000e+00 -0.000e+00"/>
+          <geom type="box" size="0.020 0.010 0.017" mass="0" contype="0" conaffinity="0"
+                rgba="0.62 0.72 0.85 1"/>
+          <body name="thigh_RR" pos="0 0 0">
+            <inertial pos="-0.016797 0.002456 -0.026405" mass="0.008500" fullinertia="3.610e-06 5.161e-06 1.601e-06 3.040e-08 -2.147e-06 4.779e-08"/>
+            <geom type="mesh" mesh="thigh_R" mass="0" contype="0" conaffinity="0" rgba="0.12 0.30 0.47 1"/>
+            <geom type="capsule" fromto="0 0 0 -0.03435 0 -0.05400" size="0.009" mass="0"
+                  contype="4" conaffinity="5" rgba="0.12 0.30 0.47 0.25"/>
+            <body name="shank_RR" pos="-0.03435 0 -0.05400">
+              <inertial pos="0.006065 0.011526 -0.015079" mass="0.019700" fullinertia="1.173e-05 1.953e-05 8.082e-06 5.403e-07 9.080e-06 -6.148e-07"/>
+              <joint name="knee_RR" type="hinge" axis="0 1 0" range="-0.8740 0.3477"/>
+              <geom type="mesh" mesh="shank_R" mass="0" contype="0" conaffinity="0"
+                    pos="0.03435 0 0.05400" rgba="0.18 0.49 0.20 1"/>
+              <geom type="capsule" fromto="0 0 0 0.03435 0 -0.05400" size="0.008" mass="0"
+                    contype="4" conaffinity="5" rgba="0.18 0.49 0.20 0.25"/>
+              <geom name="foot_RR" type="sphere" pos="0.03435 0 -0.05400" size="0.006" mass="0"
+                    contype="4" conaffinity="5" friction="0.9 0.02 0.001" rgba="0.1 0.1 0.1 1"/>
+              <site name="footsite_RR" pos="0.03435 0 -0.05400" size="0.002"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="tail" pos="-0.0840 0 0.011">
+        <inertial pos="-0.0247 0 0.0247" mass="0.0074"
+                  diaginertia="3.700e-07 3.022e-06 3.022e-06"/>
+        <joint name="tail_yaw" type="hinge" axis="0 0 1" range="-0.6109 0.6109"/>
+        <geom type="capsule" fromto="0 0 0 -0.0495 0 0.0495" size="0.006" mass="0"
+              contype="0" conaffinity="0" rgba="0.85 0.35 0.25 1"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="r_FL" joint="roll_FL" kp="8" kv="0.2" ctrlrange="-0.4363 0.4363" forcerange="-0.2157 0.2157"/>
+    <position name="p_FL" joint="pitch_FL" kp="30" kv="1.5" ctrlrange="-0.6538 0.5679" forcerange="-0.9218 0.9218"/>
+    <position name="k_FL" joint="knee_FL" kp="12" kv="0.8" ctrlrange="-0.8740 0.3477" forcerange="-0.2157 0.2157"/>
+    <position name="r_FR" joint="roll_FR" kp="8" kv="0.2" ctrlrange="-0.4363 0.4363" forcerange="-0.2157 0.2157"/>
+    <position name="p_FR" joint="pitch_FR" kp="30" kv="1.5" ctrlrange="-0.6538 0.5679" forcerange="-0.9218 0.9218"/>
+    <position name="k_FR" joint="knee_FR" kp="12" kv="0.8" ctrlrange="-0.8740 0.3477" forcerange="-0.2157 0.2157"/>
+    <position name="r_RL" joint="roll_RL" kp="8" kv="0.2" ctrlrange="-0.4363 0.4363" forcerange="-0.2157 0.2157"/>
+    <position name="p_RL" joint="pitch_RL" kp="30" kv="1.5" ctrlrange="-0.6538 0.5679" forcerange="-0.9218 0.9218"/>
+    <position name="k_RL" joint="knee_RL" kp="12" kv="0.8" ctrlrange="-0.8740 0.3477" forcerange="-0.2157 0.2157"/>
+    <position name="r_RR" joint="roll_RR" kp="8" kv="0.2" ctrlrange="-0.4363 0.4363" forcerange="-0.2157 0.2157"/>
+    <position name="p_RR" joint="pitch_RR" kp="30" kv="1.5" ctrlrange="-0.6538 0.5679" forcerange="-0.9218 0.9218"/>
+    <position name="k_RR" joint="knee_RR" kp="12" kv="0.8" ctrlrange="-0.8740 0.3477" forcerange="-0.2157 0.2157"/>
+    <position name="tail" joint="tail_yaw" kp="3" kv="0.3" ctrlrange="-0.6109 0.6109" forcerange="-0.2157 0.2157"/>
+  </actuator>
+</mujoco>

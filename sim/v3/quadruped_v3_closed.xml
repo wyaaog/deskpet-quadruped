@@ -1,0 +1,172 @@
+<mujoco model="quadruped_v3_closed">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.0005" iterations="120" integrator="implicitfast" cone="elliptic" impratio="10"/>
+  <default>
+    <geom contype="0" conaffinity="0" condim="3" friction="0.9 0.02 0.001"/>
+    <joint damping="0.08" armature="0.02" frictionloss="0.01"/>
+  </default>
+  <worldbody>
+    <geom name="floor" type="plane" size="3 3 0.05" contype="1" conaffinity="1" rgba="0.92 0.92 0.9 1"/>
+    <light pos="0 0 2" dir="0 0 -1"/>
+    <body name="torso" pos="0 0 0.122">
+      <freejoint name="root"/>
+      <geom type="box" size="0.0750 0.0520 0.0170" mass="0.22" rgba="0.85 0.75 0.35 1"/>
+      <body name="thigh_FL" pos="0.0520 0.0520 0">
+        <joint name="pitch_FL" type="hinge" axis="0 1 0" range="-1.66 0.14"/>
+        <geom type="capsule" fromto="0 0 0 34.3536 0 -53.9984" size="0.008" mass="0.0091" rgba="0.15 0.35 0.55 1"/>
+        <site name="sA_FL" pos="34.3536 0 -53.9984"/>
+        <body name="shank_FL" pos="34.3536 0 -53.9984">
+          <joint name="knee_FL" type="hinge" axis="0 1 0" range="-2.0 -0.78"/>
+          <geom type="capsule" fromto="0 0 0 -34.3482 0 -54.0019" size="0.007" mass="0.0125" rgba="0.15 0.45 0.2 1"/>
+          <geom name="foot_FL" type="sphere" pos="-34.3482 0 -54.0019" size="0.006" mass="0.002" contype="1" conaffinity="1" friction="0.9 0.02 0.001" rgba="0.1 0.1 0.1 1"/>
+          <geom type="capsule" fromto="0 0 0 25.9808 0 15.0000" size="0.005" mass="0.002" rgba="0.10 0.55 0.35 1"/>
+          <site name="sF_FL" pos="-34.3482 0 -54.0019" size="0.002"/>
+          <site name="sK_FL" pos="25.9808 0 15.0000" size="0.002"/>
+          <body name="pushrod_FL" pos="25.9808 0 15.0000">
+            <joint name="push_FL" type="hinge" axis="0 1 0"/>
+            <geom type="capsule" fromto="0 0 0 -34.3536 0 53.9984" size="0.005" mass="0.0035" rgba="0.9 0.5 0.15 1"/>
+            <site name="sQp_FL" pos="-34.3536 0 53.9984" size="0.002"/>
+          </body>
+        </body>
+      </body>
+      <body name="crank2_FL" pos="0.0520 0.0520 0">
+        <joint name="cr2_FL" type="hinge" axis="0 1 0"/>
+        <geom type="capsule" fromto="-13.8564 0 -8.0000 25.9808 0 15.0000" size="0.004" mass="0.0035" rgba="0.75 0.22 0.17 1"/>
+        <site name="sQc_FL" pos="25.9808 0 15.0000" size="0.002"/>
+        <site name="sEc_FL" pos="-13.8564 0 -8.0000" size="0.002"/>
+        <body name="coupler_FL" pos="-13.8564 0 -8.0000">
+          <joint name="coup_FL" type="hinge" axis="0 1 0"/>
+          <geom type="capsule" fromto="0 0 0 0.0000 0 -34.0000" size="0.003" mass="0.0016" rgba="0.55 0.27 0.6 1"/>
+          <site name="sP1c_FL" pos="0.0000 0 -34.0000" size="0.002"/>
+        </body>
+      </body>
+      <body name="crank1_FL" pos="0.0520 0.0520 -34.0000">
+        <joint name="cr1_FL" type="hinge" axis="0 1 0"/>
+        <geom type="capsule" fromto="0 0 0 -13.8564 0 -8.0000" size="0.004" mass="0.0015" rgba="0.49 0.24 0.6 1"/>
+        <site name="sP1d_FL" pos="-13.8564 0 -8.0000" size="0.002"/>
+      </body>
+      <body name="thigh_FR" pos="0.0520 -0.0520 0">
+        <joint name="pitch_FR" type="hinge" axis="0 1 0" range="-1.66 0.14"/>
+        <geom type="capsule" fromto="0 0 0 34.3536 0 -53.9984" size="0.008" mass="0.0091" rgba="0.15 0.35 0.55 1"/>
+        <site name="sA_FR" pos="34.3536 0 -53.9984"/>
+        <body name="shank_FR" pos="34.3536 0 -53.9984">
+          <joint name="knee_FR" type="hinge" axis="0 1 0" range="-2.0 -0.78"/>
+          <geom type="capsule" fromto="0 0 0 -34.3482 0 -54.0019" size="0.007" mass="0.0125" rgba="0.15 0.45 0.2 1"/>
+          <geom name="foot_FR" type="sphere" pos="-34.3482 0 -54.0019" size="0.006" mass="0.002" contype="1" conaffinity="1" friction="0.9 0.02 0.001" rgba="0.1 0.1 0.1 1"/>
+          <geom type="capsule" fromto="0 0 0 25.9808 0 15.0000" size="0.005" mass="0.002" rgba="0.10 0.55 0.35 1"/>
+          <site name="sF_FR" pos="-34.3482 0 -54.0019" size="0.002"/>
+          <site name="sK_FR" pos="25.9808 0 15.0000" size="0.002"/>
+          <body name="pushrod_FR" pos="25.9808 0 15.0000">
+            <joint name="push_FR" type="hinge" axis="0 1 0"/>
+            <geom type="capsule" fromto="0 0 0 -34.3536 0 53.9984" size="0.005" mass="0.0035" rgba="0.9 0.5 0.15 1"/>
+            <site name="sQp_FR" pos="-34.3536 0 53.9984" size="0.002"/>
+          </body>
+        </body>
+      </body>
+      <body name="crank2_FR" pos="0.0520 -0.0520 0">
+        <joint name="cr2_FR" type="hinge" axis="0 1 0"/>
+        <geom type="capsule" fromto="-13.8564 0 -8.0000 25.9808 0 15.0000" size="0.004" mass="0.0035" rgba="0.75 0.22 0.17 1"/>
+        <site name="sQc_FR" pos="25.9808 0 15.0000" size="0.002"/>
+        <site name="sEc_FR" pos="-13.8564 0 -8.0000" size="0.002"/>
+        <body name="coupler_FR" pos="-13.8564 0 -8.0000">
+          <joint name="coup_FR" type="hinge" axis="0 1 0"/>
+          <geom type="capsule" fromto="0 0 0 0.0000 0 -34.0000" size="0.003" mass="0.0016" rgba="0.55 0.27 0.6 1"/>
+          <site name="sP1c_FR" pos="0.0000 0 -34.0000" size="0.002"/>
+        </body>
+      </body>
+      <body name="crank1_FR" pos="0.0520 -0.0520 -34.0000">
+        <joint name="cr1_FR" type="hinge" axis="0 1 0"/>
+        <geom type="capsule" fromto="0 0 0 -13.8564 0 -8.0000" size="0.004" mass="0.0015" rgba="0.49 0.24 0.6 1"/>
+        <site name="sP1d_FR" pos="-13.8564 0 -8.0000" size="0.002"/>
+      </body>
+      <body name="thigh_RL" pos="-0.0520 0.0520 0">
+        <joint name="pitch_RL" type="hinge" axis="0 1 0" range="-1.66 0.14"/>
+        <geom type="capsule" fromto="0 0 0 34.3536 0 -53.9984" size="0.008" mass="0.0091" rgba="0.15 0.35 0.55 1"/>
+        <site name="sA_RL" pos="34.3536 0 -53.9984"/>
+        <body name="shank_RL" pos="34.3536 0 -53.9984">
+          <joint name="knee_RL" type="hinge" axis="0 1 0" range="-2.0 -0.78"/>
+          <geom type="capsule" fromto="0 0 0 -34.3482 0 -54.0019" size="0.007" mass="0.0125" rgba="0.15 0.45 0.2 1"/>
+          <geom name="foot_RL" type="sphere" pos="-34.3482 0 -54.0019" size="0.006" mass="0.002" contype="1" conaffinity="1" friction="0.9 0.02 0.001" rgba="0.1 0.1 0.1 1"/>
+          <geom type="capsule" fromto="0 0 0 25.9808 0 15.0000" size="0.005" mass="0.002" rgba="0.10 0.55 0.35 1"/>
+          <site name="sF_RL" pos="-34.3482 0 -54.0019" size="0.002"/>
+          <site name="sK_RL" pos="25.9808 0 15.0000" size="0.002"/>
+          <body name="pushrod_RL" pos="25.9808 0 15.0000">
+            <joint name="push_RL" type="hinge" axis="0 1 0"/>
+            <geom type="capsule" fromto="0 0 0 -34.3536 0 53.9984" size="0.005" mass="0.0035" rgba="0.9 0.5 0.15 1"/>
+            <site name="sQp_RL" pos="-34.3536 0 53.9984" size="0.002"/>
+          </body>
+        </body>
+      </body>
+      <body name="crank2_RL" pos="-0.0520 0.0520 0">
+        <joint name="cr2_RL" type="hinge" axis="0 1 0"/>
+        <geom type="capsule" fromto="-13.8564 0 -8.0000 25.9808 0 15.0000" size="0.004" mass="0.0035" rgba="0.75 0.22 0.17 1"/>
+        <site name="sQc_RL" pos="25.9808 0 15.0000" size="0.002"/>
+        <site name="sEc_RL" pos="-13.8564 0 -8.0000" size="0.002"/>
+        <body name="coupler_RL" pos="-13.8564 0 -8.0000">
+          <joint name="coup_RL" type="hinge" axis="0 1 0"/>
+          <geom type="capsule" fromto="0 0 0 0.0000 0 -34.0000" size="0.003" mass="0.0016" rgba="0.55 0.27 0.6 1"/>
+          <site name="sP1c_RL" pos="0.0000 0 -34.0000" size="0.002"/>
+        </body>
+      </body>
+      <body name="crank1_RL" pos="-0.0520 0.0520 -34.0000">
+        <joint name="cr1_RL" type="hinge" axis="0 1 0"/>
+        <geom type="capsule" fromto="0 0 0 -13.8564 0 -8.0000" size="0.004" mass="0.0015" rgba="0.49 0.24 0.6 1"/>
+        <site name="sP1d_RL" pos="-13.8564 0 -8.0000" size="0.002"/>
+      </body>
+      <body name="thigh_RR" pos="-0.0520 -0.0520 0">
+        <joint name="pitch_RR" type="hinge" axis="0 1 0" range="-1.66 0.14"/>
+        <geom type="capsule" fromto="0 0 0 34.3536 0 -53.9984" size="0.008" mass="0.0091" rgba="0.15 0.35 0.55 1"/>
+        <site name="sA_RR" pos="34.3536 0 -53.9984"/>
+        <body name="shank_RR" pos="34.3536 0 -53.9984">
+          <joint name="knee_RR" type="hinge" axis="0 1 0" range="-2.0 -0.78"/>
+          <geom type="capsule" fromto="0 0 0 -34.3482 0 -54.0019" size="0.007" mass="0.0125" rgba="0.15 0.45 0.2 1"/>
+          <geom name="foot_RR" type="sphere" pos="-34.3482 0 -54.0019" size="0.006" mass="0.002" contype="1" conaffinity="1" friction="0.9 0.02 0.001" rgba="0.1 0.1 0.1 1"/>
+          <geom type="capsule" fromto="0 0 0 25.9808 0 15.0000" size="0.005" mass="0.002" rgba="0.10 0.55 0.35 1"/>
+          <site name="sF_RR" pos="-34.3482 0 -54.0019" size="0.002"/>
+          <site name="sK_RR" pos="25.9808 0 15.0000" size="0.002"/>
+          <body name="pushrod_RR" pos="25.9808 0 15.0000">
+            <joint name="push_RR" type="hinge" axis="0 1 0"/>
+            <geom type="capsule" fromto="0 0 0 -34.3536 0 53.9984" size="0.005" mass="0.0035" rgba="0.9 0.5 0.15 1"/>
+            <site name="sQp_RR" pos="-34.3536 0 53.9984" size="0.002"/>
+          </body>
+        </body>
+      </body>
+      <body name="crank2_RR" pos="-0.0520 -0.0520 0">
+        <joint name="cr2_RR" type="hinge" axis="0 1 0"/>
+        <geom type="capsule" fromto="-13.8564 0 -8.0000 25.9808 0 15.0000" size="0.004" mass="0.0035" rgba="0.75 0.22 0.17 1"/>
+        <site name="sQc_RR" pos="25.9808 0 15.0000" size="0.002"/>
+        <site name="sEc_RR" pos="-13.8564 0 -8.0000" size="0.002"/>
+        <body name="coupler_RR" pos="-13.8564 0 -8.0000">
+          <joint name="coup_RR" type="hinge" axis="0 1 0"/>
+          <geom type="capsule" fromto="0 0 0 0.0000 0 -34.0000" size="0.003" mass="0.0016" rgba="0.55 0.27 0.6 1"/>
+          <site name="sP1c_RR" pos="0.0000 0 -34.0000" size="0.002"/>
+        </body>
+      </body>
+      <body name="crank1_RR" pos="-0.0520 -0.0520 -34.0000">
+        <joint name="cr1_RR" type="hinge" axis="0 1 0"/>
+        <geom type="capsule" fromto="0 0 0 -13.8564 0 -8.0000" size="0.004" mass="0.0015" rgba="0.49 0.24 0.6 1"/>
+        <site name="sP1d_RR" pos="-13.8564 0 -8.0000" size="0.002"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+        <position name="p_FL" joint="pitch_FL" kp="30" kv="1.5" ctrlrange="-1.66 0.14" forcerange="-1.2 1.2"/>
+    <position name="c_FL" joint="cr1_FL" kp="8" kv="0.6" ctrlrange="-1.2 1.2" forcerange="-0.35 0.35"/>
+    <position name="p_FR" joint="pitch_FR" kp="30" kv="1.5" ctrlrange="-1.66 0.14" forcerange="-1.2 1.2"/>
+    <position name="c_FR" joint="cr1_FR" kp="8" kv="0.6" ctrlrange="-1.2 1.2" forcerange="-0.35 0.35"/>
+    <position name="p_RL" joint="pitch_RL" kp="30" kv="1.5" ctrlrange="-1.66 0.14" forcerange="-1.2 1.2"/>
+    <position name="c_RL" joint="cr1_RL" kp="8" kv="0.6" ctrlrange="-1.2 1.2" forcerange="-0.35 0.35"/>
+    <position name="p_RR" joint="pitch_RR" kp="30" kv="1.5" ctrlrange="-1.66 0.14" forcerange="-1.2 1.2"/>
+    <position name="c_RR" joint="cr1_RR" kp="8" kv="0.6" ctrlrange="-1.2 1.2" forcerange="-0.35 0.35"/>
+  </actuator>
+  <equality>
+        <connect site1="sQp_FL" site2="sQc_FL" solref="0.02 1"/>
+    <connect site1="sP1c_FL" site2="sP1d_FL" solref="0.02 1"/>
+    <connect site1="sQp_FR" site2="sQc_FR" solref="0.02 1"/>
+    <connect site1="sP1c_FR" site2="sP1d_FR" solref="0.02 1"/>
+    <connect site1="sQp_RL" site2="sQc_RL" solref="0.02 1"/>
+    <connect site1="sP1c_RL" site2="sP1d_RL" solref="0.02 1"/>
+    <connect site1="sQp_RR" site2="sQc_RR" solref="0.02 1"/>
+    <connect site1="sP1c_RR" site2="sP1d_RR" solref="0.02 1"/>
+  </equality>
+</mujoco>

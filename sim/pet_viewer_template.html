@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>桌宠整机 · 可交互 3D</title>
+<style>
+ *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+ body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;color:#e8eef6;
+   background:radial-gradient(1200px 800px at 55% 20%,#20303f,#131c26 55%,#0b1118)}
+ #app{display:grid;grid-template-columns:1fr 268px;height:100%}
+ #stage{position:relative;min-width:0}canvas{display:block;width:100%;height:100%;cursor:grab}
+ #stage:active canvas{cursor:grabbing}
+ #hud{position:absolute;left:20px;top:16px;pointer-events:none}
+ #hud h1{margin:0;font-size:17px;font-weight:600;letter-spacing:.02em}
+ #hud h1 b{color:#f0b429}
+ #hud p{margin:6px 0 0;font-size:12px;color:#8fa3b8;line-height:1.7}
+ #hint{position:absolute;left:20px;bottom:14px;font-size:11.5px;color:#7f93a8}
+ aside{padding:16px 15px;border-left:1px solid #223243;background:rgba(16,24,33,.72);overflow:auto}
+ aside h2{font-size:11px;letter-spacing:.14em;color:#7f93a8;margin:2px 0 9px;font-weight:600}
+ .row{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:12.5px;color:#cfdae6}
+ .sw{width:12px;height:12px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+ input[type=range]{width:100%;accent-color:#f0b429}
+ .val{font-variant-numeric:tabular-nums;color:#f0b429;min-width:52px;text-align:right;font-size:12px}
+ button{width:100%;border:1px solid #2c4156;background:#182634;border-radius:8px;padding:7px 10px;
+   font-size:12.5px;color:#d6e2ef;cursor:pointer;margin-top:7px}
+ button:hover{background:#1f3143}
+ button.on{background:#f0b429;color:#1a1a1a;border-color:#f0b429}
+ hr{border:0;border-top:1px solid #223243;margin:12px 0}
+ .note{font-size:11px;color:#7f93a8;line-height:1.75;margin-top:8px}
+ .kv{display:flex;justify-content:space-between;font-size:12px;color:#a9bbcc;padding:2px 0}
+ .kv b{color:#e8eef6;font-weight:600;font-variant-numeric:tabular-nums}
+</style></head><body>
+<div id="app"><div id="stage">
+  <div id="hud"><h1>桌宠整机 · <b>13 自由度</b></h1>
+    <p>每腿 3 自由度（外展→俯仰→膝，与宇树同构）+ 尾；拖动旋转、滚轮缩放、Shift 拖动平移</p></div>
+  <div id="hint">零件与关节均按 params_v4.json 真实尺寸；步态与 MuJoCo 仿真同源</div>
+</div>
+<aside>
+  <h2>步态</h2>
+  <div class="kv"><span>相位</span><b id="v-phase">0.00</b></div>
+  <div class="kv"><span>速度</span><b id="v-speed">67.7 mm/s</b></div>
+  <button id="btnPlay" class="on">暂停步态</button>
+  <button id="btnStand">回到站立</button>
+  <div class="note">播放时按四拍爬行 + 摇尾驱动，与 MuJoCo 同一套 IK 与相位。</div>
+  <hr>
+  <h2>关节（°）</h2>
+  <div class="row"><span>髋俯仰</span><span class="val" id="v-hip">0.0</span></div>
+  <input type="range" id="s-hip" min="-37.5" max="32.5" step="0.5" value="0">
+  <div class="row"><span>髋外展</span><span class="val" id="v-roll">0.0</span></div>
+  <input type="range" id="s-roll" min="-25" max="25" step="0.5" value="0">
+  <div class="row"><span>膝</span><span class="val" id="v-knee">0.0</span></div>
+  <input type="range" id="s-knee" min="-19.9" max="50.1" step="0.5" value="0">
+  <div class="row"><span>尾巴</span><span class="val" id="v-tail">0.0</span></div>
+  <input type="range" id="s-tail" min="-35" max="35" step="1" value="0">
+  <div class="note">拖动滑杆会暂停步态，四个髋/膝/外展同步到同一角度，便于查看构型。</div>
+  <hr>
+  <h2>零件显隐</h2>
+  <div id="toggles"></div>
+  <hr>
+  <h2>爆炸</h2>
+  <input type="range" id="s-exp" min="0" max="100" value="0">
+  <hr>
+  <h2>视角</h2>
+  <button id="btnAuto">自动旋转：开</button>
+  <button id="btnReset">重置视角</button>
+  <div class="note">尺寸单位 mm；机身按髋座顶法兰安装，机身中心在髋轴上方 57 mm。</div>
+</aside></div>
+<script>__THREE__</script>
+<script>
+const D=__DATA__;
+const DEG=Math.PI/180, clamp=v=>Math.max(-1,Math.min(1,v));
+const stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));
+if('outputColorSpace' in renderer)renderer.outputColorSpace=THREE.SRGBColorSpace;
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(38,1,5,6000);
+let target=new THREE.Vector3(0,105,0), yaw=0.62, pitch=0.20, dist=520, autoRot=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x2a3a4a,1.05));
+const key=new THREE.DirectionalLight(0xffffff,1.25);key.position.set(320,520,380);scene.add(key);
+const fill=new THREE.DirectionalLight(0xa9c6e8,0.55);fill.position.set(-350,160,-260);scene.add(fill);
+const grid=new THREE.GridHelper(700,28,0x2f4a63,0x1d2c3a);scene.add(grid);
+
+const mj=new THREE.Group(); mj.rotation.x=-Math.PI/2; mj.position.y=110; scene.add(mj);
+function b64(s){const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer;}
+function geom(p){
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(b64(p.pos)),3));
+  g.setIndex(new THREE.BufferAttribute(p.dtype==='u16'?new Uint16Array(b64(p.idx)):new Uint32Array(b64(p.idx)),1));
+  g.computeVertexNormals();g.computeBoundingSphere();return g;
+}
+const MAT={
+  hip:new THREE.MeshStandardMaterial({color:0x9fb8d4,metalness:.15,roughness:.6,flatShading:true}),
+  thigh:new THREE.MeshStandardMaterial({color:0x2f6ea8,metalness:.15,roughness:.55,flatShading:true}),
+  shank:new THREE.MeshStandardMaterial({color:0x2e9e57,metalness:.15,roughness:.55,flatShading:true}),
+  tail:new THREE.MeshStandardMaterial({color:0xd35400,metalness:.1,roughness:.6,flatShading:true}),
+  torso:new THREE.MeshStandardMaterial({color:0xd6b64a,metalness:.1,roughness:.7,flatShading:true}),
+  shell:new THREE.MeshStandardMaterial({color:0xd6b64a,metalness:.1,roughness:.7,transparent:true,opacity:.55,flatShading:true}),
+  yoke:new THREE.MeshStandardMaterial({color:0x5b8fa8,metalness:.15,roughness:.6}),
+  sPitch:new THREE.MeshStandardMaterial({color:0x1f4e79,metalness:.2,roughness:.5}),
+  sRoll:new THREE.MeshStandardMaterial({color:0x2e7d32,metalness:.2,roughness:.5}),
+  sKnee:new THREE.MeshStandardMaterial({color:0xb06500,metalness:.2,roughness:.5})
+};
+const shell=new THREE.Group();mj.add(shell);
+const shellBase=new THREE.Mesh(geom(D.bodyMeshes.body_base),MAT.shell);shell.add(shellBase);
+const shellCover=new THREE.Mesh(geom(D.bodyMeshes.body_cover),MAT.shell);shell.add(shellCover);
+const shellHatch=new THREE.Mesh(geom(D.bodyMeshes.body_hatch),MAT.shell);shell.add(shellHatch);
+const screen=new THREE.Mesh(new THREE.BoxGeometry(D.display.module[2],D.display.module[0],D.display.module[1]),
+  new THREE.MeshStandardMaterial({color:0x0a0e13,metalness:.25,roughness:.35}));
+screen.position.set(D.display.pos[0],0,D.display.pos[2]);mj.add(screen);
+const eyeMat=new THREE.MeshStandardMaterial({color:0x59d0ff,emissive:0x2f8fd0,emissiveIntensity:.7,roughness:.4});
+for(const sy of [-6,6]){
+  const eye=new THREE.Mesh(new THREE.BoxGeometry(1,5,4),eyeMat);
+  eye.position.set(D.display.pos[0]+D.display.module[2]/2+0.6,sy,D.display.pos[2]);mj.add(eye);
+}
+const legs=[];
+for(const L of D.legs){
+  const hipG=new THREE.Group();
+  hipG.position.set(L.fx*D.hip[0],L.side*D.hip[1],0);
+  const rollG=new THREE.Group();hipG.add(rollG);
+  const ARM=24;
+  const arm=new THREE.Mesh(new THREE.BoxGeometry(ARM,12,12),MAT.yoke);
+  arm.position.set(L.fx*ARM/2,0,0);rollG.add(arm);
+  const hipM=new THREE.Mesh(geom(D.meshes['hip_'+L.tag]),MAT.hip);
+  hipM.position.set(L.fx*ARM,0,0);rollG.add(hipM);
+  const pitchG=new THREE.Group();pitchG.position.set(L.fx*ARM,0,0);rollG.add(pitchG);
+  const thighM=new THREE.Mesh(geom(D.meshes['thigh_'+L.tag]),MAT.thigh);pitchG.add(thighM);
+  const shankG=new THREE.Group();shankG.position.set(D.A[0],0,D.A[2]);pitchG.add(shankG);
+  const shankM=new THREE.Mesh(geom(D.meshes['shank_'+L.tag]),MAT.shank);
+  shankM.position.set(-D.A[0],0,-D.A[2]);shankG.add(shankM);
+  const SV=D.servos;
+  function sbox(spec,parent,mat){
+    const m=new THREE.Mesh(new THREE.BoxGeometry(spec.size[0],spec.size[1],spec.size[2]),mat);
+    m.position.set(spec.local[0],(spec.mirror?-1:1)*L.side*spec.local[1],spec.local[2]);
+    parent.add(m);return m;
+  }
+  const sP=sbox(SV.pitch,rollG,MAT.sPitch);
+  sP.position.x+=L.fx*ARM;
+  const sK=sbox(SV.knee,rollG,MAT.sKnee);
+  sK.position.x+=L.fx*ARM;
+  const sR=sbox(SV.roll,hipG,MAT.sRoll);
+  sR.position.x=-L.fx*30;
+  const shaft=new THREE.Mesh(new THREE.CylinderGeometry(3,3,34,16),MAT.sPitch);
+  shaft.rotation.z=Math.PI/2;shaft.position.set(-L.fx*13,0,0);hipG.add(shaft);
+  mj.add(hipG);
+  legs.push({n:L.n,fx:L.fx,side:L.side,hipG,pitchG,rollG,shankG,servos:[sP,sR,sK],parts:[hipM,thighM,shankM]});
+}
+const tailG=new THREE.Group();tailG.position.set(D.tail.mount[0],D.tail.mount[1],D.tail.mount[2]);mj.add(tailG);
+const pod=new THREE.Mesh(new THREE.BoxGeometry(26,28,14),MAT.hip);pod.position.set(-10,0,-7);tailG.add(pod);
+const tailM=new THREE.Mesh(new THREE.BoxGeometry(D.tail.len,12,6),MAT.tail);
+tailM.rotation.y=-135*DEG;
+tailM.position.set(-D.tail.len/2*Math.cos(45*DEG),0,D.tail.len/2*Math.sin(45*DEG));
+tailG.add(tailM);
+
+const G=D.gait, NEU=D.neutral, L1=D.leg_len[0], L2=D.leg_len[1];
+function ik(x,z){
+  const d=Math.min(Math.hypot(x,z),L1+L2-0.5);
+  const al=Math.atan2(z,x)/DEG;
+  const be=Math.acos(clamp((d*d+L1*L1-L2*L2)/(2*d*L1)))/DEG;
+  const ga=Math.acos(clamp((L1*L1+L2*L2-d*d)/(2*L1*L2)))/DEG;
+  return [al-be,180-ga];
+}
+function footTarget(n,t){
+  const ph=(t*G.f+G.phase[n])%1;
+  if(ph<G.duty){const u=ph/G.duty;return [G.stroke-2*G.stroke*u,-G.stance];}
+  const u=(ph-G.duty)/(1-G.duty), w=0.5-0.5*Math.cos(Math.PI*u);
+  return [-G.stroke+2*G.stroke*w,-G.stance+G.lift*Math.sin(Math.PI*u)];
+}
+function angles(n,t){
+  const [x,z]=footTarget(n,t), [th,q]=ik(x,z);
+  return [-(th-NEU[0])*DEG,-(q-NEU[1])*DEG];
+}
+function setJoint(hip,knee,roll){
+  for(const o of legs){o.pitchG.rotation.y=hip;o.shankG.rotation.y=knee;o.rollG.rotation.x=roll||0;}
+}
+let playing=true, t=0, speed=1, last=performance.now();
+function step(now){
+  requestAnimationFrame(step);
+  const dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(autoRot) yaw+=dt*0.28;
+  if(playing){
+    t=(t+dt*speed)%1e3;
+    for(const o of legs){const [h,k]=angles(o.n,t);o.pitchG.rotation.y=h;o.shankG.rotation.y=k;}
+    const tl=Math.sin(2*Math.PI*G.f*t)*D.tail.sweep*DEG;
+    tailG.rotation.z=tl;
+    const [h0,k0]=angles('FL',t);
+    document.getElementById('v-hip').textContent=(h0/DEG).toFixed(1);
+    document.getElementById('v-knee').textContent=(k0/DEG).toFixed(1);
+    document.getElementById('v-tail').textContent=(tl/DEG).toFixed(1);
+    document.getElementById('v-phase').textContent=(t*G.f%1).toFixed(2);
+  }
+  camera.position.set(target.x+dist*Math.cos(pitch)*Math.sin(yaw),
+                      target.y+dist*Math.sin(pitch),
+                      target.z+dist*Math.cos(pitch)*Math.cos(yaw));
+  camera.lookAt(target);
+  renderer.render(scene,camera);
+}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+
+const cv=renderer.domElement;let drag=null,lx=0,ly=0;
+cv.addEventListener('pointerdown',e=>{drag=(e.button===2||e.shiftKey)?'pan':'rot';lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{
+  if(!drag)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;
+  if(drag==='rot'){yaw-=dx*0.008;pitch=Math.max(-0.25,Math.min(1.35,pitch+dy*0.006));}
+  else{const s=dist*0.0018;const rx=Math.cos(yaw),rz=-Math.sin(yaw);
+    target.x-=dx*s*rx;target.z-=dx*s*rz;target.y+=dy*s;}
+});
+cv.addEventListener('pointerup',()=>drag=null);cv.addEventListener('pointercancel',()=>drag=null);
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(160,Math.min(1600,dist*Math.exp(e.deltaY*0.0011)));},{passive:false});
+
+const btnPlay=document.getElementById('btnPlay'), btnAuto=document.getElementById('btnAuto');
+btnPlay.onclick=()=>{playing=!playing;btnPlay.textContent=playing?'暂停步态':'播放步态';btnPlay.classList.toggle('on',playing);};
+btnAuto.onclick=()=>{autoRot=!autoRot;btnAuto.textContent='自动旋转：'+(autoRot?'开':'关');};
+document.getElementById('btnStand').onclick=()=>{playing=false;btnPlay.textContent='播放步态';btnPlay.classList.remove('on');
+  setJoint(0,0,0);tailG.rotation.z=0;document.getElementById('s-hip').value=0;document.getElementById('s-roll').value=0;
+  document.getElementById('s-knee').value=0;
+  document.getElementById('s-tail').value=0;document.getElementById('v-hip').textContent='0.0';
+  document.getElementById('v-roll').textContent='0.0';
+  document.getElementById('v-knee').textContent='0.0';document.getElementById('v-tail').textContent='0.0';};
+document.getElementById('btnReset').onclick=()=>{yaw=0.62;pitch=0.20;dist=520;target.set(0,105,0);};
+function bindJoint(id,vid,apply){
+  const s=document.getElementById(id);
+  s.oninput=()=>{playing=false;btnPlay.textContent='播放步态';btnPlay.classList.remove('on');
+    document.getElementById(vid).textContent=parseFloat(s.value).toFixed(1);apply(parseFloat(s.value));};
+}
+bindJoint('s-hip','v-hip',v=>{for(const o of legs)o.pitchG.rotation.y=v*DEG;});
+bindJoint('s-roll','v-roll',v=>{for(const o of legs)o.rollG.rotation.x=v*DEG;});
+bindJoint('s-knee','v-knee',v=>{for(const o of legs)o.shankG.rotation.y=v*DEG;});
+bindJoint('s-tail','v-tail',v=>{tailG.rotation.z=v*DEG;});
+
+const tg=document.getElementById('toggles');
+const groups=[['hip','髋座',0x9fb8d4],['thigh','大腿',0x2f6ea8],['shank','小腿',0x2e9e57],
+              ['servo','舵机',0x1f4e79],['tail','尾巴',0xd35400],['torso','机身壳',0xd6b64a]];
+for(const [k,label,col] of groups){
+  const d=document.createElement('div');d.className='row';
+  d.innerHTML=`<span class="sw" style="background:#${col.toString(16).padStart(6,'0')}"></span><label><input type="checkbox" checked data-k="${k}"> ${label}</label>`;
+  tg.appendChild(d);
+}
+tg.querySelectorAll('input').forEach(c=>c.onchange=()=>{
+  const k=c.dataset.k;
+  if(k==='torso'){shell.visible=c.checked;screen.visible=c.checked;}
+  else if(k==='tail')tailG.visible=c.checked;
+  else if(k==='servo')for(const o of legs)for(const s of o.servos)s.visible=c.checked;
+  else for(const o of legs)o.parts[{hip:0,thigh:1,shank:2}[k]].visible=c.checked;
+});
+document.getElementById('s-exp').oninput=e=>{
+  const v=parseFloat(e.target.value)/100;
+  for(const o of legs){
+    const k=1+v*0.55;
+    o.hipG.position.set(o.fx*D.hip[0]*k,o.side*D.hip[1]*k,0);
+  }
+  shell.position.z=v*80;
+  screen.position.z=D.display.pos[2]+v*80;
+  tailG.position.z=D.tail.mount[2]+v*55;
+};
+requestAnimationFrame(step);
+</script></body></html>

@@ -1,0 +1,9 @@
+{
+  "renode": "C:\\Users\\31022\\renode-1.17.1\\renode_1.17.1-portable\\renode.exe",
+  "exit_code": 0,
+  "booted": true,
+  "heartbeats": 3,
+  "uart": "R\nR\nR\n",
+  "faults": [],
+  "log_tail": "[02:41:00.0778] [INFO] Loaded monitor commands from: C:\\Users\\31022\\renode-1.17.1\\renode_1.17.1-portable\\scripts/monitor.py\n[02:41:00.0934] [INFO] Monitor available in telnet mode on port 1234\n[02:41:00.2000] [INFO] Including script(s): D:\\WYG\\大三上\\嵌入式大作业\\sim\\renode\\run_renode.resc\n[02:41:00.2126] [INFO] System bus created.\n[02:41:02.2945] [INFO] SynopsysEthernetMAC: Bus width not specified, defaulting to Bits32\n[02:41:02.5584] [INFO] sysbus: Loading block of 14756 bytes length at 0x8000000.\n[02:41:02.6184] [INFO] Old file D:\\WYG\\大三上\\嵌入式大作业\\sim\\renode\\out\\uart.log moved to D:\\WYG\\大三上\\嵌入式大作业\\sim\\renode\\out\\uart.log.4"
+}

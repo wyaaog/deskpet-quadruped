@@ -1,0 +1,157 @@
+{
+  "adc": {
+    "r_top_k": 100.0,
+    "r_bot_k": 33.0,
+    "ratio": 0.2481,
+    "factor": 4.0303,
+    "vref": 3.3,
+    "bits": 12,
+    "lsb_pin_mv": 0.806,
+    "lsb_vbat_mv": 3.25,
+    "vbat_max_ok": 13.3,
+    "rows": [
+      {
+        "vbat": 6.0,
+        "vpin": 1.489,
+        "code": 1847,
+        "raw": 1847,
+        "vbat_fw": 5.998,
+        "err_mv": -1.6
+      },
+      {
+        "vbat": 6.6,
+        "vpin": 1.638,
+        "code": 2032,
+        "raw": 2032,
+        "vbat_fw": 6.599,
+        "err_mv": -0.8
+      },
+      {
+        "vbat": 7.4,
+        "vpin": 1.836,
+        "code": 2278,
+        "raw": 2278,
+        "vbat_fw": 7.398,
+        "err_mv": -1.9
+      },
+      {
+        "vbat": 8.4,
+        "vpin": 2.084,
+        "code": 2586,
+        "raw": 2586,
+        "vbat_fw": 8.398,
+        "err_mv": -1.7
+      }
+    ]
+  },
+  "pwm": {
+    "osc_hz": 25000000.0,
+    "prescale_reg": 121,
+    "divider": 122,
+    "pwm_hz": 50.03,
+    "tick_us": 4.88,
+    "deg_per_lsb": 0.439,
+    "center": {
+      "rad": 0.0,
+      "deg": 0.0,
+      "us": 1500,
+      "off": 307,
+      "on": 0
+    },
+    "us_bounds": [
+      {
+        "us": 500,
+        "off": 102
+      },
+      {
+        "us": 2500,
+        "off": 512
+      }
+    ],
+    "cmd_limits": [
+      {
+        "name": "P_CMD_MIN",
+        "rad": -0.6538,
+        "deg": -37.5,
+        "us": 1083,
+        "off": 221,
+        "on": 0
+      },
+      {
+        "name": "P_CMD_MAX",
+        "rad": 0.5679,
+        "deg": 32.5,
+        "us": 1861,
+        "off": 381,
+        "on": 0
+      },
+      {
+        "name": "K_CMD_MIN",
+        "rad": -0.874,
+        "deg": -50.1,
+        "us": 943,
+        "off": 193,
+        "on": 0
+      },
+      {
+        "name": "K_CMD_MAX",
+        "rad": 0.3477,
+        "deg": 19.9,
+        "us": 1721,
+        "off": 352,
+        "on": 0
+      },
+      {
+        "name": "ROLL_CMD_MIN",
+        "rad": -0.4363,
+        "deg": -25.0,
+        "us": 1222,
+        "off": 250,
+        "on": 0
+      },
+      {
+        "name": "ROLL_CMD_MAX",
+        "rad": 0.4363,
+        "deg": 25.0,
+        "us": 1777,
+        "off": 363,
+        "on": 0
+      }
+    ],
+    "i2c": {
+      "byte_us": 22.5,
+      "tx_per_ch_us": 152.5,
+      "tx_13ch_ms": 1.982,
+      "load_13ch_pct": 9.91
+    }
+  },
+  "rails": {
+    "base": {
+      "cap_mah": 2600,
+      "rint": 0.15,
+      "i6_avg_a": 5.15,
+      "i6_peak_a": 5.2,
+      "buck_rating_a": 8.0,
+      "buck_margin_a": 2.8,
+      "i5_a": 0.232,
+      "logic_rating_a": 1.0,
+      "logic_margin_a": 0.77,
+      "vbat_min_v": 6.67,
+      "runtime_min": 32.0
+    },
+    "upgraded": {
+      "cap_mah": 3000,
+      "rint": 0.08,
+      "i6_avg_a": 5.15,
+      "i6_peak_a": 5.2,
+      "buck_rating_a": 8.0,
+      "buck_margin_a": 2.8,
+      "i5_a": 0.232,
+      "logic_rating_a": 1.0,
+      "logic_margin_a": 0.77,
+      "vbat_min_v": 7.01,
+      "runtime_min": 37.0
+    }
+  },
+  "note": "参数表估算；分压/ PWM 为解析校核，电源轨沿用 sim_power 工况"
+}

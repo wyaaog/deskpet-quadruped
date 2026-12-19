@@ -1,0 +1,16 @@
+﻿ref,footprint,x_mm,y_mm,rot_deg,note
+J1,PinSocket_1x20_P2.54mm_Vertical,0.0,34.12,0,MCU 上排
+J2,PinSocket_1x20_P2.54mm_Vertical,0.0,18.88,0,MCU 下排
+J3,PinSocket_1x06_P2.54mm_Vertical,-26.0,5.0,90,PCA 模块
+J5,PinSocket_1x08_P2.54mm_Vertical,10.5,-29.8,90,MPU6050
+J6,PinSocket_1x06_P2.54mm_Vertical,-26.0,-32.0,90,HC-05（可选）
+J7,PinSocket_1x04_P2.54mm_Vertical,22.0,10.5,90,OLED
+J8,PinSocket_1x05_P2.54mm_Vertical,21.0,-11.5,90,DFPlayer 预留
+J9,PinSocket_1x04_P2.54mm_Vertical,21.0,2.5,90,SU-03T
+J10,PinHeader_1x02_P2.54mm_Vertical,-30.4,23.0,0,电池/5V 入
+J11,PinHeader_1x04_P2.54mm_Vertical,30.0,29.0,90,SWD
+J12,PinHeader_1x02_P2.54mm_Vertical,0.0,37.0,0,降压 5V 入
+R1,R_Axial_DIN0207_P5.08mm,-31.0,14.0,90,4.7k 上拉
+R2,R_Axial_DIN0207_P5.08mm,-31.0,9.0,90,4.7k 上拉
+R3,R_Axial_DIN0207_P5.08mm,-31.0,4.0,90,100k 分压
+R4,R_Axial_DIN0207_P5.08mm,-31.0,-1.0,90,33k 分压

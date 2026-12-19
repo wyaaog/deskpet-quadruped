@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "version": "2.1",
+    "unit": "mm",
+    "note": "V2.1：取消外展，髋俯仰 MG996R 直驱大腿 + MG90S 经推杆驱动主动膝；两舵机同层上下叠置，推杆走大腿后侧；2 自由度/腿，共 8 舵机；推杆/曲柄/叉耳/脚垫/衬套全部可打印"
+  },
+  "leg": {
+    "L1_thigh": 64.0,
+    "L2_shank": 64.0,
+    "H0": 108.0,
+    "foot_x": 0.0,
+    "foot_r": 6.0
+  },
+  "joint": {
+    "pitch_min_deg": -5.0,
+    "pitch_max_deg": 65.0,
+    "knee_min_deg": -115.0,
+    "knee_max_deg": -45.0
+  },
+  "knee_pushrod": {
+    "C0_xy": [-34.0, 26.0],
+    "crank_r": 16.0,
+    "lever_r": 10.0,
+    "lever_phi_deg": 0.0,
+    "rod_len": 104.0,
+    "z_crank": 37.5,
+    "z_rod": 42.5,
+    "servo": "MG90S"
+  },
+  "gait": {
+    "freq_hz": 1.4,
+    "duty": 0.75,
+    "stroke_x": 24.0,
+    "lift": 18.0,
+    "phase": {"FL": 0.0, "RR": 0.25, "FR": 0.5, "RL": 0.75}
+  },
+  "body": {
+    "length": 150.0,
+    "width": 88.0,
+    "height": 34.0,
+    "mass_kg": 0.22,
+    "hip_x": 52.0,
+    "hip_half_width": 46.0
+  },
+  "servo_body": {
+    "MG996R": {"size": [40.7, 19.7, 42.9], "shaft_from_end_x": 10.0, "mass_g": 55.0, "torque_kgcm": 9.4},
+    "MG90S": {"size": [22.8, 12.2, 28.5], "tab_hole_span_mm": 27.5, "mass_g": 13.4, "torque_kgcm": 2.2}
+  },
+  "print": {
+    "thigh_width": 16.0,
+    "thigh_thickness": 6.0,
+    "shank_width": 14.0,
+    "shank_thickness": 6.0,
+    "hole_d": {"O2": 3.2, "A": 7.0, "F": 3.2, "K": 3.2},
+    "material": "PLA",
+    "density_g_cm3": 1.24,
+    "layer_mm": 0.2,
+    "nozzle_mm": 0.4
+  },
+  "z_layers": {
+    "servo_plate": [-21.0, -17.0],
+    "servo_body": [-17.0, 26.0],
+    "riser": [-17.0, -2.6],
+    "horn": [26.0, 28.0],
+    "thigh": [28.0, 34.0],
+    "inner_ear": [24.5, 27.5],
+    "shank": [34.5, 40.5],
+    "crank": [34.5, 40.5],
+    "pushrod": [40.5, 44.5]
+  }
+}

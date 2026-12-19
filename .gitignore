@@ -1,0 +1,26 @@
+# Keil build outputs
+嵌入式/mdk/Objects/
+嵌入式/mdk/Listings/
+嵌入式/mdk/RTE/
+嵌入式/mdk/DebugConfig/
+*.uvguix.*
+*.uvoptx.bak
+*.build_log.htm
+
+# HAL 自带手册（数百 MB，构建与阅读均不需要）
+*.chm
+
+# Python
+__pycache__/
+*.pyc
+
+# Tool / editor caches
+.trae-html-share-packages/
+.screenshots/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 第三方克隆的 EasyEDA skill（自带 .git，不属于本项目）
+硬件设计/easyeda-api-skill/

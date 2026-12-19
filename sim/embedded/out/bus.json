@@ -1,0 +1,98 @@
+{
+  "i2c_hz": 400000,
+  "byte_us": 22.5,
+  "overhead_us": 40.0,
+  "base": [
+    {
+      "name": "PCA9685 单路",
+      "bytes": 5,
+      "rate_hz": 650,
+      "time_ms": 0.152,
+      "util_pct": 9.91,
+      "note": "13 路 × 50 Hz，每路 5 B"
+    },
+    {
+      "name": "MPU6050 读",
+      "bytes": 15,
+      "rate_hz": 100,
+      "time_ms": 0.378,
+      "util_pct": 3.77,
+      "note": "14 B 数据 + 1 B 寄存器"
+    }
+  ],
+  "oled": {
+    "full20": {
+      "name": "OLED 整帧 20 fps",
+      "bytes": 1064,
+      "rate_hz": 20,
+      "time_ms": 23.98,
+      "util_pct": 47.96,
+      "note": "8 页 × (4 命令 + 129 数据)"
+    },
+    "full10": {
+      "name": "OLED 整帧 10 fps",
+      "bytes": 1064,
+      "rate_hz": 10,
+      "time_ms": 23.98,
+      "util_pct": 23.98,
+      "note": "同上，降帧率"
+    },
+    "quarter20": {
+      "name": "OLED 1/4 帧 20 fps",
+      "bytes": 266,
+      "rate_hz": 20,
+      "time_ms": 6.025,
+      "util_pct": 12.05,
+      "note": "每次 2 页"
+    },
+    "quarter10": {
+      "name": "OLED 1/4 帧 10 fps",
+      "bytes": 266,
+      "rate_hz": 10,
+      "time_ms": 6.025,
+      "util_pct": 6.02,
+      "note": "每次 2 页"
+    },
+    "eighth12": {
+      "name": "OLED 1/8 帧 12.5 fps",
+      "bytes": 133,
+      "rate_hz": 100,
+      "time_ms": 3.033,
+      "util_pct": 30.33,
+      "note": "当前固件：每 10 ms 1 页（整帧 12.5 fps）"
+    }
+  },
+  "base_util_pct": 13.68,
+  "scenarios": [
+    {
+      "oled": "OLED 整帧 20 fps",
+      "oled_util_pct": 47.96,
+      "total_util_pct": 61.64,
+      "oled_frame_ms": 23.98
+    },
+    {
+      "oled": "OLED 整帧 10 fps",
+      "oled_util_pct": 23.98,
+      "total_util_pct": 37.66,
+      "oled_frame_ms": 23.98
+    },
+    {
+      "oled": "OLED 1/4 帧 20 fps",
+      "oled_util_pct": 12.05,
+      "total_util_pct": 25.73,
+      "oled_frame_ms": 6.025
+    },
+    {
+      "oled": "OLED 1/4 帧 10 fps",
+      "oled_util_pct": 6.02,
+      "total_util_pct": 19.7,
+      "oled_frame_ms": 6.025
+    },
+    {
+      "oled": "OLED 1/8 帧 12.5 fps",
+      "oled_util_pct": 30.33,
+      "total_util_pct": 44.01,
+      "oled_frame_ms": 3.033
+    }
+  ]
+}
