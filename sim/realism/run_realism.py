@@ -38,16 +38,19 @@ CTRL_HZ = 50.0
 LOG_DT = 0.02
 
 
+N_CH = 13   # 4 roll + 4 pitch + 4 knee + 1 tail
+
+
 class ServoModel:
     def __init__(self, tau=0.0, deadband_deg=0.0, backlash_deg=0.0):
         self.tau = tau
         self.db = math.radians(deadband_deg)
         self.bl = math.radians(backlash_deg)
-        self.out = np.zeros(8)   # 4 pitch + 4 knee
-        self.cmd = np.zeros(8)
+        self.out = np.zeros(N_CH)
+        self.cmd = np.zeros(N_CH)
 
     def step(self, target, dt):
-        for i in range(8):
+        for i in range(N_CH):
             t = target[i]
             # 齿隙：输出轴在 ±bl/2 内不带动负载
             if t > self.out[i] + self.bl / 2:
@@ -86,19 +89,22 @@ def simulate(tau, deadband, backlash, mu, seed=0):
     for i in range(int(DUR / model.opt.timestep)):
         t = i * model.opt.timestep
         if i % n_ctrl == 0:
-            target = np.zeros(8)
+            target = np.zeros(N_CH)
             for j, n in enumerate(LEGS):
                 x, z, _ = LK.foot_target_stance(n, t, H)
                 q1, q2 = RSS.qpos_of(*LK.ik_m(x, z))
-                target[2 * j] = q1
-                target[2 * j + 1] = q2
+                target[4 + j] = q1
+                target[8 + j] = q2
+            target[12] = math.radians(
+                LK.CFG["tail"]["sweep_deg"]) * math.sin(2 * math.pi * LK.CFG["tail"]["freq_hz"] * t)
             cmd = servo.step(target, 1.0 / CTRL_HZ)
             for j, n in enumerate(LEGS):
-                data.ctrl[model.actuator("p_" + n).id] = cmd[2 * j]
-                data.ctrl[model.actuator("k_" + n).id] = cmd[2 * j + 1]
-            data.ctrl[model.actuator("tail").id] = math.radians(
-                LK.CFG["tail"]["sweep_deg"]) * math.sin(2 * math.pi * LK.CFG["tail"]["freq_hz"] * t)
+                data.ctrl[model.actuator("r_" + n).id] = cmd[j]
+                data.ctrl[model.actuator("p_" + n).id] = cmd[4 + j]
+                data.ctrl[model.actuator("k_" + n).id] = cmd[8 + j]
+            data.ctrl[model.actuator("tail").id] = cmd[12]
             ctrl_t = t
+        RSS.BM.apply_knee_model(model, data)
         mujoco.mj_step(model, data)
         if i % stride == 0:
             roll, pitch, _ = RSS.euler_deg(data.qpos[3:7])

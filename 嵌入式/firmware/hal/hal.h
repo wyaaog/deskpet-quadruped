@@ -12,6 +12,7 @@ int hal_i2c_write(uint8_t addr, const uint8_t *data, uint16_t len);
 int hal_i2c_read(uint8_t addr, uint8_t reg, uint8_t *data, uint16_t len);
 
 /* 串口：HC-05 / SU-03T */
+void hal_uart_init(void);
 int hal_uart_read(uint8_t *buf, int maxlen);
 void hal_uart_write(const uint8_t *buf, int len);
 

@@ -3,49 +3,49 @@
     "ratio": 0.4,
     "yaw_rate": -0.1,
     "yaw_total": -0.2,
-    "speed": 105.1,
-    "lateral": -3.7
+    "speed": 75.0,
+    "lateral": 2.4
   },
   {
     "ratio": 0.6,
-    "yaw_rate": -0.5,
-    "yaw_total": -1.6,
-    "speed": 89.6,
-    "lateral": -3.5
+    "yaw_rate": -0.1,
+    "yaw_total": -0.2,
+    "speed": 65.4,
+    "lateral": 3.1
   },
   {
     "ratio": 0.8,
-    "yaw_rate": -0.3,
-    "yaw_total": -1.0,
-    "speed": 73.9,
-    "lateral": -4.4
+    "yaw_rate": -0.1,
+    "yaw_total": -0.2,
+    "speed": 55.9,
+    "lateral": 3.4
   },
   {
     "ratio": 1.0,
-    "yaw_rate": 0.7,
-    "yaw_total": 2.2,
-    "speed": 55.9,
-    "lateral": 2.2
+    "yaw_rate": -0.1,
+    "yaw_total": -0.2,
+    "speed": 46.4,
+    "lateral": 3.6
   },
   {
     "ratio": 1.2,
-    "yaw_rate": -0.2,
-    "yaw_total": -0.5,
-    "speed": 38.5,
-    "lateral": 2.3
+    "yaw_rate": -0.0,
+    "yaw_total": -0.1,
+    "speed": 36.6,
+    "lateral": 4.0
   },
   {
     "ratio": 1.4,
-    "yaw_rate": -0.3,
-    "yaw_total": -0.9,
-    "speed": 25.5,
-    "lateral": 1.5
+    "yaw_rate": 0.1,
+    "yaw_total": 0.4,
+    "speed": 27.0,
+    "lateral": 4.6
   },
   {
     "ratio": 1.6,
-    "yaw_rate": -0.2,
-    "yaw_total": -0.6,
-    "speed": 16.5,
-    "lateral": -1.9
+    "yaw_rate": 0.2,
+    "yaw_total": 0.5,
+    "speed": 17.3,
+    "lateral": 4.6
   }
 ]

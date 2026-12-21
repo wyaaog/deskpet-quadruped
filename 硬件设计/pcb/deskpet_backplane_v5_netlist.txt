@@ -1,0 +1,1546 @@
+﻿PROTEL NETLIST 2.0
+[
+DESIGNATOR
+U1
+FOOTPRINT
+COMM-TH_L25.4-W22.9-P2.54_STM32F411CEU6_MINI
+PARTTYPE
+stm32f411ceu6_mini
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+stm32f411ceu6_mini
+PCB Layer
+Default
+Symbol
+STM32F411CEU6_MINI
+Designator
+U1
+Unique ID
+gge23
+LCSC Part Name
+stm32f411ceu6_mini
+Supplier Part
+C9900164785
+Manufacturer
+
+Manufacturer Part
+stm32f411ceu6_mini
+Supplier Footprint
+插件
+JLCPCB Part Class
+
+Datasheet
+
+Supplier
+LCSC
+3D Model Title
+COMM-TH_L25.4-W22.9-P2.54_STM32F411CEU6_MINI
+Name
+stm32f411ceu6_mini
+Description
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+STM32F411 Black Pill
+
+*
+]
+[
+DESIGNATOR
+J1
+FOOTPRINT
+HDR-TH_4P-P2.54-V-F
+PARTTYPE
+HDR-F_2.54_1x4P
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-F_2.54_1x4P
+PCB Layer
+Default
+Symbol
+2.54-1*4P母
+Designator
+J1
+Unique ID
+gge24
+Name
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+
+Manufacturer Part
+
+Supplier
+
+Supplier Part
+C2718488
+Supplier Footprint
+插件
+Description
+
+Value
+OLED SSD1306
+3D Model Title
+HDR-TH_4P-P2.54-V-F
+
+*
+]
+[
+DESIGNATOR
+J7
+FOOTPRINT
+HDR-TH_6P-P2.54-V-F
+PARTTYPE
+HDR-F_2.54_1x6P
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-F_2.54_1x6P
+PCB Layer
+Default
+Symbol
+Header-Female-2.54_1x6
+Designator
+J7
+Unique ID
+gge25
+Name
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+
+Manufacturer Part
+
+Supplier
+
+Supplier Part
+C40877
+Supplier Footprint
+插件
+Description
+
+Value
+PCA9685 IF
+3D Model Title
+HDR-TH_6P-P2.54-V-F
+
+*
+]
+[
+DESIGNATOR
+J9
+FOOTPRINT
+HDR-TH_8P-P2.54-V-F-1
+PARTTYPE
+HDR-F_2.54_1x8P
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-F_2.54_1x8P
+PCB Layer
+Default
+Symbol
+Header-Female-2.54_1x8
+Designator
+J9
+Unique ID
+gge26
+Name
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+
+Manufacturer Part
+
+Supplier
+
+Supplier Part
+C27438
+Supplier Footprint
+插件
+Description
+
+Value
+MPU6050
+3D Model Title
+HDR-F-2.54_1x8
+
+*
+]
+[
+DESIGNATOR
+J10
+FOOTPRINT
+HDR-TH_6P-P2.54-V-F
+PARTTYPE
+HDR-F_2.54_1x6P
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-F_2.54_1x6P
+PCB Layer
+Default
+Symbol
+Header-Female-2.54_1x6
+Designator
+J10
+Unique ID
+gge27
+Name
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+
+Manufacturer Part
+
+Supplier
+
+Supplier Part
+C40877
+Supplier Footprint
+插件
+Description
+
+Value
+HC-05 BT
+3D Model Title
+HDR-TH_6P-P2.54-V-F
+
+*
+]
+[
+DESIGNATOR
+J3
+FOOTPRINT
+HDR-TH_5P-P2.54-V-F
+PARTTYPE
+HDR-F_2.54_1x5P
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-F_2.54_1x5P
+PCB Layer
+Default
+Symbol
+Header-Female-2.54_1x5
+Designator
+J3
+Unique ID
+gge28
+Name
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+
+Manufacturer Part
+
+Supplier
+
+Supplier Part
+C50950
+Supplier Footprint
+插件
+Description
+
+Value
+DFPlayer
+3D Model Title
+HDR-TH_5P-P2.54-V-F
+
+*
+]
+[
+DESIGNATOR
+J4
+FOOTPRINT
+HDR-TH_4P-P2.54-V-M
+PARTTYPE
+HDR-M_2.54_1x4P
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-M_2.54_1x4P
+PCB Layer
+Default
+Symbol
+PZ254V-11-04P
+Designator
+J4
+Unique ID
+gge29
+Name
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+
+Manufacturer Part
+
+Supplier
+
+Supplier Part
+C492403
+Supplier Footprint
+插件
+Description
+
+Value
+SWD
+3D Model Title
+HDR-TH_4P-P2.54-V-M_1
+
+*
+]
+[
+DESIGNATOR
+J2
+FOOTPRINT
+HDR-TH_4P-P2.54-V-F
+PARTTYPE
+HDR-F_2.54_1x4P
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-F_2.54_1x4P
+PCB Layer
+Default
+Symbol
+2.54-1*4P母
+Designator
+J2
+Unique ID
+gge30
+Name
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+
+Manufacturer Part
+
+Supplier
+
+Supplier Part
+C2718488
+Supplier Footprint
+插件
+Description
+
+Value
+SU-03T VOICE
+3D Model Title
+HDR-TH_4P-P2.54-V-F
+
+*
+]
+[
+DESIGNATOR
+SW1
+FOOTPRINT
+KEY-TH_4P-L6.2-W6.2-P4.50-LS6.5
+PARTTYPE
+B3F-1000
+DESCRIPTION
+电路结构:单刀单掷-常开;按钮形状:圆形按钮;作用力:1N;安装方式:直插;开关长度:6mm;开关宽度:6mm;开关高度:4.3mm;触点电流:50mA;额定电压:24V;带灯:-;工作寿命:100万次;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+B3F-1000
+PCB Layer
+Default
+Symbol
+B3F-1000
+Designator
+SW1
+Unique ID
+gge31
+Name
+B3F-1000
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+OMRON(欧姆龙)
+Manufacturer Part
+B3F-1000
+Supplier
+LCSC
+Supplier Part
+C93157
+LCSC Part Name
+6mm*6mm*4.3mm 24V 50mA
+Supplier Footprint
+插件-4P,6x6mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/B3F-1000/94352.html
+Circuit
+单刀单掷-常开
+Actuator Style
+圆形按钮
+Operating Force
+1N
+Mounting Type
+直插
+Length
+6mm
+Width
+6mm
+Switch Height
+4.3mm
+Contact Current
+50mA
+Voltage Rating
+24V
+With Lamp
+-
+Termination Style
+PC引脚
+Life
+100万次
+Operating Temperature
+-25℃~+70℃
+Description
+电路结构:单刀单掷-常开;按钮形状:圆形按钮;作用力:1N;安装方式:直插;开关长度:6mm;开关宽度:6mm;开关高度:4.3mm;触点电流:50mA;额定电压:24V;带灯:-;工作寿命:100万次;
+Value
+KEY
+3D Model Title
+KEY-TH_4P-L6.0-W6.0-H4.3-LS7.5-P4.5
+
+*
+]
+[
+DESIGNATOR
+R3
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+MFR-25FBF52-100K
+DESCRIPTION
+电阻类型:金属膜电阻;阻值:100kΩ;精度:±1%;功率:250mW;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+MFR-25FBF52-100K
+PCB Layer
+Default
+Name
+100k
+Designator
+R3
+Symbol
+MFR-25FBF52-100K
+Unique ID
+gge32
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+MFR-25FBF52-100K
+Supplier
+LCSC
+Supplier Part
+C1364475
+LCSC Part Name
+金属膜电阻 100kΩ ±1% 250mW
+Supplier Footprint
+插件,D2.4xL6.3mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/MFR-25FBF52-100K/1454763.html
+Type
+金属膜电阻
+Value
+100k
+Tolerance
+±1%
+Power(Watts)
+250mW
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
+Description
+电阻类型:金属膜电阻;阻值:100kΩ;精度:±1%;功率:250mW;温度系数:±100ppm/℃;
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+
+*
+]
+[
+DESIGNATOR
+R4
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+MFR-25FBF52-33K
+DESCRIPTION
+电阻类型:金属膜电阻;阻值:33kΩ;精度:±1%;精度:±1%;功率:250mW;温度系数:±100ppm/℃;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+MFR-25FBF52-33K
+PCB Layer
+Default
+Symbol
+MFR-25FBF52-33K
+Designator
+R4
+Unique ID
+gge33
+Name
+33k
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+MFR-25FBF52-33K
+Supplier
+LCSC
+Supplier Part
+C1369843
+LCSC Part Name
+金属膜电阻 33kΩ ±1% 250mW
+Supplier Footprint
+插件,D2.4xL6.3mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/MFR-25FBF52-33K/1460132.html
+Type
+金属膜电阻
+Value
+33k
+Tolerance
+±1%
+Power(Watts)
+250mW
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
+Description
+电阻类型:金属膜电阻;阻值:33kΩ;精度:±1%;精度:±1%;功率:250mW;温度系数:±100ppm/℃;温度系数:±100ppm/℃;
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+
+*
+]
+[
+DESIGNATOR
+R1
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+MFR-25FBF52-4K7
+DESCRIPTION
+电阻类型:金属膜电阻;阻值:4.7kΩ;精度:±1%;功率:250mW;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+MFR-25FBF52-4K7
+PCB Layer
+Default
+Symbol
+MFR-25FBF52-4K7
+Designator
+R1
+Unique ID
+gge34
+Name
+4.7k
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+MFR-25FBF52-4K7
+Supplier
+LCSC
+Supplier Part
+C1371435
+LCSC Part Name
+金属膜电阻 4.7kΩ ±1% 250mW
+Supplier Footprint
+插件,D2.4xL6.3mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/MFR-25FBF52-4K7/1461724.html
+Type
+金属膜电阻
+Value
+4.7k
+Tolerance
+±1%
+Power(Watts)
+250mW
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
+Description
+电阻类型:金属膜电阻;阻值:4.7kΩ;精度:±1%;功率:250mW;温度系数:±100ppm/℃;
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+
+*
+]
+[
+DESIGNATOR
+R2
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+MFR-25FBF52-4K7
+DESCRIPTION
+电阻类型:金属膜电阻;阻值:4.7kΩ;精度:±1%;功率:250mW;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+MFR-25FBF52-4K7
+PCB Layer
+Default
+Symbol
+MFR-25FBF52-4K7
+Designator
+R2
+Unique ID
+gge35
+Name
+4.7k
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+MFR-25FBF52-4K7
+Supplier
+LCSC
+Supplier Part
+C1371435
+LCSC Part Name
+金属膜电阻 4.7kΩ ±1% 250mW
+Supplier Footprint
+插件,D2.4xL6.3mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/MFR-25FBF52-4K7/1461724.html
+Type
+金属膜电阻
+Value
+4.7k
+Tolerance
+±1%
+Power(Watts)
+250mW
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
+Description
+电阻类型:金属膜电阻;阻值:4.7kΩ;精度:±1%;功率:250mW;温度系数:±100ppm/℃;
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+
+*
+]
+
+
+[
+DESIGNATOR
+R5
+FOOTPRINT
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+PARTTYPE
+MFR-25FBF52-10K
+DESCRIPTION
+电阻类型:金属膜电阻;阻值:10kΩ;精度:±1%;功率:250mW;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+MFR-25FBF52-10K
+PCB Layer
+Default
+Symbol
+MFR-25FBF52-10K
+Designator
+R5
+Unique ID
+gge39
+Name
+10k
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+MFR-25FBF52-10K
+Supplier
+LCSC
+Supplier Part
+
+LCSC Part Name
+金属膜电阻 10kΩ ±1% 250mW
+Supplier Footprint
+插件,D2.4xL6.3mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Type
+金属膜电阻
+Value
+10k
+Tolerance
+±1%
+Power(Watts)
+250mW
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
+Description
+电阻类型:金属膜电阻;阻值:10kΩ;精度:±1%;功率:250mW;温度系数:±100ppm/℃;
+3D Model Title
+RES-TH_BD2.4-L6.3-P10.30-D0.6
+
+*
+]
+[
+DESIGNATOR
+J5
+FOOTPRINT
+CONN-TH_XY301V-A-5.0-2P
+PARTTYPE
+KF301-2P接线端子
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+KF301-2P接线端子
+PCB Layer
+Default
+Symbol
+KF301-2P接线端子
+Designator
+J5
+Unique ID
+gge36
+Name
+KF301-2P接线端子
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+
+Manufacturer Part
+KF301-2P接线端子
+Supplier
+LCSC
+Supplier Part
+C9900016950
+LCSC Part Name
+KF301-2P接线端子
+Supplier Footprint
+CK301-2P
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Description
+
+Value
+BAT 2S
+3D Model Title
+CONN-TH_XY301V-A-5.0-2P
+
+*
+]
+[
+DESIGNATOR
+J13
+FOOTPRINT
+CONN-TH_XY301V-A-5.0-2P
+PARTTYPE
+KF301-2P接线端子
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+KF301-2P接线端子
+PCB Layer
+Default
+Symbol
+KF301-2P接线端子
+Designator
+J13
+Unique ID
+gge37
+Name
+KF301-2P接线端子
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+
+Manufacturer Part
+KF301-2P接线端子
+Supplier
+LCSC
+Supplier Part
+C9900016950
+LCSC Part Name
+KF301-2P接线端子
+Supplier Footprint
+CK301-2P
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Description
+
+Value
+TP5100
+3D Model Title
+CONN-TH_XY301V-A-5.0-2P
+
+*
+]
+[
+DESIGNATOR
+J6
+FOOTPRINT
+CONN-TH_XY301V-A-5.0-2P
+PARTTYPE
+KF301-2P接线端子
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+KF301-2P接线端子
+PCB Layer
+Default
+Symbol
+KF301-2P接线端子
+Designator
+J6
+Unique ID
+gge38
+Name
+KF301-2P接线端子
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+
+Manufacturer Part
+KF301-2P接线端子
+Supplier
+LCSC
+Supplier Part
+C9900016950
+LCSC Part Name
+KF301-2P接线端子
+Supplier Footprint
+CK301-2P
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Description
+
+Value
+6V IN
+3D Model Title
+CONN-TH_XY301V-A-5.0-2P
+
+*
+]
+[
+DESIGNATOR
+J8
+FOOTPRINT
+CONN-TH_XY301V-A-5.0-2P
+PARTTYPE
+KF301-2P接线端子
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+KF301-2P接线端子
+PCB Layer
+Default
+Symbol
+KF301-2P接线端子
+Designator
+J8
+Unique ID
+gge39
+Name
+KF301-2P接线端子
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+
+Manufacturer Part
+KF301-2P接线端子
+Supplier
+LCSC
+Supplier Part
+C9900016950
+LCSC Part Name
+KF301-2P接线端子
+Supplier Footprint
+CK301-2P
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Description
+
+Value
+6V OUT
+3D Model Title
+CONN-TH_XY301V-A-5.0-2P
+
+*
+]
+[
+DESIGNATOR
+J11
+FOOTPRINT
+CONN-TH_XY301V-A-5.0-2P
+PARTTYPE
+KF301-2P接线端子
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+KF301-2P接线端子
+PCB Layer
+Default
+Symbol
+KF301-2P接线端子
+Designator
+J11
+Unique ID
+gge40
+Name
+KF301-2P接线端子
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+
+Manufacturer Part
+KF301-2P接线端子
+Supplier
+LCSC
+Supplier Part
+C9900016950
+LCSC Part Name
+KF301-2P接线端子
+Supplier Footprint
+CK301-2P
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Description
+
+Value
+5V IN
+3D Model Title
+CONN-TH_XY301V-A-5.0-2P
+
+*
+]
+[
+DESIGNATOR
+J12
+FOOTPRINT
+CONN-TH_XY301V-A-5.0-2P
+PARTTYPE
+KF301-2P接线端子
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+KF301-2P接线端子
+PCB Layer
+Default
+Symbol
+KF301-2P接线端子
+Designator
+J12
+Unique ID
+gge41
+Name
+KF301-2P接线端子
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+
+Manufacturer Part
+KF301-2P接线端子
+Supplier
+LCSC
+Supplier Part
+C9900016950
+LCSC Part Name
+KF301-2P接线端子
+Supplier Footprint
+CK301-2P
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Description
+
+Value
+5V OUT
+3D Model Title
+CONN-TH_XY301V-A-5.0-2P
+
+*
+]
+[
+DESIGNATOR
+C1
+FOOTPRINT
+CAP-TH_BD13.0-P5.00-D0.6-FD
+PARTTYPE
+CD26G1EM222K210T
+DESCRIPTION
+容值:2200uF;精度:±20%;精度:±20%;额定电压:25V;纹波电流:-;等效串联电阻(ESR):-;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+CD26G1EM222K210T
+PCB Layer
+Default
+Symbol
+CD26G1EM222K210T
+Designator
+C1
+Unique ID
+gge42
+Name
+2200uF
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+CH(创慧电子)
+Manufacturer Part
+CD26G1EM222K210T
+Supplier
+LCSC
+Supplier Part
+C46472508
+LCSC Part Name
+2200uF ±20% 25V
+Supplier Footprint
+插件,D13xL21mm
+JLCPCB Part Class
+
+Datasheet
+https://item.szlcsc.com/datasheet/CD26G1EM222K210T/48592091.html
+Value
+2200uF
+Tolerance
+±20%
+Voltage Rating
+25V
+Ripple Current
+-
+Equivalent Series Resistance(ESR)
+-
+Pin Spacing
+5mm
+Diameter
+13mm
+Height - Seated (Max)
+21mm
+Lifetime
+8000hrs@105℃
+Operating Temperature
+-40℃~+105℃
+Polarity type
+有极性
+Description
+容值:2200uF;精度:±20%;精度:±20%;额定电压:25V;纹波电流:-;等效串联电阻(ESR):-;
+3D Model Title
+CAP-TH_BD13.0-P5.00-D1.2-FD
+
+*
+]
+[
+DESIGNATOR
+C2
+FOOTPRINT
+CAP-TH_L4.0-W2.6-P5.00-D0.5
+PARTTYPE
+K104K15X7RF5UH5
+DESCRIPTION
+容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+K104K15X7RF5UH5
+PCB Layer
+Default
+Symbol
+K104K15X7RF5UH5
+Designator
+C2
+Unique ID
+gge43
+Name
+0.1uF
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+VISHAY(威世)
+Manufacturer Part
+K104K15X7RF5UH5
+Supplier
+LCSC
+Supplier Part
+C3692164
+LCSC Part Name
+100nF ±10% 50V
+Supplier Footprint
+插件,P=5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/K104K15X7RF5UH5/4259970.html
+Value
+0.1uF
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Pin Spacing
+5mm
+Description
+容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;
+3D Model Title
+CAP-TH_L4.0-W2.6-P5.00-D0.5
+
+*
+]
+[
+DESIGNATOR
+C3
+FOOTPRINT
+CAP-TH_BD10.0-P5.00-D0.6-FD
+PARTTYPE
+1000uF 16V
+DESCRIPTION
+容值:1000uF;额定电压:16V;纹波电流:680mA@120Hz;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+1000uF 16V
+PCB Layer
+Default
+Symbol
+1000UF 16V_C439782
+Designator
+C3
+Unique ID
+gge44
+Name
+1000uF
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+Chengx(承兴)
+Manufacturer Part
+1000uF 16V
+Supplier
+LCSC
+Supplier Part
+C439782
+LCSC Part Name
+KM108M016G13RR0VH2FP0 1000uF 16V
+Supplier Footprint
+插件,D10xL13mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/1000uF%252016V/438882.html
+Value
+1000uF
+Voltage Rating
+16V
+Ripple Current
+680mA@120Hz
+Pin Spacing
+5mm
+Diameter
+10mm
+Height - Seated (Max)
+13mm
+Lifetime
+2000hrs@105℃
+Operating Temperature
+-40℃~+105℃
+Polarity type
+有极性
+Description
+容值:1000uF;额定电压:16V;纹波电流:680mA@120Hz;
+3D Model Title
+CAP-TH_BD10.0-P5.00-D0.6-FD
+
+*
+]
+(
+3V3 
+U1-1 stm32f411ceu6_mini-VBAT Passive 
+U1-21 stm32f411ceu6_mini-3V3 Passive 
+J9-1 HDR-F_2.54_1x8P-1 Passive 
+J4-1 HDR-M_2.54_1x4P-1 Passive 
+J7-1 HDR-F_2.54_1x6P-1 Passive 
+R1-1 MFR-25FBF52-4K7-1 Passive 
+R2-1 MFR-25FBF52-4K7-1 Passive 
+R5-2 MFR-25FBF52-10K-2 Passive 
+)
+(
+$2N8 
+U1-2 stm32f411ceu6_mini-PB8 Passive 
+J3-3 HDR-F_2.54_1x5P-3 Input   
+)
+(
+$2N1 
+U1-3 stm32f411ceu6_mini-PB7 Passive 
+J1-4 HDR-F_2.54_1x4P-4 Passive 
+J7-4 HDR-F_2.54_1x6P-4 Passive 
+J9-4 HDR-F_2.54_1x8P-4 Passive 
+R2-2 MFR-25FBF52-4K7-2 Passive 
+)
+(
+$2N5 
+U1-4 stm32f411ceu6_mini-PB5 Passive 
+J7-5 HDR-F_2.54_1x6P-5 Passive 
+R5-1 MFR-25FBF52-10K-1 Passive 
+)
+(
+$2N10 
+U1-7 stm32f411ceu6_mini-PA13 Passive 
+J4-2 HDR-M_2.54_1x4P-2 Passive 
+)
+(
+$2N6 
+U1-9 stm32f411ceu6_mini-PA9 Passive 
+J10-3 HDR-F_2.54_1x6P-3 Passive 
+)
+(
+GND 
+U1-10 stm32f411ceu6_mini-GND Passive 
+U1-40 stm32f411ceu6_mini-GND Passive 
+J1-2 HDR-F_2.54_1x4P-2 Passive 
+J7-2 HDR-F_2.54_1x6P-2 Passive 
+J9-2 HDR-F_2.54_1x8P-2 Passive 
+J10-2 HDR-F_2.54_1x6P-2 Passive 
+J3-2 HDR-F_2.54_1x5P-2 Input   
+J4-4 HDR-M_2.54_1x4P-4 Passive 
+J2-2 HDR-F_2.54_1x4P-2 Passive 
+SW1-2 B3F-1000-2 Passive 
+R4-2 MFR-25FBF52-33K-2 Passive 
+J5-2 KF301-2P接线端子-2 Passive 
+J13-2 KF301-2P接线端子-2 Passive 
+J6-2 KF301-2P接线端子-2 Passive 
+J8-2 KF301-2P接线端子-2 Passive 
+J11-2 KF301-2P接线端子-2 Passive 
+J12-2 KF301-2P接线端子-2 Passive 
+C1-2 CD26G1EM222K210T-2 Input   
+C2-2 K104K15X7RF5UH5-2 Passive 
+C3-2 1000uF 16V-2 Input   
+)
+(
+5V 
+U1-11 stm32f411ceu6_mini-5V Passive 
+J1-1 HDR-F_2.54_1x4P-1 Passive 
+J10-1 HDR-F_2.54_1x6P-1 Passive 
+J3-1 HDR-F_2.54_1x5P-1 Input   
+J2-1 HDR-F_2.54_1x4P-1 Passive 
+J12-1 KF301-2P接线端子-1 Passive 
+)
+(
+$2N7 
+U1-13 stm32f411ceu6_mini-PA10 Passive 
+J10-4 HDR-F_2.54_1x6P-4 Passive 
+)
+(
+$2N11 
+U1-15 stm32f411ceu6_mini-PA14 Passive 
+J4-3 HDR-M_2.54_1x4P-3 Passive 
+)
+(
+$2N2 
+U1-17 stm32f411ceu6_mini-PB6 Passive 
+J1-3 HDR-F_2.54_1x4P-3 Passive 
+J7-3 HDR-F_2.54_1x6P-3 Passive 
+J9-3 HDR-F_2.54_1x8P-3 Passive 
+R1-2 MFR-25FBF52-4K7-2 Passive 
+)
+(
+$2N9 
+U1-19 stm32f411ceu6_mini-PB9 Passive 
+J3-4 HDR-F_2.54_1x5P-4 Input   
+)
+(
+$2N20 
+U1-29 stm32f411ceu6_mini-PA2 Passive 
+J2-4 HDR-F_2.54_1x4P-4 Passive 
+)
+(
+$2N24 
+U1-31 stm32f411ceu6_mini-PA1 Passive 
+R3-2 MFR-25FBF52-100K-2 Passive 
+R4-1 MFR-25FBF52-33K-1 Passive 
+)
+(
+$2N19 
+U1-32 stm32f411ceu6_mini-PA3 Passive 
+J2-3 HDR-F_2.54_1x4P-3 Passive 
+)
+(
+$2N17 
+U1-35 stm32f411ceu6_mini-PB0 Passive 
+SW1-4 B3F-1000-4 Passive 
+)
+(
+VBAT 
+R3-1 MFR-25FBF52-100K-1 Passive 
+J5-1 KF301-2P接线端子-1 Passive 
+J13-1 KF301-2P接线端子-1 Passive 
+J6-1 KF301-2P接线端子-1 Passive 
+J11-1 KF301-2P接线端子-1 Passive 
+)
+(
+6V 
+J8-1 KF301-2P接线端子-1 Passive 
+C1-1 CD26G1EM222K210T-1 Input   
+C2-1 K104K15X7RF5UH5-1 Passive 
+C3-1 1000uF 16V-1 Input   
+)

@@ -33,8 +33,8 @@ OUT.mkdir(exist_ok=True)
 LEGS = LK.LEGS
 TH1N, QN = LK.neutral_m()
 STALL_YAW = BM.ROLL_STALL
-STALL_HIP = 9.4 * 0.0980665
-STALL_KNEE = 2.2 * 0.0980665
+STALL_HIP = BM.STALL_HIP
+STALL_KNEE = BM.STALL_KNEE
 
 
 def qpos_of(th, q):

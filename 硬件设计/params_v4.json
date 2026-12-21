@@ -1,8 +1,8 @@
 {
   "meta": {
-    "version": "5.0",
+    "version": "5.2",
     "unit": "mm",
-    "note": "V5.0 = 桌宠整机唯一参数源。前后轴串联腿组：外展 MG90S 在前（轴沿 x，位于 ±42/±42），经外展臂带动俯仰 MG996R（轴位 ±93/±70）与膝 MG90S；整机 3 自由度/腿，4×3 + 尾 1 = 13 路舵机。机械、仿真、固件均只读本文件。",
+    "note": "V5.2 = 桌宠整机唯一参数源（2S 政策限制版）。前后轴串联腿组：外展 MG90S 在前（轴沿 x，位于 ±42/±42），经外展臂带动俯仰 MG996R（轴位 ±93/±70）与膝 MG90S；尾 MG90S；整机 3 自由度/腿，4×3 + 尾 1 = 13 路舵机。膝四连杆改为约 2:1 减速（曲柄1 r=7.6 mm、连杆 28.6 mm），步态取 0.75 Hz / 占空比 0.82 / 步幅 25 mm / 抬腿 8 mm / 侧序相位，2S 18650 供电。机械、仿真、固件均只读本文件。",
     "frozen": ["3 自由度/腿（外展→俯仰→膝）", "13 路舵机", "前后轴串联腿组", "V5 薄托板 + 上层壳", "仿真优先、实物后置"]
   },
   "leg": {
@@ -31,47 +31,52 @@
     "abduct_pos_mm": [42.0, 42.0, -11.4],
     "pitch_offset_mm": [51.0, 28.0, 0.0],
     "leg_offset_mm": 28.0,
-    "note": "V5 前后轴串联：外展轴 (±42, ±42, -11.4)，俯仰轴 (±93, ±70, -11.4)，臂矢量 (51, 28, 0)；外展 ±25°"
+    "note": "V5.2 前后轴串联：外展轴 (±42, ±42, -11.4)，俯仰轴 (±93, ±70, -11.4)，臂矢量 (51, 28, 0)；外展 ±25°"
   },
   "knee_para": {
     "O2_xy": [0.0, 0.0],
     "Cs_xy": [16.0, -18.0],
     "r1": 16.0,
     "r2": 20.0,
+    "crank_r_mm": 7.6,
     "beta0_deg": 30.0,
     "delta_deg": -152.46,
     "e_rot_deg": 68.68,
     "pushrod_len": 64.0,
-    "coupler_len": 24.08,
-    "servo": "MG90S"
+    "coupler_len": 28.6,
+    "servo": "MG90S",
+    "servo_to_knee_ratio": 2.0,
+    "link_efficiency": 0.9,
+    "ratio_curve": [[-0.874, 1.93], [-0.437, 1.97], [0.0, 2.0], [0.174, 2.07], [0.348, 2.23]],
+    "note": "V5.2 膝四连杆 2:1 配比：曲柄1 r=7.6 mm、连杆 28.6 mm；r1=16 为曲柄2的 E 臂，r2=20 为 Q/膝摇杆；曲柄2/推杆/膝摇杆不变；β 143–175° 伺服行程 64°，实测比值 1.93–2.23×（均值 2.0）；ratio_curve 为初始标定曲线，实测后替换"
   },
   "gait": {
-    "freq_hz": 1.3,
-    "duty": 0.75,
-    "stroke_x": 24.0,
-    "lift": 16.0,
+    "freq_hz": 0.75,
+    "duty": 0.82,
+    "stroke_x": 25.0,
+    "lift": 8.0,
     "stance_height_mm": 100.0,
-    "phase": {"FL": 0.0, "RR": 0.25, "FR": 0.5, "RL": 0.75}
+    "phase": {"FL": 0.0, "RL": 0.25, "FR": 0.5, "RR": 0.75}
   },
   "body": {
     "length": 140.0,
     "width": 130.0,
     "height": 50.0,
-    "mass_kg": 0.2105,
+    "mass_kg": 0.1719,
     "hip_x": 93.0,
     "hip_half_width": 70.0,
-    "shell_thickness_mm": 1.6,
+    "shell_thickness_mm": 1.2,
     "mount_from_hip_mm": 11.4,
-    "chassis_plate_mm": 4.0,
+    "chassis_plate_mm": 3.0,
     "upper_shell_mm": 46.0
   },
   "layout": {
-    "battery": {"type": "2S 18650 ×2", "size": [67.0, 37.0, 22.0], "pos": [0.0, 0.0, 22.4], "mass_g": 95.0},
+    "battery": {"type": "2S 18650 ×2", "size": [67.0, 37.0, 22.0], "pos": [0.0, 0.0, 22.4], "mass_g": 100.0, "capacity_mah": 3000, "internal_resistance_ohm": 0.08},
     "battery_bay": {"type": "tray", "outer": [100.0, 60.0, 29.0], "wall_mm": 1.5, "pos": [0.0, 0.0, 11.4],
                     "speaker_d_mm": 20.0, "speaker_h_mm": 6.0, "grille_d_mm": 1.5, "grille_n": 13},
-    "backplane": {"size": [100.0, 80.0, 1.6], "pos": [0.0, 0.0, 39.4], "mass_g": 25.0,
-                  "holes": [[44.0, 34.0], [-44.0, 34.0], [44.0, -34.0], [-44.0, -34.0]], "hole_d_mm": 2.5,
-                  "mount": "托板上四柱，M2 自下而上；仅插件焊"},
+    "backplane": {"size": [66.0, 80.0, 1.6], "pos": [0.0, 0.0, 39.4], "mass_g": 25.0,
+                  "holes": [[30.0, 37.0], [-30.0, 37.0], [30.0, -37.0], [-30.0, -37.0]], "hole_d_mm": 2.4,
+                  "mount": "66×80 背板，4×M2 自下而上；仅插件焊"},
     "modules": {
       "mcu": {"name": "STM32F411 Black Pill", "size": [53.0, 21.0, 18.0], "pos": [-0.5, 25.5], "mass_g": 20.0},
       "pca": [{"addr": "0x40", "size": [42.0, 20.0, 12.0], "pos": [-6.0, 5.0], "mass_g": 8.0}],
@@ -112,7 +117,8 @@
     "mount_holes": "4×M2，间距 23.5",
     "tilt_deg": 0.0,
     "window_mm": [24.0, 13.0],
-    "fps": 20
+    "fps": 20,
+    "mass_g": 5.0
   },
   "electronics": {
     "mcu": "STM32F411CEU6",
@@ -126,17 +132,34 @@
       "tail": 12,
       "spare_near": [13, 14, 15]
     },
+    "servo_cal": {
+      "note": "逐路标定后修改；索引=PCA通道0..15，缺省中位1500us/正向/500..2500us",
+      "center_us": [1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500],
+      "dir": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      "min_us": [500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500],
+      "max_us": [2500, 2500, 2500, 2500, 2500, 2500, 2500, 2500, 2500, 2500, 2500, 2500, 2500]
+    },
     "servo_bus": {"chips": ["0x40"], "capacity": 16, "exported": 16},
     "imu": {"model": "MPU6050", "addr": "0x68"},
     "comm": {"model": "HC-05", "uart": "USART1", "baud": 115200},
     "i2c_bus": {"rate_hz": 400000, "devices": ["PCA9685@0x40", "SSD1306@0x3C", "MPU6050@0x68"]},
-    "servo_supply": {"nominal_v": 5.0, "peak_a": 6.0, "rail_cap_uf": 2200},
+    "pca_vcc_v": 3.3,
+    "pca_oe_pullup": {"value": "10k", "to": "3V3", "note": "OE 低有效，外接 10k 上拉保证上电禁能"},
+    "servo_supply": {"nominal_v": 6.0, "peak_a": 8.0, "rail_cap_uf": 3200},
     "logic_supply_v": 3.3,
-    "battery": {"type": "2S Li-ion 18650", "v_nominal": 7.4, "capacity_mah": 2600},
+    "battery": {"type": "2S Li-ion 18650", "v_nominal": 7.4, "capacity_mah": 3000, "internal_resistance_ohm": 0.08},
     "spare_io": {"servo_pwm": 7, "pwm": 2, "uart": 1, "adc": 2, "i2c_connector": 1},
     "mass_g": 61.0,
-    "fastener_g": 68.4,
-    "linkage_per_leg_g": 9.7,
+    "aux_mass_g": {
+      "voice_module": 5.0,
+      "speaker": 5.0,
+      "harness_headers": 12.0,
+      "charger_tp5100": 4.0,
+      "switch_fuse": 3.0,
+      "buck_5v": 7.0
+    },
+    "fastener_g": 58.4,
+    "linkage_per_leg_g": 9.5,
     "voice": {
       "model": "SU-03T", "uart": "USART2", "baud": 9600, "supply_v": 5.0,
       "current_ma_avg": 60, "current_ma_peak": 200, "command_max": 150,
@@ -154,16 +177,21 @@
       "note": "当前只装 SU-03T 内置 1.8W 功放，DFPlayer 位置与 PB8/PB9 预留"
     },
     "power": {
-      "battery": "2S 18650 ×2（2600 mAh）",
+      "battery": "2S 18650 ×2（3000 mAh 低内阻，约 100 g）",
       "servo_rail_v": 6.0,
       "servo_buck": "6V/8A 降压",
       "logic_rail_v": 5.0,
       "logic_buck": "5V/1A 降压",
       "charge": "TP5100 2S 充电板 + Type-C 口（内置充电，不用取电池）",
-      "note": "舵机轨 6 V 是为了拿满 MG996R/MG90S 的标称力矩；5 V 单轨会欠 17%"
+      "protection": {
+        "main_switch": "总开关 ≥10A，串联在电池正极",
+        "fuse": "8A 保险丝（6V 舵机轨）",
+        "reverse": "防反接/防反接端子"
+      },
+      "note": "2S 政策限制版：俯仰 MG996R ×4、外展/膝/尾 MG90S ×9；膝 2:1 连杆等效提高膝力矩上限；6V 轨峰值约 6.5 A，8A 模块余量约 1.5 A；PCA9685 VCC 由 3V3 供电，OE 外接 10k 上拉到 3V3；正式电池 3000mAh/0.08Ω"
     },
     "pinmap": {
-      "PA1": {"net": "VBAT_ADC", "func": "ADC1_IN1", "dir": "in", "note": "电池分压 100k/33k；PA0 是板载按键，故改用 PA1"},
+      "PA1": {"net": "VBAT_ADC", "func": "ADC1_IN1", "dir": "in", "note": "电池分压 100k/33k；2S 6.6 V 告警阈值 1.638 V；PA0 是板载按键，故改用 PA1"},
       "PA2": {"net": "VOICE_RX", "func": "USART2_TX", "dir": "out", "note": "→ SU-03T RX"},
       "PA3": {"net": "VOICE_TX", "func": "USART2_RX", "dir": "in", "note": "← SU-03T TX"},
       "PA4": {"net": "DFP_BUSY", "func": "GPIO_EXTI", "dir": "in", "note": "DFPlayer BUSY（预留）"},
@@ -174,7 +202,7 @@
       "PA13": {"net": "SWDIO", "func": "SWDIO", "dir": "io", "note": "仅 SWD 4P 排针，J11 对应针为 NC"},
       "PA14": {"net": "SWCLK", "func": "SWCLK", "dir": "in", "note": "仅 SWD 4P 排针，J11 对应针为 NC"},
       "PB0": {"net": "KEY", "func": "GPIO", "dir": "in", "note": "用户按键，内部上拉"},
-      "PB5": {"net": "PCA_OE", "func": "GPIO", "dir": "out", "note": "PCA9685 OE，低有效"},
+      "PB5": {"net": "PCA_OE", "func": "GPIO", "dir": "out", "note": "PCA9685 OE，低有效；外接 10k 上拉到 3V3 保证上电禁能"},
       "PB6": {"net": "I2C_SCL", "func": "I2C1_SCL", "dir": "io", "note": "4.7k 上拉"},
       "PB7": {"net": "I2C_SDA", "func": "I2C1_SDA", "dir": "io", "note": "4.7k 上拉"},
       "PB8": {"net": "DFP_RX", "func": "GPIO（软串口 TX）", "dir": "out", "note": "→ DFPlayer RX（预留）；Black Pill 未引出 PC6"},
@@ -193,9 +221,9 @@
     "rates_hz": {"servo": 50, "gait": 100, "imu": 100, "face": 20, "comm": 20}
   },
   "servo_body": {
-    "MG996R": {"size": [40.7, 19.7, 42.9], "shaft_from_end_x": 10.0, "mass_g": 55.0, "torque_kgcm": 9.4, "stall_a": 2.5},
-    "MG90S": {"size": [22.8, 12.2, 28.5], "tab_hole_span_mm": 27.5, "mass_g": 13.4, "torque_kgcm": 2.2, "stall_a": 0.7},
-    "MG92B": {"size": [22.8, 12.2, 28.5], "tab_hole_span_mm": 27.5, "mass_g": 13.4, "torque_kgcm": 2.5, "stall_a": 0.7}
+    "MG996R": {"size": [40.7, 19.7, 42.9], "shaft_from_end_x": 10.0, "mass_g": 55.0, "torque_kgcm": 9.4, "stall_a": 2.5, "speed_s_60deg": 0.14},
+    "MG90S": {"size": [22.8, 12.2, 28.5], "tab_hole_span_mm": 27.5, "mass_g": 13.4, "torque_kgcm": 2.2, "stall_a": 0.7, "speed_s_60deg": 0.10},
+    "MG92B": {"size": [22.8, 12.2, 28.5], "tab_hole_span_mm": 27.5, "mass_g": 13.4, "torque_kgcm": 2.5, "stall_a": 0.7, "speed_s_60deg": 0.10}
   },
   "print": {
     "thigh_width": 16.0,

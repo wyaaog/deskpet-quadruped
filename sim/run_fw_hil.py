@@ -54,6 +54,7 @@ def main():
             ctrl[ids_k[j]] = np.interp(now, t, k[:, j])
         ctrl[id_t] = np.interp(now, t, tail)
         data.ctrl[:] = ctrl
+        RPS.BM.apply_knee_model(model, data)
         mujoco.mj_step(model, data)
         if i % 10 == 0:
             w, x, y, z = data.qpos[3:7]

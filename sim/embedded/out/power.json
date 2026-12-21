@@ -1,22 +1,26 @@
 {
   "base": {
-    "cap_mah": 2600,
-    "rint": 0.15,
-    "avg_a": 4.81,
-    "peak_a": 4.86,
-    "vmin_v": 6.67,
+    "cap_mah": 3000,
+    "rint": 0.08,
+    "vnom": 7.4,
+    "vlow": 6.6,
+    "avg_a": 5.19,
+    "peak_a": 6.03,
+    "vmin_v": 6.92,
     "low_voltage_s": 0.0,
-    "runtime_h": 0.54,
-    "runtime_min": 32.0
+    "runtime_h": 0.58,
+    "runtime_min": 35.0
   },
   "upgraded": {
     "cap_mah": 3000,
-    "rint": 0.08,
-    "avg_a": 4.81,
-    "peak_a": 4.86,
-    "vmin_v": 7.01,
+    "rint": 0.06,
+    "vnom": 7.4,
+    "vlow": 6.6,
+    "avg_a": 5.19,
+    "peak_a": 6.03,
+    "vmin_v": 7.04,
     "low_voltage_s": 0.0,
-    "runtime_h": 0.62,
-    "runtime_min": 37.0
+    "runtime_h": 0.58,
+    "runtime_min": 35.0
   }
 }

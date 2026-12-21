@@ -10,6 +10,8 @@
 #define CROUCH_HEIGHT_MM 80.0f
 #define SLEEP_HEIGHT_MM  76.0f
 #define HEIGHT_SLEW_MM_S 40.0f
+#define BATT_LOW_MV      6600
+#define BATT_LOW_TICKS   20      /* 20 × 10 ms = 200 ms 连续欠压进入 FAULT */
 
 static float slew(float cur, float tgt, float max_delta)
 {
@@ -72,6 +74,16 @@ void robot_step(robot_t *r, float dt)
     r->t += dt;
     r->t_total += dt;
 
+    r->batt_mv = hal_adc_mv();
+    if (r->batt_mv < BATT_LOW_MV) {
+        if (r->low_cnt < BATT_LOW_TICKS) r->low_cnt++;
+    } else if (r->low_cnt > 0) {
+        r->low_cnt--;
+    }
+    if (r->low_cnt >= BATT_LOW_TICKS && r->state != ST_FAULT)
+        robot_set_state(r, ST_FAULT);
+    if (r->state == ST_FAULT) tgt_blend = 0.0f;
+
     if (r->state == ST_CROUCH) target_h = CROUCH_HEIGHT_MM;
     if (r->state == ST_SLEEP) target_h = SLEEP_HEIGHT_MM;
     r->height_mm = slew(r->height_mm, target_h, HEIGHT_SLEW_MM_S * dt);
@@ -104,16 +116,15 @@ void robot_step(robot_t *r, float dt)
         z = -r->height_mm + b * (g.z + r->height_mm);
 
         gait_cmd3(i, x, y, z, &roll, &p, &k);
+        if (r->state == ST_FAULT) {
+            roll = 0.0f;
+            p = 0.0f;
+            k = 0.0f;
+        }
 
         r->roll[i] = slew(r->roll[i], roll, SLEW_RAD_S * dt);
         r->pitch[i] = slew(r->pitch[i], p, SLEW_RAD_S * dt);
         r->knee[i] = slew(r->knee[i], k, SLEW_RAD_S * dt);
-
-        if (r->state == ST_FAULT) {
-            r->roll[i] = 0.0f;
-            r->pitch[i] = 0.0f;
-            r->knee[i] = 0.0f;
-        }
     }
     if (r->tail_wag)
         r->tail = TAIL_SWEEP_RAD * sinf(6.283185307f * TAIL_FREQ_HZ * r->t);
@@ -127,7 +138,7 @@ void robot_apply(const robot_t *r)
     for (i = 0; i < 4; i++) {
         hal_servo_write(ABDUCT_CH[i], r->roll[i]);
         hal_servo_write(PITCH_CH[i], r->pitch[i]);
-        hal_servo_write(KNEE_CH[i], r->knee[i]);
+        hal_servo_write(KNEE_CH[i], gait_knee_to_servo(r->knee[i]));
     }
     hal_servo_write(TAIL_CH, r->tail);
 }

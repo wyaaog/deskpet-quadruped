@@ -19,6 +19,7 @@ extern ADC_HandleTypeDef hadc1;
 /* Renode 变体：没有 PCA9685/OLED/ADC 外设模型，用 stub 保证固件逻辑可跑 */
 void hal_servo_init(void) {}
 void hal_servo_write(int ch, float rad) { (void)ch; (void)rad; }
+void hal_uart_init(void) {}
 int hal_i2c_write(uint8_t addr, const uint8_t *data, uint16_t len)
 {
     (void)addr; (void)data; (void)len;
@@ -31,9 +32,17 @@ int hal_i2c_read(uint8_t addr, uint8_t reg, uint8_t *data, uint16_t len)
 }
 uint16_t hal_adc_mv(void) { return 7400; }
 #else
-static void pca_write(uint8_t reg, uint8_t val)
+static uint16_t pca_err_count;
+
+static int pca_write(uint8_t reg, uint8_t val)
 {
-    HAL_I2C_Mem_Write(&hi2c1, PCA9685_ADDR << 1, reg, 1, &val, 1, 10);
+    int i;
+    for (i = 0; i < 3; i++) {
+        if (HAL_I2C_Mem_Write(&hi2c1, PCA9685_ADDR << 1, reg, 1, &val, 1, 10) == HAL_OK)
+            return 0;
+    }
+    pca_err_count++;
+    return 1;
 }
 
 void hal_servo_init(void)
@@ -42,22 +51,27 @@ void hal_servo_init(void)
     pca_write(PCA9685_PRESCALE, 121u);            /* 50 Hz @25 MHz osc */
     pca_write(PCA9685_MODE1, 0x20u);              /* auto-increment, wake */
     HAL_Delay(1);
+    pca_write(PCA9685_MODE1, 0xA0u);              /* RESTART + AI */
+    HAL_Delay(1);
 }
 
 void hal_servo_write(int ch, float rad)
 {
-    int us = (int)(SERVO_CENTER_US + rad * SERVO_US_PER_RAD);
+    float center = SERVO_CENTER_US_TBL[ch];
+    float dir = SERVO_DIR_TBL[ch];
+    int us = (int)(center + dir * rad * SERVO_US_PER_RAD);
     uint16_t off;
     uint8_t buf[4];
-    if (us < SERVO_US_MIN) us = SERVO_US_MIN;
-    if (us > SERVO_US_MAX) us = SERVO_US_MAX;
+    if (us < SERVO_MIN_US_TBL[ch]) us = SERVO_MIN_US_TBL[ch];
+    if (us > SERVO_MAX_US_TBL[ch]) us = SERVO_MAX_US_TBL[ch];
     off = (uint16_t)(((float)us * 4096.0f) / 20000.0f);
     buf[0] = 0;
     buf[1] = 0;
     buf[2] = (uint8_t)(off & 0xFF);
     buf[3] = (uint8_t)(off >> 8);
-    HAL_I2C_Mem_Write(&hi2c1, PCA9685_ADDR << 1,
-                      (uint8_t)(PCA9685_LED0_ON_L + 4 * ch), 1, buf, 4, 10);
+    if (HAL_I2C_Mem_Write(&hi2c1, PCA9685_ADDR << 1,
+                          (uint8_t)(PCA9685_LED0_ON_L + 4 * ch), 1, buf, 4, 10) != HAL_OK)
+        pca_err_count++;
 }
 
 int hal_i2c_write(uint8_t addr, const uint8_t *data, uint16_t len)
@@ -71,11 +85,44 @@ int hal_i2c_read(uint8_t addr, uint8_t reg, uint8_t *data, uint16_t len)
 }
 #endif
 
+#define UART_RX_RING 128
+static volatile uint8_t uart_rx_buf[UART_RX_RING];
+static volatile uint16_t uart_rx_head, uart_rx_tail;
+static uint8_t uart_rx_byte;
+
+void hal_uart_init(void)
+{
+#ifdef PET_RENODE
+    uart_rx_head = uart_rx_tail = 0;
+#else
+    uart_rx_head = uart_rx_tail = 0;
+    HAL_UART_Receive_IT(&huart1, &uart_rx_byte, 1);
+#endif
+}
+
+#ifndef PET_RENODE
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+{
+    if (huart == &huart1) {
+        uint16_t next = (uint16_t)((uart_rx_head + 1u) % UART_RX_RING);
+        if (next != uart_rx_tail) {
+            uart_rx_buf[uart_rx_head] = uart_rx_byte;
+            uart_rx_head = next;
+        }
+        HAL_UART_Receive_IT(&huart1, &uart_rx_byte, 1);
+    }
+}
+#endif
+
 int hal_uart_read(uint8_t *buf, int maxlen)
 {
+    int n = 0;
     if (maxlen <= 0) return 0;
-    if (HAL_UART_Receive(&huart1, buf, 1, 0) != HAL_OK) return 0;
-    return 1;
+    while (n < maxlen && uart_rx_tail != uart_rx_head) {
+        buf[n++] = uart_rx_buf[uart_rx_tail];
+        uart_rx_tail = (uint16_t)((uart_rx_tail + 1u) % UART_RX_RING);
+    }
+    return n;
 }
 
 void hal_uart_write(const uint8_t *buf, int len)

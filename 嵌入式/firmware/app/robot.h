@@ -1,6 +1,8 @@
 #ifndef ROBOT_H
 #define ROBOT_H
 
+#include <stdint.h>
+
 typedef enum {
     ST_BOOT = 0,
     ST_STAND,
@@ -21,6 +23,8 @@ typedef struct {
     float omega_dps;      /* 转向角速度，+左转 */
     float walk_dir;       /* +1 前进，-1 后退 */
     int tail_wag;         /* 站立时独立摆尾 */
+    uint16_t batt_mv;     /* 最近一次电池电压 mV */
+    uint16_t low_cnt;     /* 欠压连续计数（10 ms/次） */
     float roll[4];        /* 外展命令 rad */
     float pitch[4];       /* 俯仰命令 rad（相对中位） */
     float knee[4];        /* 膝命令 rad */

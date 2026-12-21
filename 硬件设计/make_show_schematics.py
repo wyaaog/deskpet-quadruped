@@ -134,8 +134,8 @@ def save(fig, name):
 
 # ---------------------------------------------------------------- fig00 总览
 def fig00():
-    fig, ax = canvas("桌宠四足机器人 V5 · 系统总览",
-                     "STM32F411 ｜ 13 路舵机（4 外展 + 4 俯仰 + 4 膝 + 1 尾）｜ 2S 18650 → 6 V 舵机轨 + 5 V / 3V3 逻辑轨")
+    fig, ax = canvas("桌宠四足机器人 V5.2 · 系统总览",
+                     "STM32F411 ｜ 13 路舵机（4×MG996R 俯仰 + 9×MG90S）｜ 整机 0.9995 kg ｜ 2S 18650 → 6 V/8 A 舵机轨 + 5 V/1 A 逻辑轨")
 
     # 电源列
     box(ax, 10, 62, 38, 15, "2S 18650 · 7.4 V（6.0–8.4 V）",
@@ -144,14 +144,14 @@ def fig00():
         fc=GREEN_FC, ec=GREEN, fs=8.2, gap=3.0)
     box(ax, 10, 42, 38, 13, "6 V / 8 A 降压（舵机轨）",
         ["→ PCA9685 V+（J8 / J7）· 13 路舵机",
-         "峰值 ≈ 5.2 A · 余量 2.8 A"],
+         "峰值 ≈ 6.5 A · 余量 1.5 A"],
         fc=ORANGE_FC, ec=ORANGE, fs=8.2, gap=2.9)
     box(ax, 10, 22, 38, 13, "5 V / 1 A 降压（逻辑轨）",
-        ["→ MCU / OLED / 蓝牙 / 语音 / PCA VCC",
-         "负载 ≈ 0.23 A"],
+        ["→ MCU / OLED / 蓝牙 / 语音",
+         "负载 ≈ 0.23 A · 余量 0.77 A"],
         fc=GREEN_FC, ec=GREEN, fs=8.2, gap=2.9)
     box(ax, 10, 4, 38, 12, "Black Pill 板载 3.3 V LDO",
-        ["3V3 → MPU6050 / 4.7k 上拉 / SWD"],
+        ["3V3 → PCA VCC / MPU6050 / 4.7k 上拉 / SWD"],
         fc=PURPLE_FC, ec=PURPLE, fs=8.4)
 
     # VBAT 母线
@@ -172,7 +172,7 @@ def fig00():
     # PCA9685
     box(ax, 56, 10, 44, 24, "PCA9685 · 0x40 · 16 路 PWM",
         ["I2C1 400 kHz（PB6/PB7，4.7k 上拉）",
-         "50 Hz · 12 bit · VCC 5 V · V+ 6 V",
+         "50 Hz · 12 bit · VCC 3.3 V · V+ 6 V",
          "CH0–3 外展 · CH4–7 俯仰 · CH8–11 膝",
          "CH12 尾 · CH13–15 预留 · OE←PB5"],
         fc=ORANGE_FC, ec=ORANGE, fs=8.4, gap=3.0)
@@ -203,9 +203,9 @@ def fig00():
         ["PA2(TX) / PA3(RX) · 离线唤醒（预留）"],
         fc=TEAL_FC, ec=TEAL, fs=8.4)
     box(ax, 108, 5, 49, 17, "13 路舵机（6 V 轨）",
-        ["4× MG996R 俯仰 + 8× MG90S（外展 / 膝）",
-         "+ 1× MG90S 尾 · PWM 50 Hz · 12 bit",
-         "瓶颈：膝 / 外展 MG90S 力矩 100%（模块五）"],
+        ["4× MG996R 俯仰 + 9× MG90S（外展/膝/尾）",
+         "PWM 50 Hz · 12 bit · 整机 0.9995 kg",
+         "膝 2:1 连杆：峰值 86% 不饱和 · 转向外展仍触限"],
         fc=RED_FC, ec=RED, fs=8.2, gap=3.0)
 
     # 总线
@@ -224,7 +224,7 @@ def fig00():
     wire(ax, [(100, 18), (104, 18), (104, 14), (108, 14)], RED, lw=1.7)
     txt(ax, 104, 21.2, "PWM CH0–12", RED, fs=7.8)
 
-    txt(ax, 2.5, 1.2, "注：数据源 参数 params_v4.json · 网络表 backplane_v2_nets.csv · 固件 firmware/ ；"
+    txt(ax, 2.5, 1.2, "注：数据源 参数 params_v4.json · 网表 deskpet_backplane_v5_netlist.txt · 固件 firmware/ ；"
         "MPU6050 / SU-03T / DFPlayer 为硬件预留，当前固件未接入驱动。", "#64748b", fs=8.0, ha="left")
     save(fig, "fig00_系统总览")
 
@@ -235,7 +235,7 @@ def fig01():
                      "对应代码：port/stm32/stm32_port.c · hal_adc_mv() ｜ 仿真：sim/embedded/sim_power.py、sim_circuit.py")
 
     box(ax, 4, 62, 30, 15, "2S 18650 · 7.4 V",
-        ["6.0–8.4 V · 2600 / 3000 mAh", "保护板 10 A + 电源开关", "J5 / J6 ← VBAT"],
+        ["6.0–8.4 V · 3000 mAh 低内阻", "保护板 10 A + 总开关 + 8 A 保险丝", "J5 / J6 ← VBAT（防反接）"],
         fc=GREEN_FC, ec=GREEN, fs=8.2, gap=2.9)
     box(ax, 40, 74, 36, 6.5, "TP5100 2S 充电（Type-C → 电池）", [],
         fc=GREEN_FC, ec=GREEN, tfs=8.8)
@@ -247,7 +247,7 @@ def fig01():
     dot(ax, 38.5, 44, GREEN)
 
     box(ax, 44, 56, 36, 12, "6 V / 8 A 降压模块",
-        ["入：VBAT（J6）· 出：6 V 舵机轨", "峰值 5.2 A → 余量 2.8 A"],
+        ["入：VBAT（J6）· 出：6 V 舵机轨", "峰值 6.5 A → 余量 1.5 A"],
         fc=ORANGE_FC, ec=ORANGE, fs=8.4)
     arrow(ax, (38.5, 62), (44, 62), ORANGE)
 
@@ -283,16 +283,16 @@ def fig01():
         dot(ax, cx, 62, ORANGE)
     arrow(ax, (101.5, 62), (108, 62), ORANGE)
     box(ax, 108, 54, 48, 16, "PCA9685 V+ → 13 路舵机（6 V）",
-        ["4× MG996R（俯仰）+ 8× MG90S（外展 / 膝）", "+ 1× MG90S（尾）· 50 Hz PWM", "2200µF + 0.1µF 入口 · 1000µF 就近"],
-        fc=ORANGE_FC, ec=ORANGE, fs=8.3, gap=3.0)
+        ["4× MG996R 俯仰 + 9× MG90S（外展/膝/尾）", "50 Hz PWM · 整机 0.9995 kg（含补全电子件）· 6 V 轨峰值 6.5 A", "2200µF + 0.1µF 入口 · 1000µF 就近"],
+        fc=ORANGE_FC, ec=ORANGE, fs=8.1, gap=3.0)
 
     box(ax, 108, 34, 48, 16, "5 V 逻辑轨（1 A）",
-        ["Black Pill 5V · OLED · HC-05", "SU-03T · PCA9685 VCC · DFPlayer", "单点共地：功率地 / 逻辑地汇于电池负端"],
+        ["Black Pill 5V · OLED · HC-05", "SU-03T · DFPlayer · 5V 逻辑负载", "单点共地：功率地 / 逻辑地汇于电池负端"],
         fc=GREEN_FC, ec=GREEN, fs=8.3, gap=3.0)
     arrow(ax, (80, 44), (108, 44), GREEN)
 
     box(ax, 108, 19, 48, 13, "3V3 逻辑轨",
-        ["MPU6050（J9）· R1/R2 4.7k I2C 上拉", "SWD J4 · Black Pill 3V3"],
+        ["PCA9685 VCC（J7）· MPU6050（J9）", "R1/R2 4.7k I2C 上拉 · R5 10k OE 上拉 · SWD J4"],
         fc=PURPLE_FC, ec=PURPLE, fs=8.2, gap=2.9)
     arrow(ax, (80, 26), (108, 26), PURPLE)
 
@@ -301,7 +301,7 @@ def fig01():
          "6.0/6.6/7.4/8.4 V 误差 < ±2 mV；欠压降速待实现"],
         fc=GRAY_FC, ec=GRAY, fs=7.9, gap=2.9)
 
-    txt(ax, 4, 1.2, "说明：舵机轨 6 V / 8 A（V5），逻辑 5 V / 1 A；ADC 参考 3.3 V。电容为设计规范值（入口 2200µF + 0.1µF，PCA 就近 1000µF）。",
+    txt(ax, 4, 1.2, "说明：V5.2 2S 政策限制版（俯仰 MG996R + 外展/膝/尾 MG90S）；6 V 轨峰值 6.5 A，8 A 余量 1.5 A；逻辑 5 V / 1 A；ADC 参考 3.3 V，欠压阈值 6.6 V。",
         "#64748b", fs=8.0, ha="left")
     save(fig, "fig01_模块一_电源")
 
@@ -402,12 +402,12 @@ def fig03():
     box(ax, 62, 40, 44, 34, "PCA9685 模块 · 0x40",
         ["16 路 · 12 bit PWM · 内部 25 MHz 振荡器",
          "PRESCALE = 121 → 50.03 Hz",
-         "VCC = 5 V（逻辑）· V+ = 6 V（舵机）",
+         "VCC = 3.3 V（逻辑）· V+ = 6 V（舵机）",
          "A0–A5 = 0 → 7 bit 地址 0x40",
-         "OE ← PB5（J7.5）· INT 未用",
+         "OE ← PB5（J7.5）· R5 10k 上拉到 3V3 · INT 未用",
          "I2C 写：LED0_ON_L + 4×CH（5 B）"],
         fc=ORANGE_FC, ec=ORANGE, fs=8.2, gap=3.0)
-    badge(ax, 66, 75.2, 16, 4.2, "5 V → VCC", GREEN_FC, GREEN, fs=7.8)
+    badge(ax, 66, 75.2, 16, 4.2, "3.3 V → VCC", GREEN_FC, GREEN, fs=7.8)
     badge(ax, 86, 75.2, 16, 4.2, "6 V → V+", ORANGE_FC, ORANGE, fs=7.8)
 
     # PWM 输出母线
@@ -418,7 +418,7 @@ def fig03():
     rows = [
         (73, "CH0–3 外展 ×4 · MG90S", "FL / FR / RL / RR（±25°）", BLUE_FC, BLUE),
         (60, "CH4–7 俯仰 ×4 · MG996R", "FL / FR / RL / RR（大腿）", BLUE_FC, BLUE),
-        (47, "CH8–11 膝 ×4 · MG90S", "FL / FR / RL / RR（小腿）", BLUE_FC, BLUE),
+        (47, "CH8–11 膝 ×4 · MG90S", "FL / FR / RL / RR（小腿 · 2:1 连杆）", BLUE_FC, BLUE),
         (34, "CH12 尾 · MG90S", "±35° · 与步态同频 1.3 Hz", BLUE_FC, BLUE),
         (21, "CH13–15 预留 ×3", "同一 6 V 轨 / 模块 3P 排针", GRAY_FC, GRAY),
     ]
@@ -565,16 +565,17 @@ def fig05():
         fc=GRAY_FC, ec=GRAY, tfs=10.4, fs=8.2, gap=3.05)
 
     # 步态相位
-    box(ax, 56, 12, 48, 30, "四拍爬行步态（1.3 Hz · 占空比 0.75）", [], fc=ORANGE_FC, ec=ORANGE, tfs=10.2)
+    box(ax, 56, 12, 48, 30, "四拍爬行步态（中间档：0.85 Hz · 占空比 0.82）", [], fc=ORANGE_FC, ec=ORANGE, tfs=10.2)
     legs = [("FL 0.00", 0.00), ("RR 0.25", 0.25), ("FR 0.50", 0.50), ("RL 0.75", 0.75)]
     x0, x1 = 69, 101
+    duty = 0.82
     for i, (leg, ph) in enumerate(legs):
         y = 34.5 - i * 5.2
         txt(ax, 68, y, leg, INK, fs=8.2, weight="bold", ha="right")
         ax.plot([x0, x1], [y, y], color="#cbd5e1", lw=1.0, zorder=2)
-        # 支撑 0.75（从 ph 到 ph+0.75，环绕），摆动 0.25
+        # 支撑 0.84（从 ph 到 ph+duty，环绕），摆动 0.16
         a = ph
-        b = ph + 0.75
+        b = ph + duty
         spans = [(a, min(b, 1.0))]
         if b > 1.0:
             spans.append((0.0, b - 1.0))
@@ -583,8 +584,8 @@ def fig05():
                                        (x1 - x0) * (s1 - s0), 2.2,
                                        fc=BLUE, ec="none", alpha=0.85, zorder=3))
         # 摆动段（凸起）
-        sw0 = (ph + 0.75) % 1.0
-        sw_len = 0.25
+        sw0 = (ph + duty) % 1.0
+        sw_len = 1.0 - duty
         if sw0 + sw_len <= 1.0:
             segs = [(sw0, sw0 + sw_len)]
         else:
@@ -593,7 +594,7 @@ def fig05():
             ax.add_patch(plt.Rectangle((x0 + (x1 - x0) * s0, y - 1.1),
                                        (x1 - x0) * (s1 - s0), 2.2,
                                        fc=ORANGE, ec="none", alpha=0.95, zorder=4))
-    txt(ax, 80, 16.4, "■ 支撑 75%（蓝）  ■ 摆动 25%（橙）  ·  步幅 24 · 抬腿 16 · 站高 100 mm",
+    txt(ax, 80, 16.4, "■ 支撑 82%（蓝）  ■ 摆动 18%（橙）  ·  步幅 23 · 抬腿 11 · 站高 100 mm",
         INK, fs=7.8)
 
     # 状态机
@@ -605,20 +606,20 @@ def fig05():
          "阶跃 / 转向 / 表情由 behavior.c 调度"],
         fc=BLUE_FC, ec=BLUE, tfs=10.2, fs=8.2, gap=3.1)
 
-    box(ax, 108, 26, 49, 26, "MuJoCo 关键结果（pet_v5）",
-        ["整机 0.983 kg · 20 自由度 · 13 执行器",
-         "8 场景全部不跌倒（站/蹲/爬/退/挥爪/舞/睡/伸懒腰）",
-         "爬行 54.9 mm/s · 8 s 433 mm · 漂移 2.9%",
-         "roll RMS 2.05° · pitch RMS 1.32°",
-         "原地转向 L +18.1 / R −17.8 °/s（跟踪 90%）",
-         "固件在环 HIL PASS（55.7 mm/s · 与 PC 版 0.03°）",
-         "力矩：膝 / 外展 MG90S 100% 吃满（首要风险）"],
+    box(ax, 108, 26, 49, 26, "MuJoCo 关键结果（pet_v5 · V5.2）",
+        ["整机 0.9995 kg · 20 自由度 · 13 执行器",
+         "10 场景全部不跌倒（站/蹲/爬/退/挥爪/舞/睡/伸懒腰等）",
+         "爬行 48.5 mm/s · 30 s 1453 mm",
+         "roll RMS 1.30° · pitch RMS 0.91°",
+         "原地转向 L +19.5 / R −19.6 °/s（约 98%）",
+         "膝 2:1 连杆：峰值 0.311 N·m / 83%",
+         "直行俯仰 0.922 N·m / 100%，后退/转向外展与膝触限"],
         fc=RED_FC, ec=RED, tfs=10.2, fs=8.0, gap=3.0)
 
     box(ax, 108, 4, 49, 19, "模型真实化（sim/realism · 27 组）",
-        ["延迟 τ 0 → 150 ms：速度 48.3 → 15.6 mm/s",
-         "保 ≥45 mm/s 需 τ ≤ 30 ms · 27 组全部不跌倒",
-         "死区 / 齿隙 1–2° 仍稳定，速度 13–22 mm/s"],
+        ["延迟 τ 0 → 150 ms：速度 40.4 → 33.7 mm/s",
+         "27 组全部不跌倒 · 平均 40.3 mm/s",
+         "死区 / 齿隙 1–2° 仍稳定；均值 40.3 mm/s"],
         fc=GRAY_FC, ec=GRAY, tfs=10.0, fs=8.1, gap=3.1)
     save(fig, "fig05_模块五_运动控制")
 
@@ -626,7 +627,7 @@ def fig05():
 # ---------------------------------------------------------------- fig06 完整原理图
 def fig06():
     fig, ax = canvas("桌宠背板 V5 · 完整原理图（电源 / 主控 / I2C 外设 / 接口网表）",
-                     "依据 backplane_v2_nets.csv + 项目规划 §6.6–6.7 + firmware/pet_params.h；同名网络相连；圆角框 = 模块或连接器")
+                     "依据 deskpet_backplane_v5_netlist.txt + params_v4.json + firmware/pet_params.h；同名网络相连；圆角框 = 模块或连接器")
     ncol = {"5V": GREEN, "3V3": PURPLE, "GND": GRAY, "6V": ORANGE, "VBAT": GREEN,
             "VBAT_ADC": GREEN, "SCL": BLUE, "SDA": BLUE, "PCA_OE": ORANGE,
             "BT_RX": TEAL, "BT_TX": TEAL, "VOICE_RX": TEAL, "VOICE_TX": TEAL,
@@ -635,7 +636,7 @@ def fig06():
 
     # ---- 左列：电源与采样 ----
     box(ax, 2, 68, 23, 11, "J5 电池 2P",
-        ["1 VBAT · 2 GND", "TP5100 充电（Type-C）"],
+        ["1 VBAT · 2 GND", "总开关/8A 保险丝/防反接", "TP5100 充电（Type-C）"],
         fc=GREEN_FC, ec=GREEN, tfs=8.8, fs=7.1, gap=2.7)
     box(ax, 2, 53, 23, 12, "U6 6V/8A Buck",
         ["IN VBAT / GND（J6）", "OUT 6V → J8 / PCA V+"],
@@ -693,12 +694,12 @@ def fig06():
         ["1 3V3 · 2 GND · 3 SCL · 4 SDA（XDA/XCL/AD0/INT 未用）"],
         fc=GRAY_FC, ec=GRAY, tfs=9.6, fs=7.6)
     box(ax, 98, 24, 60, 16, "U2 · PCA9685 0x40（J7 6P + 16×3P）",
-        ["J7：1 5V · 2 GND · 3 SCL · 4 SDA · 5 OE(PB5) · 6 INT(NC)",
+        ["J7：1 3V3 · 2 GND · 3 SCL · 4 SDA · 5 OE(PB5) · 6 INT(NC)",
          "V+ ← 6V（U6 → J8）；PWM：CH0–3 外展 · 4–7 俯仰 · 8–11 膝 · 12 尾",
          "CH13–15 预留；16 路 3P 排针（6V / GND / PWM）"],
         fc=ORANGE_FC, ec=ORANGE, tfs=9.6, fs=7.6, gap=2.9)
     box(ax, 98, 2, 60, 20, "J10 / J2 / J3 / J4 / 按键引脚",
-        ["J10 HC-05 6P：1 5V · 2 GND · 3 TXD→PA10 · 4 RXD←PA9 · 5/6 NC",
+        ["J10 HC-05 6P：1 5V · 2 GND · 3 PA9→RXD · 4 PA10←TXD · 5/6 NC",
          "J2 SU-03T 4P：1 5V · 2 GND · 3 TX→PA3 · 4 RX←PA2",
          "J3 DFPlayer 5P：1 5V · 2 GND · 3 RX←PB8 · 4 TX→PB9 · 5 BUSY→PA4",
          "J4 SWD 4P：1 3V3 · 2 SWDIO(PA13) · 3 SWCLK(PA14) · 4 GND",

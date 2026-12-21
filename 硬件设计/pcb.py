@@ -37,22 +37,25 @@ MODULES = [
     ("M4", "HC-05", *MOD["hc05"]["pos"], *MOD["hc05"]["size"][:2], MOD["hc05"]["size"][2], "#d7bde2", "#6c3483"),
 ]
 
-# 插座：ref, 名称, x, y, 宽, 深, 说明
+# 插座：ref, 名称, x, y, 宽, 深, 说明（按 V5.2 网表编号）
 SOCKETS = [
-    ("J1", "1×20 母排（MCU 上排）", 0.0, 34.12, 50.8, 2.54, "M1 上排"),
-    ("J2", "1×20 母排（MCU 下排）", 0.0, 18.88, 50.8, 2.54, "M1 下排"),
-    ("J3", "1×6 母排（PCA）", -26.0, 5.0, 2.54, 15.24, "I2C/5V/GND"),
-    ("J5", "1×8 母排（IMU）", 10.5, -29.8, 2.54, 20.32, "I2C/INT"),
-    ("J6", "1×6 母排（HC-05）", -26.0, -32.0, 2.54, 15.24, "UART1"),
-    ("J7", "1×4 座（OLED）", 22.0, 10.5, 2.54, 10.16, "I2C"),
-    ("J8", "1×5 座（DFPlayer）", 21.0, -11.5, 2.54, 12.7, "预留"),
-    ("J9", "1×4 座（SU-03T）", 21.0, 2.5, 2.54, 10.16, "UART2"),
-    ("J10", "2P 电源", -30.4, 23.0, 5.08, 2.54, "VBAT/5V"),
-    ("J11", "4P SWD", 30.0, 29.0, 2.54, 10.16, "调试"),
-    ("J12", "2P 降压", 0.0, 37.0, 5.08, 2.54, "5V IN"),
+    ("J1", "OLED 4P", 22.0, 10.5, 2.54, 10.16, "I2C"),
+    ("J2", "SU-03T 4P", 21.0, 2.5, 2.54, 10.16, "UART2"),
+    ("J3", "DFPlayer 5P", 21.0, -11.5, 2.54, 12.7, "预留"),
+    ("J4", "SWD 4P", 30.0, 29.0, 2.54, 10.16, "调试"),
+    ("J5", "BAT 2S", -30.4, 23.0, 5.08, 2.54, "VBAT"),
+    ("J6", "6V IN", -30.4, 15.0, 5.08, 2.54, "VBAT"),
+    ("J7", "PCA 6P", -26.0, 5.0, 2.54, 15.24, "I2C/3V3"),
+    ("J8", "6V OUT", -30.4, -8.0, 5.08, 2.54, "6V"),
+    ("J9", "MPU 8P", 10.5, -29.8, 2.54, 20.32, "I2C"),
+    ("J10", "HC-05 6P", -26.0, -32.0, 2.54, 15.24, "UART1"),
+    ("J11", "5V IN", -30.4, 7.0, 5.08, 2.54, "VBAT"),
+    ("J12", "5V OUT", -30.4, -1.0, 5.08, 2.54, "5V"),
+    ("J13", "TP5100", 0.0, 37.0, 5.08, 2.54, "充电"),
 ]
 THT = [("R1", "4.7k", -31.0, 14.0), ("R2", "4.7k", -31.0, 9.0),
-       ("R3", "100k", -31.0, 4.0), ("R4", "33k", -31.0, -1.0)]
+       ("R3", "100k", -31.0, 4.0), ("R4", "33k", -31.0, -1.0),
+       ("R5", "10k", -31.0, -6.0)]
 
 
 def draw_sch():
@@ -78,7 +81,7 @@ def draw_sch():
 
     blk(30, 137, 36, 15, "2S 18650", "6.0–8.4 V / 95 g", "#fdf0d5", "#8a6d1f")
     blk(77, 137, 30, 15, "保护板 + 开关", "10 A", "#fdf0d5", "#8a6d1f")
-    blk(123, 137, 36, 15, "5 V / 6 A 降压", "舵机轨 + 逻辑", "#fde2e2", "#a33")
+    blk(123, 137, 36, 15, "6 V / 8 A + 5 V / 1 A", "舵机轨 / 逻辑轨", "#fde2e2", "#a33")
     blk(172, 137, 34, 15, "Black Pill 3.3V", "核心板 LDO", "#fde2e2", "#a33")
     wire([(48, 137), (62, 137)], "#8a6d1f", 2.2)
     wire([(92, 137), (105, 137)], "#8a6d1f", 2.2)
@@ -91,11 +94,11 @@ def draw_sch():
     blk(30, 68, 36, 22, "HC-05 排母（可插拔）",
         "USART1 · 115200 · 5 V\n经典蓝牙 SPP", "#eaf5ea", "#2e7d32")
     blk(30, 34, 36, 22, "DFPlayer（预留）",
-        "USART6 · 9600 · 5 V\nTF 卡 / 3 W 功放", "#f4f4f4", "#777")
+        "PB8/PB9 软串口 · 9600 · 5 V\nTF 卡 / 3 W 功放", "#f4f4f4", "#777")
     blk(82, 24, 32, 16, "Ø20 喇叭", "8 Ω · 2 W", "#f6eef8", "#8e44ad")
 
     blk(136, 104, 38, 24, "舵机输出 16 路",
-        "PCA CH0–15\n主用 9 + 预留 7\n50 Hz · 12 bit", "#e8f0fb")
+        "PCA CH0–15\n主用 13 + 预留 3\n50 Hz · 12 bit", "#e8f0fb")
     blk(136, 54, 38, 26, "PCA9685 模块 ×1",
         "0x40 · 50 Hz\n插拔 · 板载 1000 µF", "#e8f0fb")
     blk(182, 104, 34, 20, "MPU6050 + OLED", "0x68 / 0x3C", "#e8f0fb")
@@ -177,7 +180,7 @@ def draw_layout():
 
     # 降压模块（板外，后壁立装）
     ax.add_patch(mp.Rectangle((-17.5, 41), 35, 6, fc="#f0b27a", ec="#a04000", lw=0.9, zorder=4))
-    ax.text(0, 44, "5V/6A 降压（立装）", fontsize=6.4, ha="center", va="center", zorder=5)
+    ax.text(0, 44, "6V/8A 降压（立装）", fontsize=6.4, ha="center", va="center", zorder=5)
 
     ax.annotate("", xy=(-BW / 2, -BH / 2 - 3.5), xytext=(BW / 2, -BH / 2 - 3.5),
                 arrowprops=dict(arrowstyle="<->", lw=0.8, color="#333"))
@@ -209,7 +212,8 @@ def check():
     print("=" * 76)
     print(f"  背板 {BW:.0f}×{BH:.0f}×{BT} mm；髋舵机之间净宽 {inner_x:.1f} mm，内腔深 {inner_y:.1f} mm："
           f"{'通过' if BW <= inner_x and BH <= inner_y else '超限'}")
-    print(f"  安装孔 4×Ø{BP['hole_d_mm']} @ (±30, ±37)：与 4 个下壳柱对位")
+    holes = " ".join(f"({hx:+.0f},{hy:+.0f})" for hx, hy in BP["holes"])
+    print(f"  安装孔 4×Ø{BP['hole_d_mm']} @ {holes}：与 4 个下壳柱对位")
     top = max(m[6] for m in MODULES)
     room = (B["mount_from_hip_mm"] + B["height"]) - (BZ + BT / 2)
     print(f"  模块最高 {top:.0f} mm（Black Pill），板面到分型面 {room:.1f} mm："
@@ -227,40 +231,48 @@ def check():
     inb = all(abs(s[2]) + s[4] / 2 <= BW / 2 and abs(s[3]) + s[5] / 2 <= BH / 2 for s in SOCKETS)
     print(f"  插座均在板内：{'是' if inb else '否'}")
 
-    mass = (BP["mass_g"] + MOD["mcu"]["mass_g"] + sum(p["mass_g"] for p in MOD["pca"])
-            + MOD["mpu"]["mass_g"] + MOD["hc05"]["mass_g"] + 5 + 5 + 5 + BUCK["mass_g"]
-            + 95 + 25)
-    print(f"  电子件质量：背板 {BP['mass_g']:.0f} + 模块 {MOD['mcu']['mass_g'] + sum(p['mass_g'] for p in MOD['pca']) + MOD['mpu']['mass_g'] + MOD['hc05']['mass_g']:.0f}"
-          f" + 语音/屏/喇叭/降压/电池/线束 ≈ {mass:.0f} g（含线束与排针 25 g）")
-    p_servo = 2.5 + 0.7 + 3 * 0.35 + 0.3
-    peak = p_servo + 0.2 + 0.04 + 0.5 + 0.12
-    print(f"  5 V 峰值 {peak:.2f} A ≤ 6 A：{'通过' if peak <= 6 else '超限'}")
+    aux = EL.get("aux_mass_g", {})
+    mass = (BP["mass_g"] + EL["mass_g"] + sum(aux.values())
+            + CFG["layout"]["battery"]["mass_g"])
+    print(f"  电子件质量：模块/屏/6V降压 {EL['mass_g']:.0f} + 背板 {BP['mass_g']:.0f}"
+          f" + 语音/喇叭/线束/充电/开关/5V降压 {sum(aux.values()):.0f}"
+          f" + 电池 {CFG['layout']['battery']['mass_g']:.0f} ≈ {mass:.0f} g")
+    pw_path = BASE.parent / "sim" / "embedded" / "out" / "power.json"
+    if pw_path.exists():
+        pw = json.load(open(pw_path, encoding="utf-8"))["base"]
+        i5 = 0.232
+        i6_avg = (pw["avg_a"] * 7.4 * 0.9 - i5 * 5.0) / 6.0
+        i6_peak = (pw["peak_a"] * 7.4 * 0.9 - i5 * 5.0) / 6.0
+    else:
+        i5, i6_avg, i6_peak = 0.232, 5.57, 6.50
+    print(f"  6V 舵机轨 均值 {i6_avg:.2f} A / 峰值 {i6_peak:.2f} A ≤ 8 A："
+          f"{'通过' if i6_peak <= 8.0 else '超限'}（余量 {8.0 - i6_peak:.2f} A）")
+    print(f"  5V 逻辑轨 {i5:.3f} A ≤ 1 A：{'通过' if i5 <= 1.0 else '超限'}")
 
 
 def netlist():
     rows = [
-        ("5V", "J10-1", "5V IN", "降压输出 / 舵机轨"),
-        ("GND", "J10-2", "GND", "功率地"),
-        ("5V", "J1/J2 5V", "Black Pill 5V", "核心板供电"),
-        ("3V3", "J1/J2 3V3", "Black Pill 3V3", "I2C 上拉/模块逻辑"),
-        ("I2C_SCL", "PB6", "J1/J2", "4.7k → 3.3V"),
-        ("I2C_SDA", "PB7", "J1/J2", "4.7k → 3.3V"),
-        ("VOICE_TX", "PA3", "J9-3", "SU-03T TX"),
-        ("VOICE_RX", "PA2", "J9-4", "SU-03T RX"),
-        ("BT_TX", "PA10", "J6-3", "HC-05 TX"),
-        ("BT_RX", "PA9", "J6-4", "HC-05 RX"),
-        ("DFP_TX", "PC6", "J8-2", "预留"),
-        ("DFP_RX", "PC7", "J8-3", "预留"),
-        ("DFP_BUSY", "PA4", "J8-5", "播放同步"),
-        ("VBAT_ADC", "PA0", "R3/R4", "100k/33k"),
-        ("PCA_OE", "PB5", "J3/J4 OE", "低有效"),
+        ("VBAT", "J5-1 / J6-1 / J11-1 / J13-1", "BAT / 6V IN / 5V IN / TP5100", "2S 7.4 V"),
+        ("GND", "J5-2 / J6-2 / J8-2 / J11-2 / J12-2 / J13-2", "GND", "功率地/逻辑地单点共地"),
+        ("6V", "J8-1 / C1 / C2 / C3", "6V OUT", "舵机轨 6 V / 8 A"),
+        ("5V", "U1-11 / J1-1 / J2-1 / J3-1 / J10-1 / J12-1", "5V OUT", "OLED/语音/DFPlayer/HC-05"),
+        ("3V3", "U1-21 / J4-1 / J7-1 / J9-1 / R1-1 / R2-1 / R5-2", "3V3", "PCA VCC/MPU/SWD/I2C 上拉/OE 上拉"),
+        ("SCL", "U1-17 / J1-3 / J7-3 / J9-3 / R1-2", "I2C1_SCL", "4.7k → 3V3"),
+        ("SDA", "U1-3 / J1-4 / J7-4 / J9-4 / R2-2", "I2C1_SDA", "4.7k → 3V3"),
+        ("PCA_OE", "U1-4 / J7-5 / R5-1", "PB5", "低有效，10k 上拉到 3V3"),
+        ("VOICE_RX", "PA2", "J2-4", "→ SU-03T RX"),
+        ("VOICE_TX", "PA3", "J2-3", "← SU-03T TX"),
+        ("BT_RX", "PA9", "J10-3", "→ HC-05 RXD"),
+        ("BT_TX", "PA10", "J10-4", "← HC-05 TXD"),
+        ("DFP_RX", "PB8", "J3-3", "软串口 → DFPlayer RX（预留）"),
+        ("DFP_TX", "PB9", "J3-4", "软串口 ← DFPlayer TX（预留）"),
+        ("DFP_BUSY", "PA4", "J3-5", "播放同步"),
+        ("VBAT_ADC", "PA1", "R3/R4", "100k/33k，6.6 V 阈值"),
         ("USB_DM/DP", "PA11/PA12", "Black Pill USB", "调试/供电"),
-        ("SWDIO/SWCLK", "PA13/PA14", "J11", "调试"),
-        ("SPK+", "SU-03T SPK+", "J2-1", "0Ω 二选一"),
-        ("SPK−", "SU-03T SPK−", "J2-2", ""),
+        ("SWDIO/SWCLK", "PA13/PA14", "J4", "调试"),
     ]
     for ch in range(16):
-        grp = "主用" if ch < 9 else "预留"
+        grp = "主用" if ch < 13 else "预留"
         rows.append((f"SERVO_{ch}", f"PCA CH{ch}", "模块 3P 排针", grp))
     p = DATA / "netlist_v4.csv"
     with open(p, "w", encoding="utf-8-sig", newline="") as f:

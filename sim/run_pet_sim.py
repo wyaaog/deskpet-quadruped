@@ -81,6 +81,7 @@ def run(model, data, duration, gait=True, log_dt=0.02, tail=True):
             amp = math.radians(LK.CFG["tail"]["sweep_deg"])
             ctrl[model.actuator("tail").id] = s * amp * math.sin(2 * math.pi * LK.CFG["tail"]["freq_hz"] * t)
         data.ctrl[:] = ctrl
+        BM.apply_knee_model(model, data)
         mujoco.mj_step(model, data)
         if i % stride == 0:
             w, x, y, z = data.qpos[3:7]

@@ -21,6 +21,7 @@ void behavior_action(behavior_t *b, uint8_t id)
     b->action = (action_t)id;
     b->t = 0.0f;
     r->tail_wag = 0;
+    if (r->state == ST_FAULT) r->low_cnt = 0;
 
     switch (b->action) {
     case ACT_WALK_FWD:
@@ -87,6 +88,13 @@ void behavior_on_cmd(uint8_t cmd, const uint8_t *payload, uint8_t len)
         /* 预留：运行期步态参数由 params 生成，当前只接受站高覆盖 */
         if (len >= 1 && payload[0] >= 70 && payload[0] <= 115)
             g_b->robot->height_target_mm = (float)payload[0];
+        break;
+    case CMD_ESTOP:
+        g_b->action = ACT_STAND;
+        g_b->t = 0.0f;
+        g_b->robot->tail_wag = 0;
+        robot_set_state(g_b->robot, ST_FAULT);
+        face_set(EXPR_DIZZY);
         break;
     case CMD_STATUS:
         behavior_send_status();

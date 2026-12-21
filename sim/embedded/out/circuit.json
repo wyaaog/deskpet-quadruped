@@ -129,28 +129,28 @@
     "base": {
       "cap_mah": 2600,
       "rint": 0.15,
-      "i6_avg_a": 5.15,
-      "i6_peak_a": 5.2,
+      "i6_avg_a": 5.57,
+      "i6_peak_a": 6.5,
       "buck_rating_a": 8.0,
-      "buck_margin_a": 2.8,
+      "buck_margin_a": 1.5,
       "i5_a": 0.232,
       "logic_rating_a": 1.0,
       "logic_margin_a": 0.77,
-      "vbat_min_v": 6.67,
-      "runtime_min": 32.0
+      "vbat_min_v": 6.5,
+      "runtime_min": 30.0
     },
     "upgraded": {
       "cap_mah": 3000,
       "rint": 0.08,
-      "i6_avg_a": 5.15,
-      "i6_peak_a": 5.2,
+      "i6_avg_a": 5.57,
+      "i6_peak_a": 6.5,
       "buck_rating_a": 8.0,
-      "buck_margin_a": 2.8,
+      "buck_margin_a": 1.5,
       "i5_a": 0.232,
       "logic_rating_a": 1.0,
       "logic_margin_a": 0.77,
-      "vbat_min_v": 7.01,
-      "runtime_min": 37.0
+      "vbat_min_v": 6.92,
+      "runtime_min": 35.0
     }
   },
   "note": "参数表估算；分压/ PWM 为解析校核，电源轨沿用 sim_power 工况"

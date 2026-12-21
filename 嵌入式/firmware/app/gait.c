@@ -95,6 +95,25 @@ void gait_cmd3(int leg, float x, float y, float z,
     gait_cmd(leg, x, z2, pitch_rad, knee_rad);
 }
 
+float gait_knee_to_servo(float knee_rad)
+{
+    float ratio;
+    int i;
+    if (KNEE_RATIO_POINTS <= 1) return knee_rad * KNEE_RATIO_VAL[0];
+    if (knee_rad <= KNEE_RATIO_CMD[0]) return knee_rad * KNEE_RATIO_VAL[0];
+    if (knee_rad >= KNEE_RATIO_CMD[KNEE_RATIO_POINTS - 1])
+        return knee_rad * KNEE_RATIO_VAL[KNEE_RATIO_POINTS - 1];
+    for (i = 1; i < KNEE_RATIO_POINTS; i++) {
+        if (knee_rad <= KNEE_RATIO_CMD[i]) {
+            float a = KNEE_RATIO_CMD[i - 1], b = KNEE_RATIO_CMD[i];
+            float u = (knee_rad - a) / (b - a);
+            ratio = KNEE_RATIO_VAL[i - 1] + u * (KNEE_RATIO_VAL[i] - KNEE_RATIO_VAL[i - 1]);
+            return knee_rad * ratio;
+        }
+    }
+    return knee_rad * KNEE_RATIO_VAL[KNEE_RATIO_POINTS - 1];
+}
+
 void gait_turn_foot(int leg, float t, float height, float omega_dps,
                     float icr_mm, foot_t *f)
 {

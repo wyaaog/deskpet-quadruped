@@ -32,7 +32,7 @@ CFG = json.load(open(BASE / "params_v4.json", encoding="utf-8"))
 SERVO = CFG["servo_body"]
 
 # ---- 关键尺寸 ----
-PLATE_L, PLATE_W, T = 140.0, 130.0, 4.0
+PLATE_L, PLATE_W, T = 140.0, 130.0, 3.0
 LEG_X, LEG_Y, Z_HIP = 93.0, 70.0, -11.4
 AB_X, AB_Y = 42.0, 42.0
 LEG_LEN = CFG["leg"]["H0"]                    # 108
@@ -42,9 +42,9 @@ Z_SHELL = T + SHELL_H
 
 # ---- 质量表（g, 质心） ----
 MASS = [
-    ("底盘托板", 105.1, (0, 0, T / 2)),
-    ("电池 2S", 95.0, (0, 0, T + 11)),
-    ("上层壳", 98.0, (0, 0, T + SHELL_H / 2)),
+    ("底盘托板", 85.1, (0, 0, T / 2)),
+    ("电池 2S", 100.0, (0, 0, T + 11)),
+    ("上层壳", 79.4, (0, 0, T + SHELL_H / 2)),
     ("头部总成", 7.4, (PLATE_L / 2 + 8, 0, T + 26)),
     ("尾座", 7.2, (-84, 0, T - 10.5)),
     ("尾臂", 7.4, (-118, 0, T + 20)),
@@ -54,15 +54,18 @@ for fx in (1, -1):
         MASS += [
             (f"外展臂{fx}{sy}", 4.8, (fx * 64.3, sy * AB_Y, Z_HIP)),
             (f"髋座{fx}{sy}", 15.2, (fx * (LEG_X + 4), sy * 27.5, Z_HIP - 22)),
-            (f"腿件{fx}{sy}", 42.9, (fx * (LEG_X - 12), sy * (LEG_Y + 12), Z_HIP - 38)),
-            (f"O2/膝轴{fx}{sy}", 2.4, (fx * LEG_X, sy * 37, Z_HIP - 34)),
+            (f"腿件{fx}{sy}", 28.0, (fx * (LEG_X - 12), sy * (LEG_Y + 12), Z_HIP - 38)),
             # 舵机
             ("MG90S 外展", SERVO["MG90S"]["mass_g"], (fx * AB_X, sy * AB_Y, Z_HIP)),
             ("MG996R 俯仰", SERVO["MG996R"]["mass_g"], (fx * LEG_X, sy * 45.4, Z_HIP)),
             ("MG90S 膝", SERVO["MG90S"]["mass_g"], (fx * 93.0 + 16.0, sy * 43.2, -29.4)),
         ]
 MASS.append(("MG90S 尾", SERVO["MG90S"]["mass_g"], (-84, 0, T - 8)))
-MASS.append(("电子背板+模块", 61.0, (-10, 0, T + 30)))
+MASS.append(("紧固件/销轴", CFG["electronics"]["fastener_g"], (0, 0, T - 10)))
+MASS.append(("电子模块/屏/6V降压", CFG["electronics"]["mass_g"], (-10, 0, T + 30)))
+MASS.append(("背板", CFG["layout"]["backplane"]["mass_g"], (-10, 0, T + 30)))
+for k, v in CFG["electronics"].get("aux_mass_g", {}).items():
+    MASS.append((f"电子-{k}", v, (-10, 0, T + 30)))
 
 
 def com():

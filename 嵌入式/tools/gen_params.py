@@ -35,6 +35,20 @@ K_CH = SC["knee"]
 AB_POS = HR["abduct_pos_mm"]
 P_OFF = HR["pitch_offset_mm"]
 ROLL_LIM = math.radians(HR["range_deg"])
+
+KC = CFG["knee_para"].get("ratio_curve", [[k_cmd[0], 1.93], [k_cmd[1], 2.23]])
+CAL = CFG["electronics"].get("servo_cal", {})
+
+
+def pad16(vals, default):
+    vals = list(vals or [])
+    return (vals + [default] * 16)[:16]
+
+
+CAL_CENTER = pad16(CAL.get("center_us"), 1500.0)
+CAL_DIR = pad16(CAL.get("dir"), 1)
+CAL_MIN = pad16(CAL.get("min_us"), 500)
+CAL_MAX = pad16(CAL.get("max_us"), 2500)
 h = f"""// 自动生成：嵌入式/tools/gen_params.py，请勿手改
 // 源：硬件设计/params_v4.json (v{CFG['meta']['version']})
 #ifndef PET_PARAMS_H
@@ -87,6 +101,17 @@ static const signed char KNEE_CH[4]   = {{ {', '.join(str(v) for v in K_CH)} }};
 #define SERVO_US_PER_RAD   636.62f
 #define SERVO_US_MIN       500
 #define SERVO_US_MAX       2500
+
+/* 膝 2:1 连杆映射表：关节命令(rad) -> 伺服/关节角速度比 */
+#define KNEE_RATIO_POINTS  {len(KC)}
+static const float KNEE_RATIO_CMD[KNEE_RATIO_POINTS] = {{ {', '.join(f'{float(a):.4f}f' for a, _ in KC)} }};
+static const float KNEE_RATIO_VAL[KNEE_RATIO_POINTS] = {{ {', '.join(f'{float(b):.3f}f' for _, b in KC)} }};
+
+/* 逐路舵机标定表（索引=PCA 通道 0..15，可由 params_v4.json 修改后重新生成） */
+static const float SERVO_CENTER_US_TBL[16] = {{ {', '.join(f'{float(v):.1f}f' for v in CAL_CENTER)} }};
+static const signed char SERVO_DIR_TBL[16] = {{ {', '.join(str(int(v)) for v in CAL_DIR)} }};
+static const int SERVO_MIN_US_TBL[16] = {{ {', '.join(str(int(v)) for v in CAL_MIN)} }};
+static const int SERVO_MAX_US_TBL[16] = {{ {', '.join(str(int(v)) for v in CAL_MAX)} }};
 
 #endif
 """

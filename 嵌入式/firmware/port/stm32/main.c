@@ -20,6 +20,8 @@ static void MX_I2C1_Init(void);
 static void MX_USART1_UART_Init(void);
 static void MX_USART2_UART_Init(void);
 static void MX_ADC1_Init(void);
+static void iwdg_init(void);
+static void iwdg_refresh(void);
 void Error_Handler(void);
 
 int main(void)
@@ -30,7 +32,8 @@ int main(void)
 #ifdef PET_RENODE
     uint32_t beat;
 #endif
-    uint8_t ch;
+    uint8_t rx[16];
+    int n, i;
 
     HAL_Init();
     SystemClock_Config();
@@ -39,7 +42,11 @@ int main(void)
     MX_USART1_UART_Init();
     MX_USART2_UART_Init();
     MX_ADC1_Init();
+#ifndef PET_RENODE
+    iwdg_init();
+#endif
 
+    hal_uart_init();
     hal_servo_init();
     face_init();
     proto_init(behavior_on_cmd);
@@ -56,7 +63,12 @@ int main(void)
     beat = next;
 #endif
     while (1) {
-        while (hal_uart_read(&ch, 1)) proto_feed(ch);
+        while ((n = hal_uart_read(rx, (int)sizeof(rx))) > 0) {
+            for (i = 0; i < n; i++) proto_feed(rx[i]);
+        }
+#ifndef PET_RENODE
+        iwdg_refresh();
+#endif
 
 #ifdef PET_RENODE
         if ((int32_t)(HAL_GetTick() - beat) >= 0) {
@@ -225,6 +237,22 @@ static void MX_ADC1_Init(void)
     ch.SamplingTime = ADC_SAMPLETIME_480CYCLES;
     if (HAL_ADC_ConfigChannel(&hadc1, &ch) != HAL_OK) Error_Handler();
 #endif
+}
+
+static void iwdg_init(void)
+{
+    IWDG->KR = 0xCCCCu;
+    IWDG->KR = 0x5555u;
+    IWDG->PR = 4u;          /* LSI 32 kHz / 64 = 500 Hz */
+    IWDG->RLR = 1000u;      /* 2 s 超时 */
+    while (IWDG->SR) {
+    }
+    IWDG->KR = 0xAAAAu;
+}
+
+static void iwdg_refresh(void)
+{
+    IWDG->KR = 0xAAAAu;
 }
 
 void Error_Handler(void)

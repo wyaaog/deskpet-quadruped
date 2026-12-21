@@ -42,9 +42,19 @@ TH1, QN = LK.ik_m(0.0, -H0); TH2 = TH1 + QN
 BETA = 180.0 - KP["beta0_deg"]; R1, R2 = KP["r1"], KP["r2"]
 CS = np.array(KP["Cs_xy"], float)
 EROT = KP.get("e_rot_deg", 0.0)      # E 臂相对 (β+180) 的附加转角：把曲柄2 做成 T 型
+CRANK_R = KP.get("crank_r_mm", R1)   # V5.2：伺服曲柄1半径（默认与旧平行四边形一致时取 R1）
+COUPLER = KP["coupler_len"]
 def e(a): return np.array([math.cos(math.radians(a)), math.sin(math.radians(a))])
+def solve_p1(E_, ri, L):
+    """伺服摇臂 CS 半径 ri 与连杆 E--P1 长 L 的交点，取 x 较大的外侧分支"""
+    d = np.linalg.norm(E_ - CS)
+    a = (ri * ri - L * L + d * d) / (2.0 * d)
+    h = math.sqrt(max(0.0, ri * ri - a * a))
+    u = (E_ - CS) / d; n = np.array([-u[1], u[0]])
+    return max([CS + a * u + s * h * n for s in (1, -1)], key=lambda p: p[0])
+
 A = L1 * e(TH1); Q = R2 * e(BETA); E = R1 * e(BETA + 180.0 + EROT)
-K = A + R2 * e(BETA); F = A + L2 * e(TH2); P1 = E + CS
+K = A + R2 * e(BETA); F = A + L2 * e(TH2); P1 = solve_p1(E, CRANK_R, COUPLER)
 # z 层
 ZP0, ZP1 = -9.0, -5.0
 ZT0, ZT1 = 0.0, 5.0
@@ -53,8 +63,10 @@ ZL0, ZL1 = 14.0, 18.0   # 低机构层：曲柄2 / 曲柄1 / 膝摇杆顶
 ZH0, ZH1 = 20.0, 24.0   # 高机构层：连杆 / 推杆
 PIN = 1.65   # M3 销半径
 
-print("=" * 70); print("V3 零件（装配版）")
-print(f"  中立位 大腿 {TH1:.2f}° 膝 {QN:.2f}° β {BETA:.1f}°")
+print("=" * 70); print("V3 零件（装配版 · V5.2 膝 2:1 连杆）")
+print(f"  中立位 大腿 {TH1:.2f}° 膝 {QN:.2f}° β {BETA:.1f}°  "
+      f"曲柄1 r={CRANK_R:.1f} / 连杆 {COUPLER:.1f} / 曲柄2 E臂 {R1:.0f}")
+print(f"  P1=({P1[0]:.2f},{P1[1]:.2f})  E=({E[0]:.2f},{E[1]:.2f})  Q=({Q[0]:.2f},{Q[1]:.2f})")
 
 def bar(a, b, w):
     return LineString([tuple(a), tuple(b)]).buffer(w / 2.0, cap_style="round")

@@ -1,16 +1,16 @@
 {
- "mass_g": 982.9,
+ "mass_g": 999.5,
  "com": [
-  -1.8,
+  -2.4,
   -0.0,
-  -9.4
+  -5.0
  ],
  "support": [
   186.0,
   140.0
  ],
  "z_foot": -119.4,
- "roll_deg": 32.46,
- "pitch_deg": 40.2,
- "height_mm": 169.4
+ "roll_deg": 31.46,
+ "pitch_deg": 39.11,
+ "height_mm": 168.4
 }

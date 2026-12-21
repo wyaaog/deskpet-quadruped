@@ -35,6 +35,10 @@ int hal_i2c_read(uint8_t addr, uint8_t reg, uint8_t *data, uint16_t len)
     return 0;
 }
 
+void hal_uart_init(void)
+{
+}
+
 int hal_uart_read(uint8_t *buf, int maxlen)
 {
     (void)buf; (void)maxlen;

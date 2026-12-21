@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """桌宠仿真场景套件：站立 / 蹲伏 / 爬行 / 后退 / 转向能力验证 / 动作库 + 力矩校核
 
-执行器力矩按真实舵机堵转值限幅：髋 MG996R 9.4 kg·cm，膝/尾 MG90S 2.2 kg·cm。
+执行器力矩按真实舵机堵转值限幅：外展/俯仰/膝 MG996R 9.4 kg·cm，尾 MG90S 2.2 kg·cm。
 
 输出（sim/pet/）：
   summary_suite.json      全部场景指标
@@ -44,8 +44,10 @@ TAIL_CFG = LK.CFG["tail"]
 CROUCH = 78.0
 SLEEP_H = 76.0
 
-STALL_HIP = 9.4 * 0.0980665      # 0.922 N·m
-STALL_KNEE = 2.2 * 0.0980665     # 0.216 N·m
+STALL_HIP = BM.STALL_HIP         # MG996R 0.922 N·m
+STALL_KNEE = BM.STALL_KNEE       # 膝 MG90S 2:1 折算下限 0.375 N·m（实际每步按 ratio_curve 更新）
+STALL_ROLL = BM.ROLL_STALL       # 外展 MG90S 0.216 N·m
+STALL_TAIL = BM.STALL_TAIL       # 尾 MG90S 0.216 N·m
 
 
 def qpos_of(th, q):
@@ -84,6 +86,8 @@ def simulate(model, targets0, ref_height, duration, ctrl_fn, log_dt=0.02):
     init_pose(model, data, targets0, ref_height)
     rows = []
     peak = np.zeros(model.nu)
+    peak_knee_use = 0.0
+    knee_ids = [model.actuator("k_" + n).id for n in LEGS]
     stride = max(1, int(log_dt / model.opt.timestep))
     for i in range(int(duration / model.opt.timestep)):
         t = i * model.opt.timestep
@@ -93,8 +97,15 @@ def simulate(model, targets0, ref_height, duration, ctrl_fn, log_dt=0.02):
             data.ctrl[model.actuator("p_" + n).id] = q1
             data.ctrl[model.actuator("k_" + n).id] = q2
         data.ctrl[model.actuator("tail").id] = math.radians(tail_deg)
+        BM.apply_knee_model(model, data)
+        lims = [BM.knee_torque_limit(float(data.qpos[model.jnt_qposadr[model.joint("knee_" + n).id]]),
+                                     float(data.qvel[model.jnt_dofadr[model.joint("knee_" + n).id]]))
+                for n in LEGS]
         mujoco.mj_step(model, data)
         peak = np.maximum(peak, np.abs(data.actuator_force))
+        for j, aid in enumerate(knee_ids):
+            if lims[j] > 1e-9:
+                peak_knee_use = max(peak_knee_use, abs(float(data.actuator_force[aid])) / lims[j])
         if i % stride == 0:
             roll, pitch, yaw = euler_deg(data.qpos[3:7])
             th = -math.degrees(data.joint("pitch_FL").qpos[0]) + TH1N
@@ -103,10 +114,10 @@ def simulate(model, targets0, ref_height, duration, ctrl_fn, log_dt=0.02):
             rows.append([t, data.qpos[0], data.qpos[1], data.qpos[2],
                          roll, pitch, yaw, th, kn, beta,
                          math.degrees(data.joint("tail_yaw").qpos[0])])
-    return np.array(rows), peak
+    return np.array(rows), peak, peak_knee_use
 
 
-def metrics(log, peak, model, win=None):
+def metrics(log, peak, model, win=None, peak_knee_use=None):
     if win is None:
         seg = log[int(len(log) * 0.4):]
     else:
@@ -117,6 +128,7 @@ def metrics(log, peak, model, win=None):
     speed = math.hypot(seg[-1, 1] - seg[0, 1], seg[-1, 2] - seg[0, 2]) * 1000 / dt
     hip = peak[[model.actuator("p_" + n).id for n in LEGS]].max()
     knee = peak[[model.actuator("k_" + n).id for n in LEGS]].max()
+    knee_use = peak / STALL_KNEE if peak_knee_use is None else peak_knee_use
     return dict(
         height_mean_mm=round(float(z.mean() * 1000), 1),
         height_std_mm=round(float(z.std() * 1000), 1),
@@ -137,7 +149,7 @@ def metrics(log, peak, model, win=None):
         torque_knee_nm=round(float(knee), 3),
         torque_tail_nm=round(float(peak[model.actuator("tail").id]), 3),
         usage_hip=round(float(hip / STALL_HIP), 2),
-        usage_knee=round(float(knee / STALL_KNEE), 2),
+        usage_knee=round(float(knee_use), 2),
         fell=bool(z.min() < 0.06 or np.abs(seg[:, 4]).max() > 50),
     )
 
@@ -229,7 +241,7 @@ def sc_stretch(t):
 SCENARIOS = [
     ("stand", "站立保持", 3.0, sc_stand, STANCE, None),
     ("crouch", "蹲伏保持", 4.5, sc_crouch, STANCE, (1.6, 2.9)),
-    ("crawl", "四拍爬行+摇尾", 8.0, sc_crawl, STANCE, None),
+    ("crawl", "四拍爬行+摇尾", 30.0, sc_crawl, STANCE, None),
     ("back", "后退", 6.0, sc_back, STANCE, None),
     ("turn_left", "差动左转", 6.0, make_turn(1.35), STANCE, None),
     ("turn_right", "差动右转", 6.0, make_turn(0.65), STANCE, None),
@@ -244,9 +256,10 @@ TURN_RATIOS = [0.40, 0.60, 0.80, 1.00, 1.20, 1.40, 1.60]
 
 def apply_real_torque(model):
     for n in LEGS:
+        model.actuator_forcerange[model.actuator("r_" + n).id] = [-STALL_ROLL, STALL_ROLL]
         model.actuator_forcerange[model.actuator("p_" + n).id] = [-STALL_HIP, STALL_HIP]
         model.actuator_forcerange[model.actuator("k_" + n).id] = [-STALL_KNEE, STALL_KNEE]
-    model.actuator_forcerange[model.actuator("tail").id] = [-STALL_KNEE, STALL_KNEE]
+    model.actuator_forcerange[model.actuator("tail").id] = [-STALL_TAIL, STALL_TAIL]
 
 
 def render_sheet(model):
@@ -269,6 +282,7 @@ def render_sheet(model):
                 data.ctrl[model.actuator("p_" + n).id] = q1
                 data.ctrl[model.actuator("k_" + n).id] = q2
             data.ctrl[model.actuator("tail").id] = math.radians(tail)
+            BM.apply_knee_model(model, data)
             mujoco.mj_step(model, data)
         cam.lookat[:] = [data.qpos[0], data.qpos[1], data.qpos[2] + 0.02]
         renderer.update_scene(data, camera=cam)
@@ -306,8 +320,8 @@ def main():
     results, logs = {}, {}
     for key, label, dur, fn, ref_h, win in SCENARIOS:
         targets0, _ = fn(0.0)
-        log, peak = simulate(model, targets0, ref_h, dur, fn)
-        m = metrics(log, peak, model, win)
+        log, peak, kuse = simulate(model, targets0, ref_h, dur, fn)
+        m = metrics(log, peak, model, win, kuse)
         m["label"] = label
         results[key] = m
         logs[key] = log
@@ -323,8 +337,8 @@ def main():
     sweep = []
     for r in TURN_RATIOS:
         fn = make_turn(r)
-        log, peak = simulate(model, fn(0.0)[0], STANCE, 5.0, fn)
-        m = metrics(log, peak, model)
+        log, peak, kuse = simulate(model, fn(0.0)[0], STANCE, 5.0, fn)
+        m = metrics(log, peak, model, None, kuse)
         sweep.append(dict(ratio=r, yaw_rate=m["yaw_rate_dps"], yaw_total=m["yaw_total_deg"],
                           speed=m["speed_mm_s"], lateral=m["lateral_mm"]))
         print(f"  步幅比 {r:.2f}：航向 {m['yaw_total_deg']:+.1f}°（{m['yaw_rate_dps']:+.1f}°/s），"
@@ -398,15 +412,15 @@ def main():
     ax[0].bar(x - .2, [results[k]["torque_hip_nm"] for k in keys], .4, label="髋峰值", color="#1f4e79")
     ax[0].bar(x + .2, [results[k]["torque_knee_nm"] for k in keys], .4, label="膝峰值", color="#2e7d32")
     ax[0].axhline(STALL_HIP, color="#1f4e79", ls="--", lw=1, label="MG996R 堵转 0.92")
-    ax[0].axhline(STALL_KNEE, color="#2e7d32", ls="--", lw=1, label="MG90S 堵转 0.22")
+    ax[0].axhline(STALL_KNEE, color="#2e7d32", ls="--", lw=1, label=f"膝 MG90S×2:1 等效 {STALL_KNEE:.2f}")
     ax[0].set_xticks(x); ax[0].set_xticklabels([results[k]["label"] for k in keys], rotation=35, fontsize=8)
     ax[0].set_ylabel("峰值力矩/N·m"); ax[0].grid(alpha=.3, axis="y"); ax[0].legend(fontsize=7)
     ax[0].set_title("(a) 各场景峰值力矩（已按真实舵机限幅）")
 
     usage = [(results[k]["label"], results[k]["usage_hip"], results[k]["usage_knee"]) for k in keys]
     labels = [u[0] for u in usage]
-    ax[1].bar(np.arange(len(usage)) - .2, [u[1] * 100 for u in usage], .4, label="髋/MG996R", color="#1f4e79")
-    ax[1].bar(np.arange(len(usage)) + .2, [u[2] * 100 for u in usage], .4, label="膝/MG90S", color="#2e7d32")
+    ax[1].bar(np.arange(len(usage)) - .2, [u[1] * 100 for u in usage], .4, label="俯仰/MG996R", color="#1f4e79")
+    ax[1].bar(np.arange(len(usage)) + .2, [u[2] * 100 for u in usage], .4, label="膝/MG90S(2:1等效)", color="#2e7d32")
     ax[1].axhline(100, color="#c0392b", ls="--", lw=1)
     ax[1].set_xticks(np.arange(len(usage))); ax[1].set_xticklabels(labels, rotation=35, fontsize=8)
     ax[1].set_ylabel("力矩利用率/%"); ax[1].grid(alpha=.3, axis="y"); ax[1].legend(fontsize=8)

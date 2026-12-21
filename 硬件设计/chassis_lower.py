@@ -32,7 +32,7 @@ for d in (OUT, FIG):
     d.mkdir(exist_ok=True)
 
 # ---------------- 外形 ----------------
-PLATE_L, PLATE_W, T = 140.0, 130.0, 4.0
+PLATE_L, PLATE_W, T = 140.0, 130.0, 3.0
 CX, CY = PLATE_L / 2, PLATE_W / 2
 
 # ---------------- 腿组 ----------------

@@ -11,6 +11,7 @@
 #define CMD_ACTION 0x01u
 #define CMD_EXPR   0x02u
 #define CMD_GAIT   0x03u
+#define CMD_ESTOP  0x04u
 #define CMD_STATUS 0x10u
 #define CMD_SERVO  0x11u
 

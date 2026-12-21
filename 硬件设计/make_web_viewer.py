@@ -49,10 +49,7 @@ QTY = {"chassis": 1, "body": 1, "head": 1, "pod": 1, "arm": 1,
        "abduct": 4, "carrier": 4, "thigh": 4, "shank": 4,
        "crank2": 4, "crank1": 4, "coupler": 4, "pushrod": 4,
        "o2shaft": 4, "kshaft": 4}
-MASS = {"chassis": 105.1, "body": 98.0, "head": 7.4, "pod": 7.2, "arm": 7.4,
-        "abduct": 19.2, "carrier": 60.8, "thigh": 34.0, "shank": 40.0,
-        "crank2": 9.2, "crank1": 4.8, "coupler": 6.0, "pushrod": 9.2,
-        "o2shaft": 3.6, "kshaft": 6.0}
+CFG = json.load(open(BASE / "params_v4.json", encoding="utf-8"))
 COLOR = {
     "chassis": "#8fb0d0", "body": "#d8b94e", "head": "#c0392b",
     "pod": "#8d6e63", "arm": "#c0673b", "abduct": "#4f86a8",
@@ -239,18 +236,18 @@ HTML_HEAD = """<!DOCTYPE html>
 <div id="err">WebGL 不可用，请换 Chrome / Edge 打开</div>
 <div id="ui">
   <div id="ttl">四足桌宠 · 3D 交互爆炸图</div>
-  <div id="sub">V5 前后轴串联 · 15 种打印件 + 13 舵机</div>
+  <div id="sub">V5.2 前后轴串联 · 15 种打印件 + 13 舵机</div>
   <div class="row"><span>装配</span><input id="t" type="range" min="0" max="100" value="100"><span id="tv">100%</span></div>
   <div class="btns">
     <button id="b0">装配</button><button id="b1" class="on">爆炸</button>
     <button id="bRot">自动旋转</button><button id="bLab" class="on">标签</button>
     <button id="bView">重置视角</button>
   </div>
-  <div class="sect">打印件 15 种 / 45 件 · 净重 417.9 g</div>
+  <div class="sect">打印件 15 种 / 45 件 · 净重 __MASS_PRINT__ g</div>
   <div id="legend">__LEGEND__</div>
-  <div class="sect">舵机 13 个（立方体示意）· 341 g</div>
+  <div class="sect">舵机 13 个（立方体示意）· __MASS_SERVO__ g</div>
   <div id="sleg">__SLEG__</div>
-  <div id="sum">整机 ≈ 915 g（含电池 95 g · 电子 61 g）<br>
+  <div id="sum">__SUM_LINE__<br>
     站距 186(x) × 140(y)　侧翻 32.5° / 纵翻 40.2°<br>
     视角：x 前 · y 左 · z 上　地面在 z = -119.4</div>
 </div>
@@ -446,9 +443,33 @@ def main():
         f'{k} ×{n} {role} <span class="q">{m*n:.0f}g</span></div>'
         for k, role, n, m in SERVO_INFO)
 
+    # ---- 质量汇总：打印件按 STL 体积 × PLA 密度计算，其余取 params_v4.json ----
+    rho = CFG["print"]["density_g_cm3"]
+    key_of = {}
+    for gid in geoms:
+        k = next((o for o in ORDER if gid.startswith(o)), None)
+        if k:
+            key_of.setdefault(k, gid)
+    mass_print = sum(abs(float(geoms[key_of[k]].volume)) / 1000.0 * rho * QTY[k] for k in ORDER)
+    sb = CFG["servo_body"]
+    mass_servo = 4 * sb["MG996R"]["mass_g"] + 9 * sb["MG90S"]["mass_g"]
+    mass_batt = CFG["layout"]["battery"]["mass_g"]
+    mass_elec = CFG["electronics"]["mass_g"]
+    mass_aux = CFG["layout"]["backplane"]["mass_g"] + sum(CFG["electronics"].get("aux_mass_g", {}).values())
+    mass_fast = CFG["electronics"]["fastener_g"]
+    mass_total = mass_print + mass_servo + mass_batt + mass_elec + mass_aux + mass_fast
+    sum_line = (f"整机 ≈ {mass_total:.1f} g（模型 0.9995 kg：打印件 {mass_print:.1f} g · "
+                f"舵机 {mass_servo:.1f} g · 电池 {mass_batt:.0f} g · "
+                f"电子/辅件 {mass_elec + mass_aux:.0f} g · 紧固件 {mass_fast:.1f} g）")
+    print(f"  质量：打印件 {mass_print:.1f} g + 舵机 {mass_servo:.1f} g + 电池 {mass_batt:.0f} g "
+          f"+ 电子/辅件 {mass_elec + mass_aux:.0f} g + 紧固件 {mass_fast:.1f} g = {mass_total:.1f} g")
+
     html = (HTML_HEAD
             .replace("__LEGEND__", legend)
             .replace("__SLEG__", sleg)
+            .replace("__MASS_PRINT__", f"{mass_print:.1f}")
+            .replace("__MASS_SERVO__", f"{mass_servo:.1f}")
+            .replace("__SUM_LINE__", sum_line)
             .replace("__THREE__", read_lib("three.min.js"))
             .replace("__ORBIT__", read_lib("OrbitControls.js"))
             .replace("__STLLOADER__", read_lib("STLLoader.js"))

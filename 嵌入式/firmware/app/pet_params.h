@@ -1,5 +1,5 @@
 // 自动生成：嵌入式/tools/gen_params.py，请勿手改
-// 源：硬件设计/params_v4.json (v5.0)
+// 源：硬件设计/params_v4.json (v5.2)
 #ifndef PET_PARAMS_H
 #define PET_PARAMS_H
 
@@ -9,12 +9,12 @@
 #define TH1M_DEG           -122.4617f
 #define QNM_DEG            64.9235f
 
-#define GAIT_FREQ_HZ       1.300f
-#define GAIT_DUTY          0.750f
-#define GAIT_STROKE_MM     24.000f
-#define GAIT_LIFT_MM       16.000f
+#define GAIT_FREQ_HZ       0.750f
+#define GAIT_DUTY          0.820f
+#define GAIT_STROKE_MM     25.000f
+#define GAIT_LIFT_MM       8.000f
 #define GAIT_STANCE_MM     100.000f
-static const float GAIT_PHASE[4] = { 0.000f, 0.500f, 0.750f, 0.250f };  // FL FR RL RR
+static const float GAIT_PHASE[4] = { 0.000f, 0.500f, 0.250f, 0.750f };  // FL FR RL RR
 
 #define BODY_HIP_X_MM      93.000f
 #define BODY_HIP_Y_MM      70.000f
@@ -50,5 +50,16 @@ static const signed char KNEE_CH[4]   = { 8, 9, 10, 11 };
 #define SERVO_US_PER_RAD   636.62f
 #define SERVO_US_MIN       500
 #define SERVO_US_MAX       2500
+
+/* 膝 2:1 连杆映射表：关节命令(rad) -> 伺服/关节角速度比 */
+#define KNEE_RATIO_POINTS  5
+static const float KNEE_RATIO_CMD[KNEE_RATIO_POINTS] = { -0.8740f, -0.4370f, 0.0000f, 0.1740f, 0.3480f };
+static const float KNEE_RATIO_VAL[KNEE_RATIO_POINTS] = { 1.930f, 1.970f, 2.000f, 2.070f, 2.230f };
+
+/* 逐路舵机标定表（索引=PCA 通道 0..15，可由 params_v4.json 修改后重新生成） */
+static const float SERVO_CENTER_US_TBL[16] = { 1500.0f, 1500.0f, 1500.0f, 1500.0f, 1500.0f, 1500.0f, 1500.0f, 1500.0f, 1500.0f, 1500.0f, 1500.0f, 1500.0f, 1500.0f, 1500.0f, 1500.0f, 1500.0f };
+static const signed char SERVO_DIR_TBL[16] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
+static const int SERVO_MIN_US_TBL[16] = { 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500 };
+static const int SERVO_MAX_US_TBL[16] = { 2500, 2500, 2500, 2500, 2500, 2500, 2500, 2500, 2500, 2500, 2500, 2500, 2500, 2500, 2500, 2500 };
 
 #endif

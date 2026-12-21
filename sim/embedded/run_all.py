@@ -78,15 +78,16 @@ def main():
 
     lines.append("## 4 功耗与电池\n")
     a, b = power["base"], power["upgraded"]
-    lines.append(f"- 2600 mAh / 0.15 Ω：平均 {a['avg_a']} A，峰值 {a['peak_a']} A，"
+    lines.append(f"- 2S 2600 mAh / 0.15 Ω：平均 {a['avg_a']} A，峰值 {a['peak_a']} A，"
                  f"最低 {a['vmin_v']} V，续航约 {a['runtime_min']:.0f} min，"
                  f"低于 6.6 V 的时间 {a['low_voltage_s']} s。")
-    lines.append(f"- 3000 mAh / 0.08 Ω：平均 {b['avg_a']} A，峰值 {b['peak_a']} A，"
+    lines.append(f"- 2S 3000 mAh / 0.08 Ω：平均 {b['avg_a']} A，峰值 {b['peak_a']} A，"
                  f"最低 {b['vmin_v']} V，续航约 {b['runtime_min']:.0f} min。")
     lines.append("\n![功耗](fig_power.png)\n")
-    lines.append("**结论**：按舵机峰值电流连续工作，2600 mAh/0.15 Ω 的电压余量只有约 70 mV，"
-                 "接近 6.6 V 保护阈值；建议 3000 mAh 动力芯 + 低内阻保护板，"
-                 "并在固件里加低压滞回与降速。\n")
+    lines.append(f"**结论**：V5.2 回到 2S 政策限制版（俯仰 MG996R + 外展/膝/尾 MG90S），并按 V6 慢步态计入"
+                 f" 12 路腿部舵机后，6 V 轨峰值约 {a['peak_a']} A，8 A 模块仍有余量；2S 2600 mAh / 0.15 Ω 电池"
+                 f"最低 {a['vmin_v']} V（短时低于 6.6 V），3000 mAh / 0.08 Ω 最低 {b['vmin_v']} V 可避开阈值。"
+                 "建议正式电池选 2S 3000 mAh 动力芯 + 低压迟滞，欠压阈值保持 6.6 V。\n")
 
     (OUT / "summary.md").write_text("\n".join(lines), encoding="utf-8")
     print("-" * 72)

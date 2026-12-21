@@ -23,7 +23,8 @@ R_BOT = 33.0
 VREF = 3.3
 ADC_FULL = 4095.0
 FW_FACTOR = 4.03          # stm32_port.c hal_adc_mv() 中写死的换算系数
-VBAT_FAULT = 6.6          # 低压告警阈值
+VBAT_FAULT = 6.6          # 2S 低压告警阈值（3.3 V/cell）
+V_BAT_NOM = 7.4           # 2S 标称电压
 
 # PCA9685：内部 25 MHz 振荡器，PRESCALE=121，12 bit
 OSC_HZ = 25_000_000.0
@@ -99,9 +100,9 @@ def rail_check():
     res = {}
     for k in ("base", "upgraded"):
         r = pw[k]
-        p_bat = r["avg_a"] * 7.4 * 0.9          # 与 sim_power 同一效率假设
+        p_bat = r["avg_a"] * V_BAT_NOM * 0.9     # 与 sim_power 同一效率假设
         i6_avg = (p_bat - i5 * 5.0) / 6.0
-        i6_pk = (r["peak_a"] * 7.4 * 0.9 - i5 * 5.0) / 6.0
+        i6_pk = (r["peak_a"] * V_BAT_NOM * 0.9 - i5 * 5.0) / 6.0
         res[k] = dict(cap_mah=r["cap_mah"], rint=r["rint"],
                       i6_avg_a=round(i6_avg, 2), i6_peak_a=round(i6_pk, 2),
                       buck_rating_a=8.0, buck_margin_a=round(8.0 - i6_pk, 2),
@@ -132,7 +133,7 @@ def main():
                        (r["vbat"], r["vpin"]), textcoords="offset points",
                        xytext=(4, 6), fontsize=7.5)
     ax[0].set_xlabel("电池电压 VBAT / V"); ax[0].set_ylabel("PA1 引脚电压 / V")
-    ax[0].set_title("(a) 100k/33k 分压进 ADC1_IN1（12 bit）")
+    ax[0].set_title("(a) 100k/33k 分压进 ADC1_IN1（2S，12 bit）")
     ax[0].grid(alpha=.3); ax[0].legend(fontsize=8, loc="upper left")
 
     rs = [-0.95, 0.95]

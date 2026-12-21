@@ -18,6 +18,7 @@ void gait_cmd(int leg, float x, float z, float *pitch_rad, float *knee_rad);
  * 内部按 V5 外展臂 (PITCH_DX, PITCH_DY) 折算外展角，再走平面逆解 */
 void gait_cmd3(int leg, float x, float y, float z,
                float *roll_rad, float *pitch_rad, float *knee_rad);
+float gait_knee_to_servo(float knee_rad);
 
 /* 转向足端：绕机身中心旋转，输出腿平面坐标 (x, y, z) */
 void gait_turn_foot(int leg, float t, float height, float omega_dps,

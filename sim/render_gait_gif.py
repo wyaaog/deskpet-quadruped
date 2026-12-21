@@ -52,6 +52,7 @@ def main():
                 ctrl[model.actuator("k_" + n).id] = q2
             ctrl[model.actuator("tail").id] = amp * math.sin(2 * math.pi * LK.CFG["tail"]["freq_hz"] * t)
             data.ctrl[:] = ctrl
+            BM.apply_knee_model(model, data)
             mujoco.mj_step(model, data)
         cam.lookat[:] = [data.qpos[0], data.qpos[1], data.qpos[2] + 0.02]
         renderer.update_scene(data, camera=cam)
